@@ -149,14 +149,18 @@ jobs:
       - name: Publish emulator diagnostics to ci-emu branch (always)
         if: always()
         run: |
-          set -x
+          set +e
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           { echo "run $GITHUB_RUN_ID"; git status --porcelain; ls -la screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log 2>&1; echo "--- emulator.log tail ---"; tail -60 emulator.log 2>&1; } > DIAG-STATUS.txt
-          git checkout -f HEAD
+          git checkout -f HEAD || echo "checkout failed" >> DIAG-STATUS.txt
           for f in screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log; do
-            if [ -f "$f" ]; then git add -f "$f"; fi
+            if [ -f "$f" ]; then git add -f "$f" || echo "add $f failed" >> DIAG-STATUS.txt; fi
           done
-          git add -f DIAG-STATUS.txt
-          git commit -m "Emulator diagnostics for run $GITHUB_RUN_ID"
-          git push origin HEAD:ci-emu-$GITHUB_RUN_ID
+          git add -f DIAG-STATUS.txt || echo "add DIAG-STATUS failed" >> DIAG-STATUS.txt
+          git commit -m "Emulator diagnostics for run $GITHUB_RUN_ID" || echo "commit failed" >> DIAG-STATUS.txt
+          git add -f DIAG-STATUS.txt 2>/dev/null
+          git commit -m "diag status update" 2>/dev/null || true
+          git push origin HEAD:ci-emu-$GITHUB_RUN_ID || echo "push failed" >> DIAG-STATUS.txt
+          git push origin HEAD:refs/heads/ci-emu-$GITHUB_RUN_ID || true
+          echo "publish attempted for run $GITHUB_RUN_ID"
