@@ -1,0 +1,17 @@
+run 51389107739
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+ls: cannot access 'screenshot-90s.png': No such file or directory
+ls: cannot access 'screenshot-180s.png': No such file or directory
+ls: cannot access 'logcat.txt': No such file or directory
+ls: cannot access 'script-result.txt': No such file or directory
+-rw-r--r-- 1 runner runner 412 Dec 23 17:11 emulator.log
+--- emulator.log tail ---
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+ERROR        | Unknown AVD name [gridlock], use -list-avds to see valid list.
+ERROR        | HOME is defined but there is no file gridlock.ini in $HOME/.android/avd
+ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)
