@@ -39,17 +39,40 @@ jobs:
           which sdkmanager || echo "sdkmanager not on PATH"
 
       - name: Install cmdline-tools
+        continue-on-error: true
         run: |
+          set -x
           export ANDROID_HOME="$HOME/Android/Sdk"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
           mkdir -p "$ANDROID_HOME/cmdline-tools"
           curl -sL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076701_latest.zip
+          echo "curl exit=$? size=$(stat -c%s /tmp/cmdtools.zip 2>/dev/null || echo missing)"
           unzip -q /tmp/cmdtools.zip -d "$ANDROID_HOME/cmdline-tools"
+          echo "unzip exit=$?"
           mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          echo "mv exit=$?"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
           echo "SDKMANAGER=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" >> "$GITHUB_ENV"
           ls -la "$ANDROID_HOME/cmdline-tools/latest/bin/" | head
+
+      - name: Diagnose SDK setup (always)
+        if: always()
+        run: |
+          {
+            echo "== tools =="; which curl unzip java sdkmanager || true
+            echo "== java =="; java -version 2>&1 || true
+            echo "== home sdk =="; find "$HOME/Android" -maxdepth 4 2>/dev/null | head -40 || echo "no HOME Android"
+            echo "== /usr/local/lib/android-sdk =="; find /usr/local/lib/android-sdk -maxdepth 4 -name 'sdkmanager*' 2>/dev/null | head || echo "none"
+            echo "== zip =="; ls -lh /tmp/cmdtools.zip 2>/dev/null || echo "no zip"
+            echo "== env =="; env | grep -i -E 'android|java' || true
+            echo "== curl test =="; curl -sI https://dl.google.com/android/repository/commandlinetools-linux-11076701_latest.zip | head -5 || echo "curl head failed"
+          } > CI-DIAGNOSTICS.txt 2>&1 || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add CI-DIAGNOSTICS.txt
+          git commit -m "CI diagnostics (auto)" || echo "nothing to commit"
+          git push origin HEAD:arena/1b55586e-gridlock-02 || echo "diagnostics push failed"
 
       - name: Accept licenses
         run: |
