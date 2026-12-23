@@ -8,14 +8,14 @@ add_library(native_app_glue STATIC
     ${ANDROID_NDK}/sources/android/native_app_glue/android_native_app_glue.c)
 
 add_library(gridlock SHARED
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../../../gridlock.cpp)
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../gridlock.cpp)
 
 target_compile_definitions(gridlock PRIVATE __ANDROID__)
 target_compile_options(gridlock PRIVATE
     -O3 -ffast-math -fvisibility=hidden -DNDEBUG)
 target_include_directories(gridlock PRIVATE
     ${ANDROID_NDK}/sources/android/native_app_glue
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../../..)
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../../..)
 target_link_libraries(gridlock
     native_app_glue
     android
