@@ -1,0 +1,165 @@
+name: Android APK
+
+on:
+  push:
+    branches: ['*']
+    paths:
+      - 'gridlock.cpp'
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'gridlock.cpp'
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install cmdline-tools
+        id: cmdtools
+        continue-on-error: true
+        run: |
+          set -x
+          # Prefer a preinstalled SDK (GitHub images ship one); else download.
+          EXISTING=$(find /usr/local/lib/android* "$HOME" -maxdepth 6 -name sdkmanager -type f 2>/dev/null | head -1)
+          echo "existing sdkmanager: $EXISTING"
+          if [ -n "$EXISTING" ]; then
+            SDKROOT=$(dirname "$(dirname "$(dirname "$EXISTING")")")
+            echo "using preinstalled SDK at $SDKROOT"
+            echo "ANDROID_HOME=$SDKROOT" >> "$GITHUB_ENV"
+            echo "ANDROID_SDK_ROOT=$SDKROOT" >> "$GITHUB_ENV"
+            echo "SDKMANAGER=$EXISTING" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          export ANDROID_HOME="$HOME/Android/Sdk"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          for i in 1 2 3 4 5 6; do
+            curl -vL --retry 2 --retry-delay 3 -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076701_latest.zip > /tmp/cmdtools-curl.log 2>&1
+            echo "curl exit=$? size=$(stat -c%s /tmp/cmdtools.zip 2>/dev/null || echo missing)"
+            if [ -s /tmp/cmdtools.zip ] && [ "$(stat -c%s /tmp/cmdtools.zip)" -gt 1000000 ]; then
+              echo "download ok on attempt $i"; break
+            fi
+            echo "download attempt $i bad/missing; retrying"; sleep 10
+          done
+          unzip -q -o /tmp/cmdtools.zip -d "$ANDROID_HOME/cmdline-tools"
+          if [ -d "$ANDROID_HOME/cmdline-tools/cmdline-tools" ]; then
+            rm -rf "$ANDROID_HOME/cmdline-tools/latest"
+            mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          fi
+          test -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" && ls -lh "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "SDKMANAGER=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" >> "$GITHUB_ENV"
+
+      - name: Publish cmdline-tools log (always)
+        if: always() && steps.cmdtools.outcome == 'failure'
+        run: |
+          set -x
+          { echo "cmdtools outcome: ${{ steps.cmdtools.outcome }}"; ls -la "$HOME/Android/Sdk/cmdline-tools" 2>/dev/null || true; ls -la /tmp/cmdtools.zip 2>/dev/null || true; tail -40 /tmp/cmdtools-curl.log 2>/dev/null || true; } > CMD-TOOLS-LOG.txt
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git checkout -b ci-logs-$GITHUB_RUN_ID
+          git add CMD-TOOLS-LOG.txt
+          git commit -m "Cmdline-tools log for run $GITHUB_RUN_ID" || true
+          git push origin ci-logs-$GITHUB_RUN_ID
+
+      - name: Accept licenses
+        run: |
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
+
+      - name: Install platform 34
+        run: |
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          test -d "$ANDROID_HOME/platforms/android-34" && test -d "$ANDROID_HOME/build-tools/34.0.0"
+
+      - name: Install NDK 26.3
+        run: |
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264"
+          test -d "$ANDROID_HOME/ndk/26.3.11579264"
+
+      - name: Install CMake 3.22.1
+        run: |
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1"
+          test -d "$ANDROID_HOME/cmake/3.22.1"
+
+      - name: Download Gradle 8.7
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
+
+      - name: Build debug APK
+        id: build
+        continue-on-error: true
+        working-directory: android
+        run: |
+          set +e
+          gradle --no-daemon --stacktrace assembleDebug > /tmp/build.log 2>&1
+          ec=$?
+          echo "exit=$ec"
+          tail -60 /tmp/build.log
+          find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \; || true
+          exit $ec
+
+      - name: Publish build log to ci-logs branch (always)
+        if: always()
+        run: |
+          set -x
+          cp /tmp/build.log CI-BUILD-LOG.txt 2>/dev/null || echo "no build log"
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git checkout -b ci-logs-$GITHUB_RUN_ID
+          git add CI-BUILD-LOG.txt
+          git commit -m "Build log for run $GITHUB_RUN_ID" || true
+          git push origin ci-logs-$GITHUB_RUN_ID
+
+      - name: Fail if build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
+
+      - name: Rename APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk gridlock-02-android.apk
+          ls -lh gridlock-02-android.apk
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gridlock-02-android-apk
+          path: gridlock-02-android.apk
+          if-no-files-found: error
+
+      - name: Publish rolling release (public download link)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: "GRIDLOCK '02 — Android (rolling build)"
+          draft: false
+          prerelease: true
+          make_latest: false
+          files: gridlock-02-android.apk
+          body: |
+            Automated Android build of GRIDLOCK '02 (native C++ / OpenGL ES 3.0).
+
+            Install: download `gridlock-02-android.apk` below and open it on a
+            phone/tablet (Android 8.0+, landscape). The app is signed with the
+            standard debug key for this rolling build.
+
+            Controls: pick a scheme in Pause → Options → TOUCH:
+            AUTO, DUAL STICKS, STICK + PAD, PEDALS, BUTTONS, DRAG.
