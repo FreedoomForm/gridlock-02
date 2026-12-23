@@ -38,25 +38,18 @@ jobs:
           find "$HOME" -maxdepth 5 -name sdkmanager 2>/dev/null || true
           which sdkmanager || echo "sdkmanager not on PATH"
 
-      - name: Find sdkmanager
+      - name: Install cmdline-tools
         run: |
-          SDKMANAGER="$(find /usr/local/lib/android-sdk "$HOME/Android" -maxdepth 5 -name sdkmanager 2>/dev/null | head -1 || true)"
-          echo "found: $SDKMANAGER"
-          if [ -z "$SDKMANAGER" ]; then
-            export ANDROID_HOME="$HOME/Android/Sdk"
-            mkdir -p "$ANDROID_HOME/cmdline-tools"
-            curl -sL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076701_latest.zip
-            unzip -q /tmp/cmdtools.zip -d "$ANDROID_HOME/cmdline-tools"
-            mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
-            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          else
-            export ANDROID_HOME="$(dirname "$(dirname "$(dirname "$SDKMANAGER")")")"
-          fi
+          export ANDROID_HOME="$HOME/Android/Sdk"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -sL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076701_latest.zip
+          unzip -q /tmp/cmdtools.zip -d "$ANDROID_HOME/cmdline-tools"
+          mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
-          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
-          echo "ANDROID_HOME=$ANDROID_HOME"; echo "SDKMANAGER=$SDKMANAGER"; test -x "$SDKMANAGER"
+          echo "SDKMANAGER=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" >> "$GITHUB_ENV"
+          ls -la "$ANDROID_HOME/cmdline-tools/latest/bin/" | head
 
       - name: Accept licenses
         run: |
