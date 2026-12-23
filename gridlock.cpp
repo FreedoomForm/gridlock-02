@@ -40,7 +40,7 @@
 
 #ifdef __ANDROID__
 #include <EGL/egl.h>
-#include <GLES3/gl3.h>
+#include <GLES3/gl31.h>  // ES 3.1 header, compile-time only; all calls below are ES 3.0
 #include <aaudio/AAudio.h>
 #include <android/input.h>
 #include <android/log.h>
@@ -93,6 +93,11 @@
 #include <vector>
 
 #ifdef __ANDROID__
+// Desktop-only pieces the ES headers do not name. glDrawBuffer was removed
+// in ES 3.0: depth-only passes simply draw into the depth attachment.
+#define GL_DEPTH_CLAMP 0x864F
+#define GL_RGBA16 0x8056
+#define glDrawBuffer(...) ((void)0)
 // Mobile drivers may not offer anisotropic filtering or depth clamping; the
 // desktop build always had them. Both helpers degrade quietly when absent.
 static inline bool glHasExt(const char *name) {
@@ -1975,6 +1980,15 @@ static GLuint makeTex(int w, int h, GLenum ifmt, GLenum fmt, GLenum type, const 
   if (ifmt == GL_DEPTH_COMPONENT32F || ifmt == GL_DEPTH_COMPONENT24) {  // 32F depth is not renderable in ES 3.0; 24-bit fetches back as normalised depth
     ifmt = GL_DEPTH_COMPONENT24;
     type = GL_UNSIGNED_INT_24_8;
+  }
+  static std::vector<uint8_t> conv8;  // scratch for 16-bit -> 8-bit noise conversion
+  if (ifmt == GL_RGBA16 && px && fmt == GL_RGBA && type == GL_UNSIGNED_SHORT) {
+    const uint16_t *src = (const uint16_t *)px;
+    conv8.resize((size_t)w * h * 4);
+    for (size_t i = 0; i < conv8.size(); i++) conv8[i] = (uint8_t)(src[i] >> 8);
+    ifmt = GL_RGBA8;
+    type = GL_UNSIGNED_BYTE;
+    px = conv8.data();
   }
 #endif
   GLuint t;
