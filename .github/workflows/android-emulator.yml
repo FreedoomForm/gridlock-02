@@ -111,30 +111,33 @@ jobs:
           echo "accel: $ACCEL"
           nohup emulator -avd gridlock -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect $ACCEL -qemu -serial file:/tmp/qemu.log > emulator.log 2>&1 &
           echo $! > /tmp/emulator.pid
-          # Wait for boot (up to 6 minutes).
+          # Wait for boot (up to 6 minutes); fail fast if the emulator died.
+          BOOTED=0
           for i in $(seq 1 72); do
+            if ! kill -0 $(cat /tmp/emulator.pid) 2>/dev/null; then echo "EMULATOR DIED"; break; fi
             BOOT=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
             echo "boot check $i: '$BOOT'"
-            if [ "$BOOT" = "1" ]; then break; fi
+            if [ "$BOOT" = "1" ]; then BOOTED=1; break; fi
             sleep 5
           done
-          adb shell getprop sys.boot_completed || true
-          tail -40 emulator.log || true
+          tail -60 emulator.log || true
+          test "$BOOTED" = "1"
 
       - name: Install, launch and capture
         run: |
           set +e
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          adb wait-for-device
-          adb install -r android/app/build/outputs/apk/debug/app-debug.apk || true
-          adb shell am start -n com.gridlock02/android.app.NativeActivity || true
+          A() { timeout 60 adb "$@"; }
+          A wait-for-device
+          A install -r android/app/build/outputs/apk/debug/app-debug.apk || true
+          A shell am start -n com.gridlock02/android.app.NativeActivity || true
           sleep 90
-          { echo "--- process state (90s) ---"; adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING"; } > script-result.txt
-          adb exec-out screencap -p > screenshot-90s.png || true
+          { echo "--- process state (90s) ---"; A shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING"; } > script-result.txt
+          A exec-out screencap -p > screenshot-90s.png || true
           sleep 90
-          { echo "--- process state (180s) ---"; adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING (180s)"; } >> script-result.txt
-          adb exec-out screencap -p > screenshot-180s.png || true
-          adb logcat -d > logcat.txt || true
+          { echo "--- process state (180s) ---"; A shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING (180s)"; } >> script-result.txt
+          A exec-out screencap -p > screenshot-180s.png || true
+          A logcat -d > logcat.txt || true
           { echo "--- GRIDLOCK02 log ---"; grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV\|libgridlock" logcat.txt | tail -80 || true; } >> script-result.txt
           cat script-result.txt
           cat emulator.log | tail -20 || true
