@@ -108,7 +108,7 @@ jobs:
           set +e
           export ANDROID_HOME="$ANDROID_HOME"
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n gridlock --package "system-images;android-34;google_apis;x86_64" --device "pixel_5" --force > /tmp/avd.log 2>&1
+          yes | "$(dirname "$SDKMANAGER")/avdmanager" create avd -n gridlock --package "system-images;android-34;google_apis;x86_64" --device "pixel_5" --force > /tmp/avd.log 2>&1
           cat /tmp/avd.log
           ls -la "$HOME/.android/avd" || true
           test -f "$HOME/.android/avd/gridlock.ini"
