@@ -88,12 +88,24 @@ jobs:
           PY
 
       - name: Install NDK 26.3
+        id: ndk
+        continue-on-error: true
         run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264"
+          set +e
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264" > /tmp/ndk.log 2>&1
+          echo "exit=$?"
+          tail -20 /tmp/ndk.log
+          test -d "$ANDROID_HOME/ndk/26.3.11579264"
 
       - name: Install CMake 3.22.1
+        id: cmake
+        continue-on-error: true
         run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1"
+          set +e
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1" > /tmp/cmake.log 2>&1
+          echo "exit=$?"
+          tail -20 /tmp/cmake.log
+          test -d "$ANDROID_HOME/cmake/3.22.1"
 
       - name: Verify SDK
         run: |
