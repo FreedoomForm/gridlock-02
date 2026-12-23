@@ -75106,6 +75106,7 @@ static double androidNow() {
 static std::string g_android_files_dir;
 std::string gridlock_android_files_dir() { return g_android_files_dir; }
 
+#define _GNU_SOURCE 1  // exposes backtrace()/backtrace_symbols_fd() in execinfo.h
 #include <csignal>
 #include <cstring>
 #include <execinfo.h>
