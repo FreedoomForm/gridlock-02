@@ -63,18 +63,15 @@ jobs:
 
       - name: Install platform 34
         run: |
-          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools" \
-            || yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Install NDK 26.3
         run: |
-          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264" \
-            || yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264"
 
       - name: Install CMake 3.22.1
         run: |
-          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1" \
-            || yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1"
 
       - name: Verify SDK
         run: |
