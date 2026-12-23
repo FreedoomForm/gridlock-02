@@ -1,0 +1,4 @@
+cmdtools outcome: failure
+total 8
+drwxr-xr-x 2 runner runner 4096 Dec 23 08:36 .
+drwxr-xr-x 3 runner runner 4096 Dec 23 08:36 ..
