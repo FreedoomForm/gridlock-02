@@ -1,0 +1,83 @@
+run 51415126549
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner 14330 Dec 23 19:23 emulator.log
+-rw-r--r-- 1 runner runner     0 Dec 23 19:25 logcat.txt
+-rw-r--r-- 1 runner runner 12729 Dec 23 19:22 screenshot-10s.png
+-rw-r--r-- 1 runner runner     0 Dec 23 19:25 screenshot-180s.png
+-rw-r--r-- 1 runner runner     0 Dec 23 19:23 screenshot-90s.png
+-rw-r--r-- 1 runner runner   218 Dec 23 19:26 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+avdmanager did not create AVD; creating manually
+--- emulator.log tail ---
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAK2zRqTb19b05TIj0bxtWtUv5v/SNI/AdKNVP95ijm0AeRjVfRHvzD0ESIs80IyWNfAkYBqqB++woTaYXpNbIWVWB896DwZOSTcidXgmC+JPpXuBxTgdWxXul/BjdrI2+pklIeURu9Wlu4t8R5Xc7qK8tn0TteBSQni8zi57v2NVgIb7LGhekS8di2DlI9P8K644YjhxjeegG5/x/OmvlsP/Rb6uogIsgIAVIqyYz1Mw25bZEx9zpZ1+xFQzQa3tPVri/3FdQdGY0sZMDF+8WnW3YHpN3UonvXplJegV9XaEfpbOZhufXI+RZJ62L2GagI2qg/riZ9l/MoMUs5M7U7Hz6+eXXqYztvny+KD2+nnAwQs4tpMXGXNIBKG8Y3IKbNbRhdX5T0Qx6OdwLI5OwP4kUEXWK4l9x4S7hBNGa3lndiKhS9B1iCfYRVBSs/stvKymPPoG6Qk5oh4H8dl0pvsc/DzHr5NU/2g+H/13bCum+R6OPP+Nz8xheRcIHfGjIcK9HIABdTW30W94ytqkSJje/ZlMJwBNliasFgvjol/qLG+KuXOXu08TV4dccM0IyjVJdpCVxTgpZNjVbrMfz2a1CFItXP+vlZVl++7egYliVgDEuckWtJCwTTtx2K2MlCtloqfdZGqIAE5QSDA3SvQkm68SLDPWdfeNy2WlCmSNy5viKgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2340
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f7d56e01000 as it is in the protected range from 0x7f7c96e00000 to 0x7f7d57000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3283/jwks/0d296aa8-8fae-4bbb-acf3-25cf4f278def/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3283/jwks/0d296aa8-8fae-4bbb-acf3-25cf4f278def for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3283.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 
+INFO         | setDisplayActiveConfig: id:0, 1080x2340
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 33768 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x502 internal 0x8229 format 0x1903 type 0x1401
+glTexImage2D: got err pre :( 0x502 internal 0x8058 format 0x1908 type 0x1401
+glTexImage2D: got err pre :( 0x502 internal 0x8058 format 0x1908 type 0x1401
+glTexImage2D: got err pre :( 0x502 internal 0x8058 format 0x1908 type 0x1401
+glTexImage2D: got err pre :( 0x502 internal 0x8058 format 0x1908 type 0x1401

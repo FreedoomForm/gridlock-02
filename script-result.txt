@@ -1,0 +1,10 @@
+--- process state (90s) ---
+PROCESS NOT RUNNING
+--- process state (180s) ---
+PROCESS NOT RUNNING (180s)
+--- GRIDLOCK02 log ---
+--- boot markers ---
+initGame done: 0
+first frame: 0
+debug screen shown: 0
+crash signal: 0
