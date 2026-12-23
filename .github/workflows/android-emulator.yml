@@ -153,6 +153,9 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git checkout -b ci-emu-$GITHUB_RUN_ID
-          git add screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log 2>/dev/null || true
+          { echo "run $GITHUB_RUN_ID"; ls -la screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log 2>&1; } > DIAG-STATUS.txt
+          for f in screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log DIAG-STATUS.txt; do
+            if [ -f "$f" ]; then git add -f "$f"; fi
+          done
           git commit -m "Emulator diagnostics for run $GITHUB_RUN_ID" || true
           git push origin ci-emu-$GITHUB_RUN_ID
