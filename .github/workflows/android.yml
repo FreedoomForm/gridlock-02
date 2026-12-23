@@ -60,16 +60,16 @@ jobs:
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed | head -20
 
       - name: Install platform 34
-        run: "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+        run: |
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Install NDK 26.3
-        run: "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264"
+        run: |
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264"
 
       - name: Install CMake 3.22.1
-        run: "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1"
-        env:
-          SDKMANAGER: ${{ env.SDKMANAGER }}
-          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+        run: |
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1"
 
       - name: Download Gradle 8.7
         run: |
