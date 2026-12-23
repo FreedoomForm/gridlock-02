@@ -30,98 +30,36 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Locate Android SDK
-        run: |
-          echo "JAVA_HOME=$JAVA_HOME"; java -version 2>&1 | head -2
-          ls -la /usr/local/lib/android-sdk 2>/dev/null || echo "no /usr/local/lib/android-sdk"
-          find /usr/local/lib/android-sdk -maxdepth 4 -name sdkmanager 2>/dev/null || true
-          find "$HOME" -maxdepth 5 -name sdkmanager 2>/dev/null || true
-          which sdkmanager || echo "sdkmanager not on PATH"
-
       - name: Install cmdline-tools
-        continue-on-error: true
         run: |
-          set -x
           export ANDROID_HOME="$HOME/Android/Sdk"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
           mkdir -p "$ANDROID_HOME/cmdline-tools"
           curl -sL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076701_latest.zip
-          echo "curl exit=$? size=$(stat -c%s /tmp/cmdtools.zip 2>/dev/null || echo missing)"
           unzip -q /tmp/cmdtools.zip -d "$ANDROID_HOME/cmdline-tools"
-          echo "unzip exit=$?"
           mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
-          echo "mv exit=$?"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
           echo "SDKMANAGER=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" >> "$GITHUB_ENV"
-          ls -la "$ANDROID_HOME/cmdline-tools/latest/bin/" | head
 
       - name: Accept licenses
         run: |
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
-          echo "licenses step done"
 
       - name: Install platform 34
-        id: platform
-        continue-on-error: true
         run: |
-          set +e
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools" > /tmp/platform.log 2>&1
-          echo "exit=$?"
-          tail -40 /tmp/platform.log
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
           test -d "$ANDROID_HOME/platforms/android-34" && test -d "$ANDROID_HOME/build-tools/34.0.0"
 
-      - name: Report platform failure (always)
-        if: always() && steps.platform.outcome == 'failure'
-        run: |
-          python3 - <<'PY'
-          import json, os, urllib.request
-          log = open('/tmp/platform.log', errors='replace').read()[-6000:]
-          body = "Install platform 34 failed in run ${{ github.run_id }}.\n\n```\n" + log + "\n```"
-          req = urllib.request.Request(
-              "https://api.github.com/repos/${{ github.repository }}/issues",
-              data=json.dumps({"title": "CI diagnostics: platform 34 install failed", "body": body}).encode(),
-              headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
-                       "Accept": "application/vnd.github+json",
-                       "Content-Type": "application/json"}, method="POST")
-          print(urllib.request.urlopen(req).read()[:200])
-          PY
-
       - name: Install NDK 26.3
-        id: ndk
-        continue-on-error: true
         run: |
-          set +e
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264" > /tmp/ndk.log 2>&1
-          echo "exit=$?"
-          tail -20 /tmp/ndk.log
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264"
           test -d "$ANDROID_HOME/ndk/26.3.11579264"
 
       - name: Install CMake 3.22.1
-        id: cmake
-        continue-on-error: true
         run: |
-          set +e
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1" > /tmp/cmake.log 2>&1
-          echo "exit=$?"
-          tail -20 /tmp/cmake.log
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1"
           test -d "$ANDROID_HOME/cmake/3.22.1"
-
-      - name: Verify SDK
-        run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed | head -30
-          ls "$ANDROID_HOME/ndk" "$ANDROID_HOME/cmake" "$ANDROID_HOME/platforms"
-
-      - name: Dump AAudio API surface (diagnostic)
-        run: |
-          set -x
-          LIB=$(find "$ANDROID_HOME" -name 'libaaudio.so' -path '*aarch64*' | head -1)
-          echo "lib: $LIB"
-          nm -D "$LIB" 2>/dev/null | grep -i ' T AAudio' | sort > CI-AAUDIO.txt || true
-          HDR=$(find "$ANDROID_HOME" -name 'AAudio.h' | head -1)
-          echo "header: $HDR"
-          grep -n 'AAUDIO_API.*AAudio' "$HDR" | head -80 >> CI-AAUDIO.txt || true
-          head -40 CI-AAUDIO.txt
 
       - name: Download Gradle 8.7
         run: |
@@ -130,33 +68,10 @@ jobs:
           echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
 
       - name: Build debug APK
-        id: build
-        continue-on-error: true
         working-directory: android
         run: |
-          set +e
-          gradle --no-daemon --stacktrace assembleDebug > /tmp/build.log 2>&1
-          ec=$?
-          echo "exit=$ec"
-          tail -60 /tmp/build.log
-          find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \; || true
-          exit $ec
-
-      - name: Publish build log to ci-logs branch (always)
-        if: always()
-        run: |
-          set -x
-          cp /tmp/build.log CI-BUILD-LOG.txt 2>/dev/null || echo "no build log"
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git checkout -b ci-logs-$GITHUB_RUN_ID
-          git add CI-BUILD-LOG.txt CI-AAUDIO.txt 2>/dev/null || git add CI-BUILD-LOG.txt
-          git commit -m "Build log for run $GITHUB_RUN_ID" || true
-          git push origin ci-logs-$GITHUB_RUN_ID
-
-      - name: Fail if build failed
-        if: steps.build.outcome == 'failure'
-        run: exit 1
+          gradle --no-daemon --stacktrace assembleDebug
+          find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \;
 
       - name: Rename APK
         run: |
