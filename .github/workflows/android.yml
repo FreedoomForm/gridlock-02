@@ -31,7 +31,10 @@ jobs:
           java-version: '17'
 
       - name: Install cmdline-tools
+        id: cmdtools
+        continue-on-error: true
         run: |
+          set -x
           export ANDROID_HOME="$HOME/Android/Sdk"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
           mkdir -p "$ANDROID_HOME/cmdline-tools"
@@ -50,6 +53,18 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
           echo "SDKMANAGER=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" >> "$GITHUB_ENV"
+
+      - name: Publish cmdline-tools log (always)
+        if: always() && steps.cmdtools.outcome == 'failure'
+        run: |
+          set -x
+          { echo "cmdtools outcome: ${{ steps.cmdtools.outcome }}"; ls -la "$HOME/Android/Sdk/cmdline-tools" 2>/dev/null || true; ls -la /tmp/cmdtools.zip 2>/dev/null || true; } > CMD-TOOLS-LOG.txt
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git checkout -b ci-logs-$GITHUB_RUN_ID
+          git add CMD-TOOLS-LOG.txt
+          git commit -m "Cmdline-tools log for run $GITHUB_RUN_ID" || true
+          git push origin ci-logs-$GITHUB_RUN_ID
 
       - name: Accept licenses
         run: |
