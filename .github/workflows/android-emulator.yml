@@ -167,7 +167,7 @@ jobs:
           EOF
           fi
           test -f "$HOME/.android/avd/gridlock.ini"
-          if [ -c /dev/kvm ]; then ACCEL="-accel on"; else ACCEL="-accel off"; fi
+          if [ -c /dev/kvm ]; then sudo chmod 666 /dev/kvm 2>/dev/null || true; ACCEL="-accel on"; else ACCEL="-accel off"; fi
           echo "accel: $ACCEL"
           nohup emulator -avd gridlock -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect $ACCEL -qemu -serial file:/tmp/qemu.log > emulator.log 2>&1 &
           echo $! > /tmp/emulator.pid
