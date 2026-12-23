@@ -75109,7 +75109,6 @@ std::string gridlock_android_files_dir() { return g_android_files_dir; }
 
 #include <csignal>
 #include <cstring>
-#include <execinfo.h>
 static void gridlockCrashHandler(int sig, siginfo_t *info, void *) {
   const char *path = "/sdcard/Android/data/com.gridlock02/files/crash.log";
   int fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0644);
