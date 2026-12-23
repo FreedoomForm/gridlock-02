@@ -38,10 +38,10 @@ jobs:
           find "$HOME" -maxdepth 5 -name sdkmanager 2>/dev/null || true
           which sdkmanager || echo "sdkmanager not on PATH"
 
-      - name: Install Android SDK components
+      - name: Find sdkmanager
         run: |
-          SDKMANAGER="$(find /usr/local/lib/android-sdk "$HOME/Android" -maxdepth 5 -name sdkmanager 2>/dev/null | head -1)"
-          echo "using sdkmanager: $SDKMANAGER"
+          SDKMANAGER="$(find /usr/local/lib/android-sdk "$HOME/Android" -maxdepth 5 -name sdkmanager 2>/dev/null | head -1 || true)"
+          echo "found: $SDKMANAGER"
           if [ -z "$SDKMANAGER" ]; then
             export ANDROID_HOME="$HOME/Android/Sdk"
             mkdir -p "$ANDROID_HOME/cmdline-tools"
@@ -56,8 +56,16 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
           echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
-          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed | head -20
+          echo "ANDROID_HOME=$ANDROID_HOME"; echo "SDKMANAGER=$SDKMANAGER"; test -x "$SDKMANAGER"
+
+      - name: Accept licenses
+        run: |
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
+          echo "licenses step done"
+
+      - name: List installed packages
+        run: |
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed | head -30
 
       - name: Install platform 34
         run: |
