@@ -1,0 +1,81 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gridlock.cpp'
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK components
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264" "cmake;3.22.1"
+
+      - name: Download Gradle 8.7
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
+
+      - name: Build debug APK
+        working-directory: android
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          gradle --no-daemon --stacktrace assembleDebug
+          find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \;
+
+      - name: Rename APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk gridlock-02-android.apk
+          ls -lh gridlock-02-android.apk
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gridlock-02-android-apk
+          path: gridlock-02-android.apk
+          if-no-files-found: error
+
+      - name: Publish rolling release (public download link)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: "GRIDLOCK '02 — Android (rolling build)"
+          draft: false
+          prerelease: true
+          make_latest: false
+          files: gridlock-02-android.apk
+          body: |
+            Automated Android build of GRIDLOCK '02 (native C++ / OpenGL ES 3.0).
+
+            Install: download `gridlock-02-android.apk` below and open it on a
+            phone/tablet (Android 8.0+, landscape). The app is signed with the
+            standard debug key for this rolling build.
+
+            Controls: pick a scheme in Pause → Options → TOUCH:
+            AUTO, DUAL STICKS, STICK + PAD, PEDALS, BUTTONS, DRAG.
