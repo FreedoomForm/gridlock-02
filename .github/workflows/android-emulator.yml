@@ -56,17 +56,32 @@ jobs:
 
       - name: Install platform 34
         run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
-          test -d "$ANDROID_HOME/platforms/android-34"
+          if [ ! -d "$ANDROID_HOME/platforms/android-34" ]; then
+            for i in 1 2 3; do
+              "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools" && break
+              echo "platform install attempt $i failed; retrying"; sleep 15
+            done
+          fi
+          test -d "$ANDROID_HOME/platforms/android-34" && test -d "$ANDROID_HOME/build-tools/34.0.0"
 
       - name: Install NDK 26.3
         run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264"
+          if [ ! -d "$ANDROID_HOME/ndk/26.3.11579264" ]; then
+            for i in 1 2 3; do
+              "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264" && break
+              echo "NDK install attempt $i failed; retrying"; sleep 15
+            done
+          fi
           test -d "$ANDROID_HOME/ndk/26.3.11579264"
 
       - name: Install CMake 3.22.1
         run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1"
+          if [ ! -d "$ANDROID_HOME/cmake/3.22.1" ]; then
+            for i in 1 2 3; do
+              "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1" && break
+              echo "CMake install attempt $i failed; retrying"; sleep 15
+            done
+          fi
           test -d "$ANDROID_HOME/cmake/3.22.1"
 
       - name: Download Gradle 8.7
