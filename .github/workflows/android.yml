@@ -30,24 +30,35 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Locate Android SDK
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME"; java -version 2>&1 | head -2
+          ls -la /usr/local/lib/android-sdk 2>/dev/null || echo "no /usr/local/lib/android-sdk"
+          find /usr/local/lib/android-sdk -maxdepth 4 -name sdkmanager 2>/dev/null || true
+          find "$HOME" -maxdepth 5 -name sdkmanager 2>/dev/null || true
+          which sdkmanager || echo "sdkmanager not on PATH"
+
       - name: Install Android SDK components
         run: |
-          set -e
-          if [ -d /usr/local/lib/android-sdk/cmdline-tools ]; then
-            export ANDROID_HOME=/usr/local/lib/android-sdk
-          else
+          SDKMANAGER="$(find /usr/local/lib/android-sdk "$HOME/Android" -maxdepth 5 -name sdkmanager 2>/dev/null | head -1)"
+          echo "using sdkmanager: $SDKMANAGER"
+          if [ -z "$SDKMANAGER" ]; then
             export ANDROID_HOME="$HOME/Android/Sdk"
             mkdir -p "$ANDROID_HOME/cmdline-tools"
             curl -sL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076701_latest.zip
             unzip -q /tmp/cmdtools.zip -d "$ANDROID_HOME/cmdline-tools"
             mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          else
+            export ANDROID_HOME="$(dirname "$(dirname "$(dirname "$SDKMANAGER")")")"
           fi
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
-          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264" "cmake;3.22.1"
+          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264" "cmake;3.22.1"
+          ls "$ANDROID_HOME" | head -20
 
       - name: Download Gradle 8.7
         run: |
