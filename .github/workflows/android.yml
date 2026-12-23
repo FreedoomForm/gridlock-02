@@ -62,8 +62,30 @@ jobs:
           echo "licenses step done"
 
       - name: Install platform 34
+        id: platform
+        continue-on-error: true
         run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          set +e
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools" > /tmp/platform.log 2>&1
+          echo "exit=$?"
+          tail -40 /tmp/platform.log
+          test -d "$ANDROID_HOME/platforms/android-34" && test -d "$ANDROID_HOME/build-tools/34.0.0"
+
+      - name: Report platform failure (always)
+        if: always() && steps.platform.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          log = open('/tmp/platform.log', errors='replace').read()[-6000:]
+          body = "Install platform 34 failed in run ${{ github.run_id }}.\n\n```\n" + log + "\n```"
+          req = urllib.request.Request(
+              "https://api.github.com/repos/${{ github.repository }}/issues",
+              data=json.dumps({"title": "CI diagnostics: platform 34 install failed", "body": body}).encode(),
+              headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+                       "Accept": "application/vnd.github+json",
+                       "Content-Type": "application/json"}, method="POST")
+          print(urllib.request.urlopen(req).read()[:200])
+          PY
 
       - name: Install NDK 26.3
         run: |
