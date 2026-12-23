@@ -152,11 +152,7 @@ jobs:
           set -x
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          cp screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log /tmp/ 2>/dev/null || true
-          git checkout --orphan ci-emu-$GITHUB_RUN_ID
-          git ls-files -z | xargs -0 git rm -f --ignore-unmatch >/dev/null 2>&1 || true
-          cp /tmp/screenshot-90s.png /tmp/screenshot-180s.png /tmp/logcat.txt /tmp/script-result.txt /tmp/emulator.log . 2>/dev/null || true
-          echo "diagnostics for run $GITHUB_RUN_ID" > README.txt
-          git add -A
+          git checkout -b ci-emu-$GITHUB_RUN_ID
+          git add screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log 2>/dev/null || true
           git commit -m "Emulator diagnostics for run $GITHUB_RUN_ID" || true
-          git push -f origin ci-emu-$GITHUB_RUN_ID || true
+          git push origin ci-emu-$GITHUB_RUN_ID
