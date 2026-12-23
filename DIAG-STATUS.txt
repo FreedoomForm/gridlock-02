@@ -1,0 +1,28 @@
+run 51396528667
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+ls: cannot access 'screenshot-90s.png': No such file or directory
+ls: cannot access 'screenshot-180s.png': No such file or directory
+ls: cannot access 'logcat.txt': No such file or directory
+ls: cannot access 'script-result.txt': No such file or directory
+-rw-r--r-- 1 runner runner 412 Dec 23 17:46 emulator.log
+--- avd.log ---
+Loading local repository...                                                     Warning: Observed package id 'build-tools;34.0.0' in inconsistent location '/usr/local/lib/android/sdk/cmdline-tools/build-tools/34.0.0' (Expected '/usr/local/lib/android/sdk/build-tools/34.0.0')
+Warning: Already observed package id 'build-tools;34.0.0' in '/usr/local/lib/android/sdk/build-tools/34.0.0'. Skipping duplicate at '/usr/local/lib/android/sdk/cmdline-tools/build-tools/34.0.0'
+Warning: Observed package id 'cmake;3.22.1' in inconsistent location '/usr/local/lib/android/sdk/cmdline-tools/cmake/3.22.1' (Expected '/usr/local/lib/android/sdk/cmake/3.22.1')
+Warning: Observed package id 'emulator' in inconsistent location '/usr/local/lib/android/sdk/cmdline-tools/emulator' (Expected '/usr/local/lib/android/sdk/emulator')
+Warning: Observed package id 'ndk;26.1.10909125' in inconsistent location '/usr/local/lib/android/sdk/cmdline-tools/ndk/26.1.10909125' (Expected '/usr/local/lib/android/sdk/ndk/26.1.10909125')
+Warning: Observed package id 'ndk;26.3.11579264' in inconsistent location '/usr/local/lib/android/sdk/cmdline-tools/ndk/26.3.11579264' (Expected '/usr/local/lib/android/sdk/ndk/26.3.11579264')
+Warning: Observed package id 'platform-tools' in inconsistent location '/usr/local/lib/android/sdk/cmdline-tools/platform-tools' (Expected '/usr/local/lib/android/sdk/platform-tools')
+Warning: Observed package id 'platforms;android-34' in inconsistent location '/usr/local/lib/android/sdk/cmdline-tools/platforms/android-34' (Expected '/usr/local/lib/android/sdk/platforms/android-34')
+Warning: Observed package id 'system-images;android-34;google_apis;x86_64' in inconsistent location '/usr/local/lib/android/sdk/cmdline-tools/system-images/android-34/google_apis/x86_64' (Expected '/usr/local/lib/android/sdk/system-images/android-34/google_apis/x86_64')
+[=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+--- emulator.log tail ---
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+ERROR        | Unknown AVD name [gridlock], use -list-avds to see valid list.
+ERROR        | HOME is defined but there is no file gridlock.ini in $HOME/.android/avd
+ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)
