@@ -110,8 +110,11 @@ jobs:
         working-directory: android
         run: |
           set +e
-          gradle --no-daemon --stacktrace assembleDebug > /tmp/build.log 2>&1
-          ec=$?
+          ec=1
+          for i in 1 2 3; do
+            gradle --no-daemon --stacktrace assembleDebug > /tmp/build.log 2>&1 && { ec=0; break; }
+            echo "gradle attempt $i failed; retrying in 20s"; sleep 20
+          done
           echo "exit=$ec"
           tail -60 /tmp/build.log
           find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \; || true
