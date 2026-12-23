@@ -56,44 +56,30 @@ jobs:
           echo "SDKMANAGER=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" >> "$GITHUB_ENV"
           ls -la "$ANDROID_HOME/cmdline-tools/latest/bin/" | head
 
-      - name: Diagnose SDK setup (always)
-        if: always()
-        run: |
-          {
-            echo "== tools =="; which curl unzip java sdkmanager || true
-            echo "== java =="; java -version 2>&1 || true
-            echo "== home sdk =="; find "$HOME/Android" -maxdepth 4 2>/dev/null | head -40 || echo "no HOME Android"
-            echo "== /usr/local/lib/android-sdk =="; find /usr/local/lib/android-sdk -maxdepth 4 -name 'sdkmanager*' 2>/dev/null | head || echo "none"
-            echo "== zip =="; ls -lh /tmp/cmdtools.zip 2>/dev/null || echo "no zip"
-            echo "== env =="; env | grep -i -E 'android|java' || true
-            echo "== curl test =="; curl -sI https://dl.google.com/android/repository/commandlinetools-linux-11076701_latest.zip | head -5 || echo "curl head failed"
-          } > CI-DIAGNOSTICS.txt 2>&1 || true
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git add CI-DIAGNOSTICS.txt
-          git commit -m "CI diagnostics (auto)" || echo "nothing to commit"
-          git push origin HEAD:arena/1b55586e-gridlock-02 || echo "diagnostics push failed"
-
       - name: Accept licenses
         run: |
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
           echo "licenses step done"
 
-      - name: List installed packages
-        run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed | head -30
-
       - name: Install platform 34
         run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools" \
+            || yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Install NDK 26.3
         run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264" \
+            || yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264"
 
       - name: Install CMake 3.22.1
         run: |
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1" \
+            || yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1"
+
+      - name: Verify SDK
+        run: |
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed | head -30
+          ls "$ANDROID_HOME/ndk" "$ANDROID_HOME/cmake" "$ANDROID_HOME/platforms"
 
       - name: Download Gradle 8.7
         run: |
