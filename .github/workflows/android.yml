@@ -112,6 +112,17 @@ jobs:
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed | head -30
           ls "$ANDROID_HOME/ndk" "$ANDROID_HOME/cmake" "$ANDROID_HOME/platforms"
 
+      - name: Dump AAudio API surface (diagnostic)
+        run: |
+          set -x
+          LIB=$(find "$ANDROID_HOME" -name 'libaaudio.so' -path '*aarch64*' | head -1)
+          echo "lib: $LIB"
+          nm -D "$LIB" 2>/dev/null | grep -i ' T AAudio' | sort > CI-AAUDIO.txt || true
+          HDR=$(find "$ANDROID_HOME" -name 'AAudio.h' | head -1)
+          echo "header: $HDR"
+          grep -n 'AAUDIO_API.*AAudio' "$HDR" | head -80 >> CI-AAUDIO.txt || true
+          head -40 CI-AAUDIO.txt
+
       - name: Download Gradle 8.7
         run: |
           curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
@@ -139,7 +150,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git checkout -b ci-logs-$GITHUB_RUN_ID
-          git add CI-BUILD-LOG.txt
+          git add CI-BUILD-LOG.txt CI-AAUDIO.txt 2>/dev/null || git add CI-BUILD-LOG.txt
           git commit -m "Build log for run $GITHUB_RUN_ID" || true
           git push origin ci-logs-$GITHUB_RUN_ID
 
