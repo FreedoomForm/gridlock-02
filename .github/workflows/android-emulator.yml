@@ -152,11 +152,11 @@ jobs:
           set -x
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          { echo "run $GITHUB_RUN_ID"; ls -la screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log 2>&1; echo "--- emulator.log tail ---"; tail -60 emulator.log 2>&1; } > DIAG-STATUS.txt
-          git checkout -b ci-emu-$GITHUB_RUN_ID
+          { echo "run $GITHUB_RUN_ID"; git status --porcelain; ls -la screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log 2>&1; echo "--- emulator.log tail ---"; tail -60 emulator.log 2>&1; } > DIAG-STATUS.txt
+          git checkout -f HEAD
           for f in screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log; do
             if [ -f "$f" ]; then git add -f "$f"; fi
           done
           git add -f DIAG-STATUS.txt
           git commit -m "Emulator diagnostics for run $GITHUB_RUN_ID"
-          git push origin ci-emu-$GITHUB_RUN_ID
+          git push origin HEAD:ci-emu-$GITHUB_RUN_ID
