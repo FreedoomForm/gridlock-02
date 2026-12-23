@@ -56,9 +56,9 @@
 // The r26.1 AAudio header does not expose these names for __ANDROID_API__ 26,
 // but libaaudio.so exports them.
 extern "C" {
-aaudio_result_t AAudio_openStream(AAudioStreamBuilder *, AAudioStream **);
-aaudio_result_t AAudio_startStream(AAudioStream *);
-aaudio_result_t AAudio_stopStream(AAudioStream *);
+aaudio_result_t AAudioStreamBuilder_openStream(AAudioStreamBuilder *, AAudioStream **);
+aaudio_result_t AAudioStream_requestStart(AAudioStream *);
+aaudio_result_t AAudioStream_requestStop(AAudioStream *);
 }
 #else
 #define GL_SILENCE_DEPRECATION
@@ -43558,10 +43558,10 @@ struct Audio : Mixer {
     AAudioStreamBuilder_setDataCallback(builder, aaudioCb, this);
     AAudioStreamBuilder_setErrorCallback(builder, aaudioErrorCb, nullptr);
     AAudioStream *stream = nullptr;
-    if (AAudio_openStream(builder, &stream) == AAUDIO_OK && stream) {
+    if (AAudioStreamBuilder_openStream(builder, &stream) == AAUDIO_OK && stream) {
       aaudio = stream;
       aaudioUp.store(true);
-      if (AAudio_startStream(stream) != AAUDIO_OK) {
+      if (AAudioStream_requestStart(stream) != AAUDIO_OK) {
         AAudioStream_close(stream);
         aaudio = nullptr;
         aaudioUp.store(false);
@@ -43573,7 +43573,7 @@ struct Audio : Mixer {
   }
   void stop() {
     if (aaudio) {
-      AAudio_stopStream(aaudio);
+      AAudioStream_requestStop(aaudio);
       AAudioStream_close(aaudio);
       aaudio = nullptr;
       aaudioUp.store(false);
