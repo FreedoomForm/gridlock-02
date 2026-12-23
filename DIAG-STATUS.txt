@@ -1,0 +1,81 @@
+run 51405435092
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat.txt
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14161 Dec 23 18:34 emulator.log
+-rw-r--r-- 1 runner runner 9800949 Dec 23 18:34 logcat.txt
+-rw-r--r-- 1 runner runner   12764 Dec 23 18:34 screenshot-180s.png
+-rw-r--r-- 1 runner runner   12764 Dec 23 18:33 screenshot-90s.png
+-rw-r--r-- 1 runner runner   14014 Dec 23 18:34 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+avdmanager did not create AVD; creating manually
+--- emulator.log tail ---
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAABM1iaDlIs0kWFbLIrL4HfmerJCA4GwYAVPP45PQ4tmnE/oTtwZdTK+985jOdrrKl2xE4AMjZKFVlsFnmUvBFX8HgvK6pFSeRCYaWZL6JSBz4IPTqGCH+JpKvGMmc2sSpVLrLloiZ5NEvlCNpH7Shd/HhTCzpD8Z7SZ3brJDaio61ILpfe8WLws3zwbQRuq3BnMMXZG+6J+d9iUF+LwfZVCQBskRseUNLrs/Jyqtntq9gEy5CA36RO8XV7WtNMVxkZMJrkBYc8GxwdQxMjlqMgICzVB2DbyVxX15vvINFqyALe/TtFZEw1xcNjhcLkop13EZPnMPK/L96YOMqxHhgJy8O120ieaV8ZNped7Z2DXiHi00daImTGjAjOW1xkuk6jznce6bd10fLwqKCmsGgw69HwNz2AzZ2Iqo/hT8beMmP3TbMGumDxONU6/R1ErYJANwuQb/9WNDRIme5OFLHxTWR/CotLlewdQIjA1uGYv14xbmH6KKPAkyuEF5TEZuxAo4aJyW1XtQyD+kA52lWO201Fo4RpmaBfqB1jLm5DpAIH3nLsyNjbMAChy5MMKpvdOpbraAf2oFPaDBceIi+cSQtZfoG+lecBmcWnm14CR8dm3Cp2CXegULbmcbpmulaTDQlBkHqPT6sir89mtXfuGavDvAv+D4+MtAuIRO8ZEGQIcQhwEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAABM1iaDlIs0kWFbLIrL4HfmerJCA4GwYAVPP45PQ4tmnE/oTtwZdTK+985jOdrrKl2xE4AMjZKFVlsFnmUvBFX8HgvK6pFSeRCYaWZL6JSBz4IPTqGCH+JpKvGMmc2sSpVLrLloiZ5NEvlCNpH7Shd/HhTCzpD8Z7SZ3brJDaio61ILpfe8WLws3zwbQRuq3BnMMXZG+6J+d9iUF+LwfZVCQBskRseUNLrs/Jyqtntq9gEy5CA36RO8XV7WtNMVxkZMJrkBYc8GxwdQxMjlqMgICzVB2DbyVxX15vvINFqyALe/TtFZEw1xcNjhcLkop13EZPnMPK/L96YOMqxHhgJy8O120ieaV8ZNped7Z2DXiHi00daImTGjAjOW1xkuk6jznce6bd10fLwqKCmsGgw69HwNz2AzZ2Iqo/hT8beMmP3TbMGumDxONU6/R1ErYJANwuQb/9WNDRIme5OFLHxTWR/CotLlewdQIjA1uGYv14xbmH6KKPAkyuEF5TEZuxAo4aJyW1XtQyD+kA52lWO201Fo4RpmaBfqB1jLm5DpAIH3nLsyNjbMAChy5MMKpvdOpbraAf2oFPaDBceIi+cSQtZfoG+lecBmcWnm14CR8dm3Cp2CXegULbmcbpmulaTDQlBkHqPT6sir89mtXfuGavDvAv+D4+MtAuIRO8ZEGQIcQhwEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2340
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fb682201000 as it is in the protected range from 0x7fb5c2200000 to 0x7fb682400000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3057/jwks/c8389630-1638-441b-b25d-6bb03919e08c/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3057/jwks/c8389630-1638-441b-b25d-6bb03919e08c for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3057.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 
+INFO         | setDisplayActiveConfig: id:0, 1080x2340
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 29300 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Wait for emulator (pid 3057) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
