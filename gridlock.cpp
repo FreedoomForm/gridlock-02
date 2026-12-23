@@ -75225,7 +75225,7 @@ struct AndroidWindow {
       // Poll with a short timeout so rendering stays continuous; the queue
       // still wakes immediately on input or lifecycle changes.
       id = ALooper_pollOnce(16, &fd, &events, (void **)&source);
-      if (id >= 0 && source && source->process) source->process(app, source, events);
+      if (id >= 0 && source && source->process) source->process(app, source);
       if (initDone) frame();
     }
     if (surf != EGL_NO_SURFACE) destroySurface();
