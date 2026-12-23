@@ -31,7 +31,10 @@ jobs:
           EXISTING=$(find /usr/local/lib/android* "$HOME" -maxdepth 6 -name sdkmanager -type f 2>/dev/null | head -1)
           echo "existing sdkmanager: $EXISTING"
           if [ -n "$EXISTING" ]; then
-            SDKROOT=$(dirname "$(dirname "$(dirname "$EXISTING")")")
+            SDKROOT=$(echo "$EXISTING" | sed -E 's|/cmdline-tools/[^/]+/bin/sdkmanager$||')
+            if [ "$SDKROOT" = "$EXISTING" ]; then
+              SDKROOT=$(dirname "$(dirname "$(dirname "$(dirname "$EXISTING")")")")
+            fi
             echo "using preinstalled SDK at $SDKROOT"
             echo "ANDROID_HOME=$SDKROOT" >> "$GITHUB_ENV"
             echo "ANDROID_SDK_ROOT=$SDKROOT" >> "$GITHUB_ENV"
