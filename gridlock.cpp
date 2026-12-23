@@ -99,7 +99,6 @@
 #define GL_RGBA16 0x8056
 #define GL_CLIP_DISTANCE0 0x3000
 #define GL_MULTISAMPLE 0x809D
-#define GL_SAMPLE_MASK 0x80A8
 #define glDrawBuffer(...) ((void)0)
 // Mobile drivers may not offer anisotropic filtering or depth clamping; the
 // desktop build always had them. Both helpers degrade quietly when absent.
@@ -43523,6 +43522,11 @@ struct Audio : Mixer {
     Mixer::render(L, Rr, n);
   }  // offline: waits for the sounds to be made
 #ifdef __ANDROID__
+  extern "C" {
+  aaudio_result_t AAudioStream_open(AAudioStreamBuilder *, AAudioStream **);
+  aaudio_result_t AAudioStream_start(AAudioStream *);
+  aaudio_result_t AAudioStream_stop(AAudioStream *);
+  }
   static int aaudioCb(AAudioStream *stream, void *userData, void *audioData, int numFrames) {
     Audio *self = (Audio *)userData;
     float *out = (float *)audioData;
@@ -43552,7 +43556,7 @@ struct Audio : Mixer {
     AAudioStreamBuilder_setDataCallback(builder, aaudioCb, this);
     AAudioStreamBuilder_setErrorCallback(builder, aaudioErrorCb, nullptr);
     AAudioStream *stream = nullptr;
-    if (AAudioStreamBuilder_open(builder, &stream) == AAUDIO_OK && stream) {
+    if (AAudioStream_open(builder, &stream) == AAUDIO_OK && stream) {
       aaudio = stream;
       aaudioUp.store(true);
       if (AAudioStream_start(stream) != AAUDIO_OK) {
@@ -75218,8 +75222,8 @@ struct AndroidWindow {
       android_poll_source *source = nullptr;
       // Poll with a short timeout so rendering stays continuous; the queue
       // still wakes immediately on input or lifecycle changes.
-      id = ALooper_pollOnce(app->looper, 16, &fd, &events, (void **)&source);
-      if (id >= 0 && source && source->process) source->process(source, events);
+      id = ALooper_pollOnce(16, &fd, &events, (void **)&source);
+      if (id >= 0 && source && source->process) source->process(app, source, events);
       if (initDone) frame();
     }
     if (surf != EGL_NO_SURFACE) destroySurface();
