@@ -53,6 +53,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
+#include <string>
 std::string gridlock_android_files_dir();  // defined further down
 // The r26.1 AAudio header does not expose these names for __ANDROID_API__ 26,
 // but libaaudio.so exports them.
