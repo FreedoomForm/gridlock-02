@@ -75155,6 +75155,7 @@ struct AndroidWindow {
   // hunting for a hidden folder. Built only from the CPU rasterizer + one
   // trivial shader, so it works even if the game code itself is broken.
   bool debugMode = false;
+  bool bootMode = false;
   GLuint debugTex = 0, debugProg = 0, debugVao = 0;
 
   void log(const char *m) { __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "%s", m); }
@@ -75194,6 +75195,14 @@ struct AndroidWindow {
   }
   void loading(float k) {
     if (surf == EGL_NO_SURFACE) return;
+    if (bootMode) {
+      char buf[48];
+      std::snprintf(buf, sizeof buf, "LOADING %d%%", (int)(k * 100));
+      buildTextScreen(std::string("GRIDLOCK 02\n\n") + buf);
+      drawDebug();
+      eglSwapBuffers(dpy, surf);
+      return;
+    }
     front.loading(k, 0, pw, ph);
     eglSwapBuffers(dpy, surf);
   }
@@ -75224,7 +75233,12 @@ struct AndroidWindow {
     std::string text = "GRIDLOCK 02 - CRASH REPORT\n\n";
     if (!crash.empty()) text += "crash.log:\n" + crash + "\n";
     text += "progress.log:\n" + prog;
-    // Render with the CPU rasterizer (no GL fonts needed).
+    return buildTextScreen(text);
+  }
+  // Renders ASCII text with the CPU rasterizer into a texture and draws it
+  // with one trivial, always-compiling program. Reused for the boot screen
+  // and the crash report, so it works even when the game renderer is broken.
+  bool buildTextScreen(const std::string &text) {
     const int TW = 1024, TH = 512;
     std::vector<uint8_t> px((size_t)TW * TH * 4, 0);
     CgCtx *g = CGBitmapContextCreate(px.data(), TW, TH, 32, TW * 4, nullptr, kCGImageAlphaPremultipliedLast);
@@ -75241,7 +75255,29 @@ struct AndroidWindow {
       pos = nl + 1;
     }
     CGContextRelease(g);
-    // Upload and draw with one trivial, always-compiling program.
+    if (!debugProg) {
+      GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+      const char *vsrc = "layout(location=0) in vec2 aP; out vec2 vUv; void main(){ vUv=aP*.5+.5; gl_Position=vec4(aP,0.,1.); }";
+      glShaderSource(vs, 1, &vsrc, nullptr); glCompileShader(vs);
+      GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+      const char *fsrc = "in vec2 vUv; out vec4 oC; uniform sampler2D uTex; void main(){ oC=texture(uTex,vUv); }";
+      glShaderSource(fs, 1, &fsrc, nullptr); glCompileShader(fs);
+      debugProg = glCreateProgram();
+      glAttachShader(debugProg, vs); glAttachShader(debugProg, fs); glLinkProgram(debugProg);
+      glDeleteShader(vs); glDeleteShader(fs);
+      glGenVertexArrays(1, &debugVao);
+      glBindVertexArray(debugVao);
+      float tri[6] = {-1, -1, 3, -1, -1, 3};
+      GLuint vb;
+      glGenBuffers(1, &vb);
+      glBindBuffer(GL_ARRAY_BUFFER, vb);
+      glBufferData(GL_ARRAY_BUFFER, sizeof tri, tri, GL_STATIC_DRAW);
+      glEnableVertexAttribArray(0);
+      glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
+      glBindVertexArray(0);
+      if (!debugProg) return false;
+    }
+    if (debugTex) glDeleteTextures(1, &debugTex);
     glGenTextures(1, &debugTex);
     glBindTexture(GL_TEXTURE_2D, debugTex);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
@@ -75251,26 +75287,7 @@ struct AndroidWindow {
     glPixelStorei(GL_UNPACK_FLIP_Y_WEBGL, GL_TRUE);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, TW, TH, 0, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
     glPixelStorei(GL_UNPACK_FLIP_Y_WEBGL, GL_FALSE);
-    GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-    const char *vsrc = "layout(location=0) in vec2 aP; out vec2 vUv; void main(){ vUv=aP*.5+.5; gl_Position=vec4(aP,0.,1.); }";
-    glShaderSource(vs, 1, &vsrc, nullptr); glCompileShader(vs);
-    GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-    const char *fsrc = "in vec2 vUv; out vec4 oC; uniform sampler2D uTex; void main(){ oC=texture(uTex,vUv); }";
-    glShaderSource(fs, 1, &fsrc, nullptr); glCompileShader(fs);
-    debugProg = glCreateProgram();
-    glAttachShader(debugProg, vs); glAttachShader(debugProg, fs); glLinkProgram(debugProg);
-    glDeleteShader(vs); glDeleteShader(fs);
-    glGenVertexArrays(1, &debugVao);
-    glBindVertexArray(debugVao);
-    float tri[6] = {-1, -1, 3, -1, -1, 3};
-    GLuint vb;
-    glGenBuffers(1, &vb);
-    glBindBuffer(GL_ARRAY_BUFFER, vb);
-    glBufferData(GL_ARRAY_BUFFER, sizeof tri, tri, GL_STATIC_DRAW);
-    glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
-    glBindVertexArray(0);
-    return debugProg != 0;
+    return true;
   }
   void drawDebug() {
     if (!debugProg || !debugTex) return;
@@ -75370,7 +75387,17 @@ struct AndroidWindow {
         if (dpy == EGL_NO_DISPLAY) { gridlockProgress("initEGL..."); initEGL(); gridlockProgress(dpy != EGL_NO_DISPLAY ? "initEGL ok" : "initEGL FAILED"); }
         if (makeSurface() && !initDone) {
           if (buildDebugScreen()) { debugMode = true; gridlockProgress("debug screen shown"); }
-          else { initDone = true; gridlockProgress("makeSurface ok, initGame..."); initGame(); gridlockProgress("initGame done"); }
+          else {
+            initDone = true;
+            bootMode = true;
+            buildTextScreen("GRIDLOCK 02\n\nLOADING...");
+            drawDebug();
+            eglSwapBuffers(dpy, surf);
+            gridlockProgress("makeSurface ok, initGame...");
+            initGame();
+            bootMode = false;
+            gridlockProgress("initGame done");
+          }
         }
         else gridlockProgress("makeSurface FAILED or already init");
         paused = false;
