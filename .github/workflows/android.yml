@@ -125,17 +125,23 @@ jobs:
         run: |
           set +e
           gradle --no-daemon --stacktrace assembleDebug > /tmp/build.log 2>&1
-          echo "exit=$?"
+          ec=$?
+          echo "exit=$ec"
           tail -60 /tmp/build.log
           find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \; || true
+          exit $ec
 
-      - name: Upload build log (always)
+      - name: Publish build log to ci-logs branch (always)
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: /tmp/build.log
-          if-no-files-found: ignore
+        run: |
+          set -x
+          cp /tmp/build.log CI-BUILD-LOG.txt 2>/dev/null || echo "no build log"
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git checkout -b ci-logs-$GITHUB_RUN_ID
+          git add CI-BUILD-LOG.txt
+          git commit -m "Build log for run $GITHUB_RUN_ID" || true
+          git push origin ci-logs-$GITHUB_RUN_ID
 
       - name: Fail if build failed
         if: steps.build.outcome == 'failure'
