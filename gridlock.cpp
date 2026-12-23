@@ -53,6 +53,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
+std::string gridlock_android_files_dir();  // defined further down
 // The r26.1 AAudio header does not expose these names for __ANDROID_API__ 26,
 // but libaaudio.so exports them.
 extern "C" {
@@ -817,6 +818,7 @@ layout(location=5) in vec4 aI0; layout(location=6) in vec4 aI1; layout(location=
 uniform mat4 uVP; uniform sampler2D uDef; uniform float uGust;
 #ifdef MIRROR
 uniform float uPlane;
+out float vClip;
 #endif
 #ifdef COLOUR
 out vec4 vN; out vec4 vC;
@@ -849,7 +851,7 @@ void main(){ vec3 p=aP,n=aN.xyz,sq=vec3(0.); float amt=0.; int m=int(aM.x*255.+.
   vP=w.xyz; vUV=aUV; vId=m|int(aM.w*255.+.5)<<8|int(aM.z*255.+.5)<<16; if(m==17&&aTint.w>0.&&fract(sin(dot(floor(aTint.rgb*63.),vec3(1.,7.,31.)))*43.7)>.42) vId|=1<<24; if(aDef>.5) vId|=1<<25;      // bit 24: this colour of car paint carries flakes; 25: the body is bent
 #endif
 #ifdef MIRROR
-  gl_ClipDistance[0]=w.y-uPlane-.012;
+  vClip=w.y-uPlane-.012;
 #endif
 }
 )GLSL";
@@ -867,6 +869,9 @@ vec2 leafUV(vec2 uv,float par){ if(par>.75) return uv; vec2 k=floor(uv),f=uv-k; 
 // the GPU than one that knows everything. LOW: the mirror image in puddles.
 static const char *FS_SCENE = R"GLSL(
 in vec3 vP; in vec4 vN; in vec2 vUV; in vec4 vC; flat in int vId;
+#ifdef MIRROR
+in float vClip;
+#endif
 #ifdef P_BASE
 in vec3 vB; in vec3 vK;                           // cars: the point on the undamaged body, and how much the skin there is squeezed
 float fold(float x){ x=abs(fract(x)-.5)*2.; return x*x*1.7+x*.3-1.; }
@@ -1052,6 +1057,9 @@ vec3 screenCol(int ch,vec2 u,float a,float seed){
 #endif
 
 void main(){
+#ifdef MIRROR
+  if(vClip>0.) discard;
+#endif
   vec3 Ng=normalize(cross(dFdx(vP),dFdy(vP))); vec3 V=uCam-vP; float dist=length(V); V/=dist; if(dot(Ng,V)<0.) Ng=-Ng;
   vec3 N=normalize(vN.xyz); if(dot(N,Ng)<0.) N=-N;
   int id=vId&255; float par=float((vId>>8)&255)/255.; vec3 alb=vC.rgb; float rough=vC.a, metal=0., em=float((vId>>16)&255)/255.*8.*uGain, alpha=1., spec=.04, clear=0., wrap=0.; vec3 emi=alb*em; vec2 uv=vUV; vec3 wet=vec3(0.),film=vec3(0.);
@@ -1460,8 +1468,20 @@ static GLuint compileStage(GLenum t, const char *name, const char *src, bool com
   if (!ok) {
     char log[4096];
     glGetShaderInfoLog(s, sizeof log, nullptr, log);
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_ERROR, "GRIDLOCK02", "shader %s failed: %s", name, log);
+    {  // keep a copy the user can find without adb
+      const std::string d = gridlock_android_files_dir();
+      if (!d.empty()) {
+        FILE *f = fopen((d + "/shader_error.log").c_str(), "a");
+        if (f) { fprintf(f, "shader %s failed:\n%s\n\n", name, log); fclose(f); }
+      }
+    }
+    return 0;
+#else
     fprintf(stderr, "shader %s failed:\n%s\n", name, log);
     exit(1);
+#endif
   }
   return s;
 }
@@ -1469,6 +1489,9 @@ static Prog makeProg(const char *name, const char *vs, const char *fs, const std
   Prog p;
   p.id = glCreateProgram();
   GLuint a = compileStage(GL_VERTEX_SHADER, name, vs, vsCommon, defs), b = compileStage(GL_FRAGMENT_SHADER, name, fs, fsCommon, defs);
+#ifdef __ANDROID__
+  if (!a || !b) return p;  // dummy program: draws nothing, app stays alive
+#endif
   glAttachShader(p.id, a);
   glAttachShader(p.id, b);
   glLinkProgram(p.id);
@@ -1477,8 +1500,17 @@ static Prog makeProg(const char *name, const char *vs, const char *fs, const std
   if (!ok) {
     char log[4096];
     glGetProgramInfoLog(p.id, sizeof log, nullptr, log);
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_ERROR, "GRIDLOCK02", "link %s failed: %s", name, log);
+    { const std::string d = gridlock_android_files_dir();
+      if (!d.empty()) { FILE *f = fopen((d + "/shader_error.log").c_str(), "a");
+        if (f) { fprintf(f, "link %s failed:\n%s\n\n", name, log); fclose(f); } } }
+    p.id = 0;
+    return p;
+#else
     fprintf(stderr, "link %s failed:\n%s\n", name, log);
     exit(1);
+#endif
   }
   glDeleteShader(a);
   glDeleteShader(b);
@@ -3387,11 +3419,15 @@ struct Renderer {
       glScissor(rc[0], rc[1], rc[2], rc[3]);
       glClearColor(0, 0, 0, 0);
       glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
+#ifndef __ANDROID__
       glEnable(GL_CLIP_DISTANCE0);
+#endif
       see(Cull(RVP, true), all, rcam, px * 3, 0, 260);
       float w = (float)refl.w, h = (float)refl.h;
       opaque(low, RVP, rcam, w, h, inMirror);
+#ifndef __ANDROID__
       glDisable(GL_CLIP_DISTANCE0);
+#endif
       drawSky(RVP, rcam, w, h);
       glEnable(GL_BLEND);
       glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
