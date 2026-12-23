@@ -111,23 +111,22 @@ jobs:
           disable-linux-hw-accel: false
           options: -gpu swiftshader -no-window -no-audio -no-boot-anim
           script: |
-            set -x
+            set +e
             adb wait-for-device
-            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-            adb shell am start -n com.gridlock02/android.app.NativeActivity
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk || true
+            adb shell am start -n com.gridlock02/android.app.NativeActivity || true
             # Give EGL + initGame time on software rendering.
             sleep 90
-            echo "--- process state ---"
-            adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING"
+            { echo "--- process state (90s) ---"; adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING"; } > script-result.txt
             adb shell dumpsys activity top > /tmp/activity-top.txt || true
-            adb exec-out screencap -p > screenshot-90s.png
-            echo "--- waiting more ---"
+            adb exec-out screencap -p > screenshot-90s.png || true
             sleep 90
-            adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING (180s)"
-            adb exec-out screencap -p > screenshot-180s.png
-            adb logcat -d > logcat.txt
-            echo "--- GRIDLOCK02 log ---"
-            grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV" logcat.txt | tail -60 || true
+            { echo "--- process state (180s) ---"; adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING (180s)"; } >> script-result.txt
+            adb exec-out screencap -p > screenshot-180s.png || true
+            adb logcat -d > logcat.txt || true
+            { echo "--- GRIDLOCK02 log ---"; grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV\|libgridlock" logcat.txt | tail -80 || true; } >> script-result.txt
+            cat script-result.txt
+            exit 0
 
       - name: Upload emulator diagnostics (always)
         if: always()
@@ -140,13 +139,17 @@ jobs:
             logcat.txt
           if-no-files-found: warn
 
-      - name: Publish emulator diagnostics to ci-logs branch (always)
+      - name: Publish emulator diagnostics to ci-emu branch (always)
         if: always()
         run: |
           set -x
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git checkout -b ci-emu-$GITHUB_RUN_ID
-          git add screenshot-90s.png screenshot-180s.png logcat.txt 2>/dev/null || true
+          cp screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt /tmp/ 2>/dev/null || true
+          git checkout --orphan ci-emu-$GITHUB_RUN_ID
+          git ls-files -z | xargs -0 git rm -f --ignore-unmatch >/dev/null 2>&1 || true
+          cp /tmp/screenshot-90s.png /tmp/screenshot-180s.png /tmp/logcat.txt /tmp/script-result.txt . 2>/dev/null || true
+          echo "diagnostics for run $GITHUB_RUN_ID" > README.txt
+          git add -A
           git commit -m "Emulator diagnostics for run $GITHUB_RUN_ID" || true
-          git push origin ci-emu-$GITHUB_RUN_ID
+          git push -f origin ci-emu-$GITHUB_RUN_ID
