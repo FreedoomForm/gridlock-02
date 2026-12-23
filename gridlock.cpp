@@ -97,6 +97,9 @@
 // in ES 3.0: depth-only passes simply draw into the depth attachment.
 #define GL_DEPTH_CLAMP 0x864F
 #define GL_RGBA16 0x8056
+#define GL_CLIP_DISTANCE0 0x3000
+#define GL_MULTISAMPLE 0x809D
+#define GL_SAMPLE_MASK 0x80A8
 #define glDrawBuffer(...) ((void)0)
 // Mobile drivers may not offer anisotropic filtering or depth clamping; the
 // desktop build always had them. Both helpers degrade quietly when absent.
@@ -2742,8 +2745,8 @@ struct Renderer {
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, msCol);
     glGenTextures(1, &msDep);
     glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, msDep);
-    #ifdef __ANDROID__
-    glTexImage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_DEPTH_COMPONENT24, w, h, GL_TRUE);
+#ifdef __ANDROID__
+    glTexStorage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_DEPTH_COMPONENT24, w, h);
 #else
     glTexImage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_DEPTH_COMPONENT32F, w, h, GL_TRUE);
 #endif
@@ -3144,6 +3147,10 @@ struct Renderer {
   float budget = 13.5f;
   bool dozing = false;  // dozing: only a few pictures a second are made and the chip runs at its slowest, which says nothing about what it can do
   int tqTurn = 0;       // only one picture in four is timed: asking costs a break in the GPU's work
+#ifdef __ANDROID__
+  void clockStart() {}
+  void clockStop() {}
+#else
   void clockStart() {
     if (tqTurn = (tqTurn + 1) & 3; tqTurn) return;
     if (!tq[0]) glGenQueries(4, tq);
@@ -3168,6 +3175,7 @@ struct Renderer {
     tqOn[tqAt] = true;
     tqAt = (tqAt + 1) & 3;
   }
+#endif
   bool lite =
       false;  // the last resort for slow graphics: coarser meshes sooner, no mirrored scene, no beams of light, no reflections of the screen on dry ground
   void pace() {
@@ -43515,7 +43523,7 @@ struct Audio : Mixer {
     Mixer::render(L, Rr, n);
   }  // offline: waits for the sounds to be made
 #ifdef __ANDROID__
-  static void aaudioCb(AAudioStream *stream, void *audioData, int numFrames, void *userData) {
+  static int aaudioCb(AAudioStream *stream, void *userData, void *audioData, int numFrames) {
     Audio *self = (Audio *)userData;
     float *out = (float *)audioData;
     if (numFrames <= 0 || !out) return;
@@ -43529,8 +43537,9 @@ struct Audio : Mixer {
       out[i * 2 + 1] = self->aR[i];
     }
     (void)stream;
+    return 0;
   }
-  static void aaudioErrorCb(AAudioStream *, AAudioStreamState, void *) {}
+  static void aaudioErrorCb(AAudioStream *, void *, int) {}
   void start() {
     prepare();
     radio.start((double)(time(nullptr) % 90000));

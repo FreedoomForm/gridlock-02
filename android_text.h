@@ -22,6 +22,8 @@ enum { kCGLineCapRound = 1 };
 enum { kCGBlendModeClear = 1 };
 typedef void *CGColorSpaceRef;
 typedef void *CGImageRef;
+struct CgCtx;
+typedef CgCtx *CGContextRef;
 
 
 struct CGCol { float r = 1, g = 1, b = 1, a = 1; };
