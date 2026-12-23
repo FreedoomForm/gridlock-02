@@ -75158,6 +75158,10 @@ struct AndroidWindow {
   bool bootMode = false;
   bool es3Ok = false;  // false only when falling back to ES 2.0 for diagnostics
   GLuint debugTex = 0, debugProg = 0, debugVao = 0;
+  // Snapshot of the PREVIOUS run's logs, taken in capturePreviousRun()
+  // before this run appends anything. buildDebugScreen() reads only these.
+  std::string prevCrash, prevProg;
+  bool prevValid = false;
 
   void log(const char *m) { __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "%s", m); }
 
@@ -75227,20 +75231,33 @@ struct AndroidWindow {
     fclose(f);
     return out;
   }
-  bool buildDebugScreen() {
-    const std::string crash = readTail("/sdcard/Android/data/com.gridlock02/files/crash.log", 1200);
-    const std::string prog = readTail("/sdcard/Android/data/com.gridlock02/files/progress.log", 2400);
-    if (crash.empty() && prog.empty()) return false;
-    // A clean exit ends progress.log with "android_main exited"; anything
-    // else means the previous run died somewhere.
-    size_t lastNl = prog.rfind('\n');
-    std::string lastLine = prog.substr(lastNl == std::string::npos ? 0 : lastNl + 1);
+  // MUST run before the first gridlockProgress() of a new android_main:
+  // reads the previous run's logs, decides whether it ended badly, then
+  // truncates both files so this run starts with a clean progress trail.
+  void capturePreviousRun() {
+    const char *crashPath = "/sdcard/Android/data/com.gridlock02/files/crash.log";
+    const char *progPath = "/sdcard/Android/data/com.gridlock02/files/progress.log";
+    prevCrash = readTail(crashPath, 1200);
+    prevProg = readTail(progPath, 2400);
+    std::string lastLine;
+    size_t lastNl = prevProg.rfind('\n');
+    lastLine = prevProg.substr(lastNl == std::string::npos ? 0 : lastNl + 1);
     while (!lastLine.empty() && (lastLine.back() == '\n' || lastLine.back() == '\r')) lastLine.pop_back();
-    if (crash.empty() && lastLine == "android_main exited") return false;
+    // Fresh install (both empty) or a clean exit -> no report.
+    prevValid = !prevCrash.empty() || (!prevProg.empty() && lastLine != "android_main exited");
+    remove(crashPath);
+    int fd = open(progPath, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd >= 0) close(fd);
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02",
+                        "prev run: valid=%d crash=%zu prog=%zu last='%s'",
+                        (int)prevValid, prevCrash.size(), prevProg.size(), lastLine.c_str());
+  }
+  bool buildDebugScreen() {
+    if (!prevValid) return false;
     // Compose the report as plain ASCII lines.
     std::string text = "GRIDLOCK 02 - CRASH REPORT\n\n";
-    if (!crash.empty()) text += "crash.log:\n" + crash + "\n";
-    text += "progress.log:\n" + prog;
+    if (!prevCrash.empty()) text += "crash.log:\n" + prevCrash + "\n";
+    text += "progress.log:\n" + prevProg;
     return buildTextScreen(text);
   }
   // Renders ASCII text with the CPU rasterizer into a texture and draws it
@@ -75452,8 +75469,23 @@ struct AndroidWindow {
     game.frame(dt, 0, pw, ph, scale * R.scale);
     eglSwapBuffers(dpy, surf);
   }
+  // AndroidWindow is static but the activity can be destroyed and recreated
+  // (rotation / config change). Without this the new android_main sees the
+  // old quit==true and a terminated EGL display and exits instantly.
+  void resetState() {
+    quit = false;
+    dpy = EGL_NO_DISPLAY;
+    surf = EGL_NO_SURFACE;
+    ctx = EGL_NO_CONTEXT;
+    ready = paused = initDone = false;
+    debugMode = bootMode = false;
+    es3Ok = false;
+    debugTex = debugProg = debugVao = 0;
+    pw = ph = 1;
+  }
   void run(android_app *a) {
     app = a;
+    resetState();
     app->onAppCmd = [](android_app *a2, int32_t cmd) { ((AndroidWindow *)a2->userData)->onCmd(cmd); };
     app->onInputEvent = [](android_app *a2, AInputEvent *ev) { ((AndroidWindow *)a2->userData)->onInput(ev); return 1; };
     app->userData = this;
@@ -75504,6 +75536,7 @@ static AndroidWindow androidWindow;
 
 extern "C" void android_main(android_app *app) {
   gridlockInstallCrashHandler();
+  androidWindow.capturePreviousRun();  // before any progress.log write
   gridlockProgress("android_main entered");
   androidWindow.run(app);
   gridlockProgress("android_main exited");
