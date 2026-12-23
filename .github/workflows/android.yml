@@ -119,10 +119,27 @@ jobs:
           echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
 
       - name: Build debug APK
+        id: build
+        continue-on-error: true
         working-directory: android
         run: |
-          gradle --no-daemon --stacktrace assembleDebug
-          find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \;
+          set +e
+          gradle --no-daemon --stacktrace assembleDebug > /tmp/build.log 2>&1
+          echo "exit=$?"
+          tail -60 /tmp/build.log
+          find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \; || true
+
+      - name: Upload build log (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: /tmp/build.log
+          if-no-files-found: ignore
+
+      - name: Fail if build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
 
       - name: Rename APK
         run: |
