@@ -108,8 +108,10 @@ jobs:
           set +e
           export ANDROID_HOME="$ANDROID_HOME"
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n gridlock -k "system-images;android-34;google_apis;x86_64" --device "pixel_5" --force > /tmp/avd.log 2>&1 || true
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n gridlock --package "system-images;android-34;google_apis;x86_64" --device "pixel_5" --force > /tmp/avd.log 2>&1
           cat /tmp/avd.log
+          ls -la "$HOME/.android/avd" || true
+          test -f "$HOME/.android/avd/gridlock.ini"
           if [ -c /dev/kvm ]; then ACCEL="-accel on"; else ACCEL="-accel off"; fi
           echo "accel: $ACCEL"
           nohup emulator -avd gridlock -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect $ACCEL -qemu -serial file:/tmp/qemu.log > emulator.log 2>&1 &
@@ -152,7 +154,7 @@ jobs:
           set +e
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          { echo "run $GITHUB_RUN_ID"; git status --porcelain; ls -la screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log 2>&1; echo "--- emulator.log tail ---"; tail -60 emulator.log 2>&1; } > DIAG-STATUS.txt
+          { echo "run $GITHUB_RUN_ID"; git status --porcelain; ls -la screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log 2>&1; echo "--- avd.log ---"; cat /tmp/avd.log 2>&1; echo "--- emulator.log tail ---"; tail -60 emulator.log 2>&1; } > DIAG-STATUS.txt
           git checkout -f HEAD || echo "checkout failed" >> DIAG-STATUS.txt
           for f in screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log; do
             if [ -f "$f" ]; then git add -f "$f" || echo "add $f failed" >> DIAG-STATUS.txt; fi
