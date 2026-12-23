@@ -9,6 +9,9 @@ on:
       - 'android/**'
       - '.github/workflows/android-emulator.yml'
 
+permissions:
+  contents: write
+
 jobs:
   emulate:
     runs-on: ubuntu-latest
