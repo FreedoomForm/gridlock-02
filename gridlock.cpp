@@ -75116,9 +75116,6 @@ static void gridlockCrashHandler(int sig, siginfo_t *info, void *) {
     char buf[256];
     int n = std::snprintf(buf, sizeof buf, "signal %d fault=%p\n", sig, info ? (void *)info->si_addr : (void *)0);
     if (n > 0) (void)!write(fd, buf, (size_t)n);
-    void *frames[16];
-    int cnt = backtrace(frames, 16);
-    backtrace_symbols_fd(frames, cnt, fd);
     (void)!write(fd, "\n---\n", 5);
     close(fd);
   }
