@@ -44,7 +44,7 @@
 #include <aaudio/AAudio.h>
 #include <android/input.h>
 #include <android/log.h>
-#include <android/native_app_glue.h>
+#include <android_native_app_glue.h>
 #include <android/native_window.h>
 #include <dlfcn.h>
 #include <fcntl.h>
