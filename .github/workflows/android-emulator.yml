@@ -139,3 +139,14 @@ jobs:
             screenshot-180s.png
             logcat.txt
           if-no-files-found: warn
+
+      - name: Publish emulator diagnostics to ci-logs branch (always)
+        if: always()
+        run: |
+          set -x
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git checkout -b ci-emu-$GITHUB_RUN_ID
+          git add screenshot-90s.png screenshot-180s.png logcat.txt 2>/dev/null || true
+          git commit -m "Emulator diagnostics for run $GITHUB_RUN_ID" || true
+          git push origin ci-emu-$GITHUB_RUN_ID
