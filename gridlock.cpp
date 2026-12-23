@@ -75353,15 +75353,24 @@ struct AndroidWindow {
   }
   std::string getFilesDir() {
     if (!filesDir.empty()) return filesDir;
-    JNIEnv *env = app->activity->env;
+    // android_main runs on the glue thread, which is NOT attached to the JVM,
+    // and activity->env is the UI thread's JNIEnv. Attach this thread and use
+    // our own env (AttachCurrentThread is a no-op if already attached).
+    JNIEnv *env = nullptr;
+    JavaVM *vm = app->activity->vm;
+    if (!vm || vm->AttachCurrentThread(&env, nullptr) != JNI_OK || !env) {
+      __android_log_print(ANDROID_LOG_ERROR, "GRIDLOCK02", "AttachCurrentThread failed");
+      return filesDir;
+    }
     jclass cls = env->GetObjectClass(app->activity->clazz);
     jmethodID mid = env->GetMethodID(cls, "getFilesDir", "()Ljava/io/File;");
-    if (!mid) return filesDir;
+    if (!mid) { if (env->ExceptionCheck()) env->ExceptionClear(); return filesDir; }
     jobject file = env->CallObjectMethod(app->activity->clazz, mid);
-    if (!file) return filesDir;
+    if (!file) { if (env->ExceptionCheck()) env->ExceptionClear(); return filesDir; }
     jmethodID gid = env->GetMethodID(env->GetObjectClass(file), "getAbsolutePath", "()Ljava/lang/String;");
+    if (!gid) { if (env->ExceptionCheck()) env->ExceptionClear(); return filesDir; }
     jstring js = (jstring)env->CallObjectMethod(file, gid);
-    if (!js) return filesDir;
+    if (!js) { if (env->ExceptionCheck()) env->ExceptionClear(); return filesDir; }
     const char *utf = env->GetStringUTFChars(js, nullptr);
     filesDir = utf ? utf : "";
     if (utf) env->ReleaseStringUTFChars(js, utf);
