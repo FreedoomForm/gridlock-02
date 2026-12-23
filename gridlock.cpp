@@ -53,6 +53,13 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
+// The r26.1 AAudio header does not expose these names for __ANDROID_API__ 26,
+// but libaaudio.so exports them.
+extern "C" {
+aaudio_result_t AAudioStream_open(AAudioStreamBuilder *, AAudioStream **);
+aaudio_result_t AAudioStream_start(AAudioStream *);
+aaudio_result_t AAudioStream_stop(AAudioStream *);
+}
 #else
 #define GL_SILENCE_DEPRECATION
 #include <AudioToolbox/AudioToolbox.h>
@@ -43522,11 +43529,6 @@ struct Audio : Mixer {
     Mixer::render(L, Rr, n);
   }  // offline: waits for the sounds to be made
 #ifdef __ANDROID__
-  extern "C" {
-  aaudio_result_t AAudioStream_open(AAudioStreamBuilder *, AAudioStream **);
-  aaudio_result_t AAudioStream_start(AAudioStream *);
-  aaudio_result_t AAudioStream_stop(AAudioStream *);
-  }
   static int aaudioCb(AAudioStream *stream, void *userData, void *audioData, int numFrames) {
     Audio *self = (Audio *)userData;
     float *out = (float *)audioData;
@@ -75223,7 +75225,7 @@ struct AndroidWindow {
       // Poll with a short timeout so rendering stays continuous; the queue
       // still wakes immediately on input or lifecycle changes.
       id = ALooper_pollOnce(16, &fd, &events, (void **)&source);
-      if (id >= 0 && source && source->process) source->process(app, source, events);
+      if (id >= 0 && source && source->process) source->process(app, events);
       if (initDone) frame();
     }
     if (surf != EGL_NO_SURFACE) destroySurface();
