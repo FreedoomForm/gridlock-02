@@ -23,7 +23,6 @@ jobs:
           java-version: '17'
 
       - name: Install cmdline-tools (prefer preinstalled SDK)
-        id: cmdtools
         run: |
           set -x
           EXISTING=$(find /usr/local/lib/android* "$HOME" -maxdepth 6 -name sdkmanager -type f 2>/dev/null | head -1)
@@ -58,15 +57,16 @@ jobs:
         run: |
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
 
-      - name: Install platform 34
+      - name: Install platform, emulator, system image
         run: |
-          if [ ! -d "$ANDROID_HOME/platforms/android-34" ]; then
-            for i in 1 2 3; do
-              "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools" && break
-              echo "platform install attempt $i failed; retrying"; sleep 15
-            done
-          fi
-          test -d "$ANDROID_HOME/platforms/android-34" && test -d "$ANDROID_HOME/build-tools/34.0.0"
+          set -x
+          for i in 1 2 3; do
+            "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools" "emulator" "system-images;android-34;google_apis;x86_64" && break
+            echo "SDK install attempt $i failed; retrying"; sleep 15
+          done
+          test -x "$ANDROID_HOME/emulator/emulator"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          ls "$ANDROID_HOME/system-images/android-34/google_apis/x86_64" | head
 
       - name: Install NDK 26.3
         run: |
@@ -100,44 +100,45 @@ jobs:
           gradle --no-daemon --stacktrace assembleDebug
           ls -lh app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Run in emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          profile: generic
-          disable-spellchecking: true
-          disable-linux-hw-accel: false
-          options: -gpu swiftshader -no-window -no-audio -no-boot-anim
-          script: |
-            set +e
-            adb wait-for-device
-            adb install -r android/app/build/outputs/apk/debug/app-debug.apk || true
-            adb shell am start -n com.gridlock02/android.app.NativeActivity || true
-            # Give EGL + initGame time on software rendering.
-            sleep 90
-            { echo "--- process state (90s) ---"; adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING"; } > script-result.txt
-            adb shell dumpsys activity top > /tmp/activity-top.txt || true
-            adb exec-out screencap -p > screenshot-90s.png || true
-            sleep 90
-            { echo "--- process state (180s) ---"; adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING (180s)"; } >> script-result.txt
-            adb exec-out screencap -p > screenshot-180s.png || true
-            adb logcat -d > logcat.txt || true
-            { echo "--- GRIDLOCK02 log ---"; grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV\|libgridlock" logcat.txt | tail -80 || true; } >> script-result.txt
-            cat script-result.txt
-            exit 0
+      - name: Create AVD and run emulator
+        run: |
+          set +e
+          export ANDROID_HOME="$ANDROID_HOME"
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n gridlock -k "system-images;android-34;google_apis;x86_64" --device "pixel_5" --force > /tmp/avd.log 2>&1 || true
+          cat /tmp/avd.log
+          if [ -c /dev/kvm ]; then ACCEL="-accel on"; else ACCEL="-accel off"; fi
+          echo "accel: $ACCEL"
+          nohup emulator -avd gridlock -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect $ACCEL -qemu -serial file:/tmp/qemu.log > emulator.log 2>&1 &
+          echo $! > /tmp/emulator.pid
+          # Wait for boot (up to 6 minutes).
+          for i in $(seq 1 72); do
+            BOOT=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            echo "boot check $i: '$BOOT'"
+            if [ "$BOOT" = "1" ]; then break; fi
+            sleep 5
+          done
+          adb shell getprop sys.boot_completed || true
+          tail -40 emulator.log || true
 
-      - name: Upload emulator diagnostics (always)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: emulator-diagnostics
-          path: |
-            screenshot-90s.png
-            screenshot-180s.png
-            logcat.txt
-          if-no-files-found: warn
+      - name: Install, launch and capture
+        run: |
+          set +e
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb wait-for-device
+          adb install -r android/app/build/outputs/apk/debug/app-debug.apk || true
+          adb shell am start -n com.gridlock02/android.app.NativeActivity || true
+          sleep 90
+          { echo "--- process state (90s) ---"; adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING"; } > script-result.txt
+          adb exec-out screencap -p > screenshot-90s.png || true
+          sleep 90
+          { echo "--- process state (180s) ---"; adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING (180s)"; } >> script-result.txt
+          adb exec-out screencap -p > screenshot-180s.png || true
+          adb logcat -d > logcat.txt || true
+          { echo "--- GRIDLOCK02 log ---"; grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV\|libgridlock" logcat.txt | tail -80 || true; } >> script-result.txt
+          cat script-result.txt
+          cat emulator.log | tail -20 || true
+          if [ -f /tmp/emulator.pid ]; then kill $(cat /tmp/emulator.pid) || true; fi
 
       - name: Publish emulator diagnostics to ci-emu branch (always)
         if: always()
@@ -145,11 +146,11 @@ jobs:
           set -x
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          cp screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt /tmp/ 2>/dev/null || true
+          cp screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log /tmp/ 2>/dev/null || true
           git checkout --orphan ci-emu-$GITHUB_RUN_ID
           git ls-files -z | xargs -0 git rm -f --ignore-unmatch >/dev/null 2>&1 || true
-          cp /tmp/screenshot-90s.png /tmp/screenshot-180s.png /tmp/logcat.txt /tmp/script-result.txt . 2>/dev/null || true
+          cp /tmp/screenshot-90s.png /tmp/screenshot-180s.png /tmp/logcat.txt /tmp/script-result.txt /tmp/emulator.log . 2>/dev/null || true
           echo "diagnostics for run $GITHUB_RUN_ID" > README.txt
           git add -A
           git commit -m "Emulator diagnostics for run $GITHUB_RUN_ID" || true
-          git push -f origin ci-emu-$GITHUB_RUN_ID
+          git push -f origin ci-emu-$GITHUB_RUN_ID || true
