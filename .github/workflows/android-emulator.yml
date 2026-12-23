@@ -1,0 +1,141 @@
+name: Android Emulator Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/1b55586e-gridlock-02]
+    paths:
+      - 'gridlock.cpp'
+      - 'android/**'
+      - '.github/workflows/android-emulator.yml'
+
+jobs:
+  emulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install cmdline-tools (prefer preinstalled SDK)
+        id: cmdtools
+        run: |
+          set -x
+          EXISTING=$(find /usr/local/lib/android* "$HOME" -maxdepth 6 -name sdkmanager -type f 2>/dev/null | head -1)
+          echo "existing sdkmanager: $EXISTING"
+          if [ -n "$EXISTING" ]; then
+            SDKROOT=$(dirname "$(dirname "$(dirname "$EXISTING")")")
+            echo "using preinstalled SDK at $SDKROOT"
+            echo "ANDROID_HOME=$SDKROOT" >> "$GITHUB_ENV"
+            echo "ANDROID_SDK_ROOT=$SDKROOT" >> "$GITHUB_ENV"
+            echo "SDKMANAGER=$EXISTING" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          export ANDROID_HOME="$HOME/Android/Sdk"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          for i in 1 2 3 4 5 6; do
+            curl -fL --retry 2 --retry-delay 3 -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076701_latest.zip
+            if [ -s /tmp/cmdtools.zip ] && [ "$(stat -c%s /tmp/cmdtools.zip)" -gt 1000000 ]; then break; fi
+            echo "download attempt $i failed; retrying"; sleep 10
+          done
+          unzip -q -o /tmp/cmdtools.zip -d "$ANDROID_HOME/cmdline-tools"
+          if [ -d "$ANDROID_HOME/cmdline-tools/cmdline-tools" ]; then
+            rm -rf "$ANDROID_HOME/cmdline-tools/latest"
+            mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          fi
+          test -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "SDKMANAGER=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" >> "$GITHUB_ENV"
+
+      - name: Accept licenses
+        run: |
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
+
+      - name: Install platform 34
+        run: |
+          if [ ! -d "$ANDROID_HOME/platforms/android-34" ]; then
+            for i in 1 2 3; do
+              "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" "platform-tools" && break
+              echo "platform install attempt $i failed; retrying"; sleep 15
+            done
+          fi
+          test -d "$ANDROID_HOME/platforms/android-34" && test -d "$ANDROID_HOME/build-tools/34.0.0"
+
+      - name: Install NDK 26.3
+        run: |
+          if [ ! -d "$ANDROID_HOME/ndk/26.3.11579264" ]; then
+            for i in 1 2 3; do
+              "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;26.3.11579264" && break
+              echo "NDK install attempt $i failed; retrying"; sleep 15
+            done
+          fi
+          test -d "$ANDROID_HOME/ndk/26.3.11579264"
+
+      - name: Install CMake 3.22.1
+        run: |
+          if [ ! -d "$ANDROID_HOME/cmake/3.22.1" ]; then
+            for i in 1 2 3; do
+              "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "cmake;3.22.1" && break
+              echo "CMake install attempt $i failed; retrying"; sleep 15
+            done
+          fi
+          test -d "$ANDROID_HOME/cmake/3.22.1"
+
+      - name: Download Gradle 8.7
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          gradle --no-daemon --stacktrace assembleDebug
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Run in emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: generic
+          disable-spellchecking: true
+          disable-linux-hw-accel: false
+          options: -gpu swiftshader -no-window -no-audio -no-boot-anim
+          script: |
+            set -x
+            adb wait-for-device
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n com.gridlock02/android.app.NativeActivity
+            # Give EGL + initGame time on software rendering.
+            sleep 90
+            echo "--- process state ---"
+            adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING"
+            adb shell dumpsys activity top > /tmp/activity-top.txt || true
+            adb exec-out screencap -p > screenshot-90s.png
+            echo "--- waiting more ---"
+            sleep 90
+            adb shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING (180s)"
+            adb exec-out screencap -p > screenshot-180s.png
+            adb logcat -d > logcat.txt
+            echo "--- GRIDLOCK02 log ---"
+            grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV" logcat.txt | tail -60 || true
+
+      - name: Upload emulator diagnostics (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-diagnostics
+          path: |
+            screenshot-90s.png
+            screenshot-180s.png
+            logcat.txt
+          if-no-files-found: warn
