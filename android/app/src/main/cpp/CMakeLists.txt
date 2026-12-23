@@ -16,8 +16,14 @@ target_compile_options(gridlock PRIVATE
 target_include_directories(gridlock PRIVATE
     ${ANDROID_NDK}/sources/android/native_app_glue
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../../..)
+# native_app_glue must be pulled in whole: nothing in gridlock.cpp references
+# ANativeActivity_onCreate directly (NativeActivity finds it by name at load
+# time), so a normal static link would drop it and the app would fail with
+# "undefined symbol: ANativeActivity_onCreate".
 target_link_libraries(gridlock
+    -Wl,--whole-archive
     native_app_glue
+    -Wl,--no-whole-archive
     android
     log
     EGL
