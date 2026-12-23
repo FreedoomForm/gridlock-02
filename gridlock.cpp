@@ -2746,7 +2746,7 @@ struct Renderer {
     glGenTextures(1, &msDep);
     glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, msDep);
 #ifdef __ANDROID__
-    glTexStorage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_DEPTH_COMPONENT24, w, h);
+    glTexStorage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_DEPTH_COMPONENT24, w, h, GL_TRUE);
 #else
     glTexImage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_DEPTH_COMPONENT32F, w, h, GL_TRUE);
 #endif
@@ -43526,7 +43526,7 @@ struct Audio : Mixer {
   static int aaudioCb(AAudioStream *stream, void *userData, void *audioData, int numFrames) {
     Audio *self = (Audio *)userData;
     float *out = (float *)audioData;
-    if (numFrames <= 0 || !out) return;
+    if (numFrames <= 0 || !out) return 0;
     if ((int)self->aL.size() < numFrames) {
       self->aL.resize(numFrames);
       self->aR.resize(numFrames);
@@ -43552,23 +43552,23 @@ struct Audio : Mixer {
     AAudioStreamBuilder_setDataCallback(builder, aaudioCb, this);
     AAudioStreamBuilder_setErrorCallback(builder, aaudioErrorCb, nullptr);
     AAudioStream *stream = nullptr;
-    if (AAudio_openStream(builder, &stream) == AAUDIO_OK && stream) {
+    if (AAudioStreamBuilder_open(builder, &stream) == AAUDIO_OK && stream) {
       aaudio = stream;
       aaudioUp.store(true);
-      if (AAudio_startStream(stream) != AAUDIO_OK) {
-        AAudio_closeStream(stream);
+      if (AAudioStream_start(stream) != AAUDIO_OK) {
+        AAudioStream_close(stream);
         aaudio = nullptr;
         aaudioUp.store(false);
       }
     } else {
       aaudioUp.store(false);
     }
-    AAudio_destroyStreamBuilder(builder);
+    AAudioStreamBuilder_delete(builder);
   }
   void stop() {
     if (aaudio) {
-      AAudio_stopStream(aaudio);
-      AAudio_closeStream(aaudio);
+      AAudioStream_stop(aaudio);
+      AAudioStream_close(aaudio);
       aaudio = nullptr;
       aaudioUp.store(false);
     }
@@ -72027,7 +72027,11 @@ struct Chart {
         }
       }
     glBindVertexArray(vao);
+#ifdef __ANDROID__
+    for (size_t i = 0; i < from.size(); i++) glDrawArrays(GL_TRIANGLES, from[i], many[i]);
+#else
     glMultiDrawArrays(GL_TRIANGLES, from.data(), many.data(), (GLsizei)from.size());
+#endif
     if (rn) {
       glBindVertexArray(rao);
       glDrawArrays(GL_TRIANGLES, 0, rn);
@@ -75175,7 +75179,7 @@ struct AndroidWindow {
         paused = false;
         break;
       case APP_CMD_TERM_WINDOW: destroySurface(); break;
-      case APP_CMD_LOSE_FOCUS:
+      case APP_CMD_LOST_FOCUS:
       case APP_CMD_PAUSE:
         paused = true;
         if (ready && game.mode == Game::PLAY) { game.mode = Game::PAUSE; front.openPause(); }
@@ -75209,11 +75213,12 @@ struct AndroidWindow {
     app->userData = this;
     while (!quit && app->destroyRequested == 0) {
       int id;
+      int fd = -1;
       int events;
       android_poll_source *source = nullptr;
       // Poll with a short timeout so rendering stays continuous; the queue
       // still wakes immediately on input or lifecycle changes.
-      id = ALooper_pollOnce(16, &events, &source);
+      id = ALooper_pollOnce(app->looper, 16, &fd, &events, (void **)&source);
       if (id >= 0 && source && source->process) source->process(source, events);
       if (initDone) frame();
     }
