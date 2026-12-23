@@ -105,10 +105,33 @@ jobs:
           echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
 
       - name: Build debug APK
+        id: build
+        continue-on-error: true
         working-directory: android
         run: |
-          gradle --no-daemon --stacktrace assembleDebug
-          find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \;
+          set +e
+          gradle --no-daemon --stacktrace assembleDebug > /tmp/build.log 2>&1
+          ec=$?
+          echo "exit=$ec"
+          tail -60 /tmp/build.log
+          find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \; || true
+          exit $ec
+
+      - name: Publish build log to ci-logs branch (always)
+        if: always()
+        run: |
+          set -x
+          cp /tmp/build.log CI-BUILD-LOG.txt 2>/dev/null || echo "no build log"
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git checkout -b ci-logs-$GITHUB_RUN_ID
+          git add CI-BUILD-LOG.txt
+          git commit -m "Build log for run $GITHUB_RUN_ID" || true
+          git push origin ci-logs-$GITHUB_RUN_ID
+
+      - name: Fail if build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
 
       - name: Rename APK
         run: |
