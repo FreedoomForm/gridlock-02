@@ -1,0 +1,168 @@
+run 51612906499
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14019 Dec 24 15:27 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 24 15:46 logcat-crash.txt
+-rw-r--r-- 1 runner runner 4086936 Dec 24 15:30 logcat.txt
+-rw-r--r-- 1 runner runner    5336 Dec 24 15:27 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 15:30 screenshot-180s.png
+-rw-r--r-- 1 runner runner    5496 Dec 24 15:29 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 15:44 screenshot-final.png
+-rw-r--r-- 1 runner runner   17232 Dec 24 15:48 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAMPslMYV3FsbDp+pvMM96LcD2rbJrAZInvVN+FyFYYFvIyVtYEfcyRbrQ1uDKM7qYLaeL49nbO9qfnBlCal7ZqSyVpFe3fOSZtm2fO6UJkNI5eJUpfuqx3UNnarlVzFRDfYg26ivfSdzwSD60GTmv3QfjMFPcPU3DR48ET3nee2PPHzs0aawYQUixNG73vREpiW7Ay2vLR6wueGkfwrPYcCYwYD2+yv39IXZAycuXMN5dEuoQMRt7wELuhd/KjTfx5dwJapC9VI+Vq7rRv7Ba5asvgt78ZgSOTUY25flgmV3V9avrCMZ1+SB9upp+qW8OexYzjUb7dI2hCL31h2KAQw5aGTfBYnkdy+gFgN8cvCiNyuPeNi/m+ONMRQZ/NiI884fm2MEy+U1WcBjFSOaBDgCqjDOn/oFXg+IhvTmp0Oyulmlb4d/bigGcyVNMoT9Q2rOeSfoDrlVNk3Ah5DS+y+gTOZz4N8hKvUF9Z7qFJXe3ypdh9zqME8vC2lB/YjgM5qEWCFCcIg0hnGZgIn4niXuuGbDkvH2c6PkT1vrqWt2x4p0CCWpCXw+b8mphAnTeSyEpTUeebjtTErWKRbHWHIv6OTSNq37DJnztWWNYllZfXIRSoBVerIHqIocjf+56D/eGlbeZJLEB/lv465nfhIkuc2LxGxF5ShCsiAHhc93i9cdJAEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAMPslMYV3FsbDp+pvMM96LcD2rbJrAZInvVN+FyFYYFvIyVtYEfcyRbrQ1uDKM7qYLaeL49nbO9qfnBlCal7ZqSyVpFe3fOSZtm2fO6UJkNI5eJUpfuqx3UNnarlVzFRDfYg26ivfSdzwSD60GTmv3QfjMFPcPU3DR48ET3nee2PPHzs0aawYQUixNG73vREpiW7Ay2vLR6wueGkfwrPYcCYwYD2+yv39IXZAycuXMN5dEuoQMRt7wELuhd/KjTfx5dwJapC9VI+Vq7rRv7Ba5asvgt78ZgSOTUY25flgmV3V9avrCMZ1+SB9upp+qW8OexYzjUb7dI2hCL31h2KAQw5aGTfBYnkdy+gFgN8cvCiNyuPeNi/m+ONMRQZ/NiI884fm2MEy+U1WcBjFSOaBDgCqjDOn/oFXg+IhvTmp0Oyulmlb4d/bigGcyVNMoT9Q2rOeSfoDrlVNk3Ah5DS+y+gTOZz4N8hKvUF9Z7qFJXe3ypdh9zqME8vC2lB/YjgM5qEWCFCcIg0hnGZgIn4niXuuGbDkvH2c6PkT1vrqWt2x4p0CCWpCXw+b8mphAnTeSyEpTUeebjtTErWKRbHWHIv6OTSNq37DJnztWWNYllZfXIRSoBVerIHqIocjf+56D/eGlbeZJLEB/lv465nfhIkuc2LxGxF5ShCsiAHhc93i9cdJAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fb7f7801000 as it is in the protected range from 0x7fb737800000 to 0x7fb7f7a00000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3049/jwks/5cf03ab8-6878-489a-ab7f-8331af3a948d/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3049/jwks/5cf03ab8-6878-489a-ab7f-8331af3a948d for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3049.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 31268 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+--- logcat tail ---
+12-24 15:30:53.975 D/DhcpClient( 1059): onQuitting
+12-24 15:30:53.975 I/netd    (  358): interfaceSetCfg(InterfaceConfigurationParcel{ifName: wlan0, hwAddr: , ipv4Addr: 0.0.0.0, prefixLength: 0, flags: []}) <0.16ms>
+12-24 15:30:53.983 I/Netd    (  358): Destroyed 14 sockets on 10.0.2.16 in 662us
+12-24 15:30:53.987 V/NativeCrypto( 5632): Read error: ssl=0x7997bd0952d8: I/O error during system call, Software caused connection abort
+12-24 15:30:54.000 I/netd    (  358): interfaceSetEnableIPv6(wlan0, false) <11.06ms>
+12-24 15:30:54.002 I/netd    (  358): interfaceClearAddrs(wlan0) <0.10ms>
+12-24 15:30:54.011 V/NativeCrypto( 5632): SSL shutdown failed: ssl=0x7997bd0952d8: I/O error during system call, Broken pipe
+12-24 15:30:54.013 E/WakeLock( 5632): GCM_HB_ALARM release without a matched acquire!
+12-24 15:30:54.016 W/WakeLock( 5632): GCM_HB_ALARM counter does not exist
+12-24 15:30:54.023 I/AlarmManager( 5632): setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 259772]
+12-24 15:30:54.025 E/WakeLock( 5632): GCM_CONN_ALARM release without a matched acquire!
+12-24 15:30:54.025 W/WakeLock( 5632): GCM_CONN_ALARM counter does not exist
+12-24 15:30:54.031 I/netd    (  358): setNetworkAllowlist([NativeUidRangeConfig{netId: 100, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}]) <0.01ms>
+12-24 15:30:54.039 W/NamedFutures( 1937): Timeout future task has been cancelled: 60000 milliseconds
+12-24 15:30:54.049 I/netd    (  358): idletimerRemoveInterface(wlan0, 15, 1) <0.55ms>
+12-24 15:30:54.051 D/ConnectivityService(  546): Sending DISCONNECTED broadcast for type 1 [102 WIFI] isDefaultNetwork=true
+12-24 15:30:54.059 W/ContextImpl(  546): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1626 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3278 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:10154 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:1165 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:1182 
+12-24 15:30:54.068 D/ConnectivityService(  546): Switching to new default network for: uid/pid:1000/546 activeRequest: 1 callbackRequest: 1 [NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 using NetworkAgentInfo{network{100}  handle{432902426637}  ni{MOBILE[HSPA] CONNECTED extra: epc.tmobile.com} created=2026-12-24T15:27:15.965Z Score(Policies : EVER_EVALUATED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 33533 firstValidated 34682 lastValidated 34682  lp{{InterfaceName: eth0 LinkAddresses: [ 10.0.2.15/24 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 1500 TcpBufferSizes: 2097152,6291456,16777216,512000,2097152,8388608 Routes: [ 0.0.0.0/0 -> 10.0.2.2 eth0 mtu 1500,10.0.2.0/24 -> 0.0.0.0 eth0 mtu 0 ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=1800Kbps LinkDnBandwidth>=4300Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null]}  factorySerialNumber=4}
+12-24 15:30:54.068 I/netd    (  358): networkSetDefault(100) <0.10ms>
+12-24 15:30:54.073 I/netd    (  358): idletimerAddInterface(eth0, 10, 0) <1.18ms>
+12-24 15:30:54.073 I/netd    (  358): setTcpRWmemorySize(2097152 6291456 16777216, 512000 2097152 8388608) <0.06ms>
+12-24 15:30:54.076 E/NetlinkEvent(  358): NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+12-24 15:30:54.076 E/NetlinkEvent(  358): NetlinkEvent::FindParam(): Parameter 'STATE' not found
+12-24 15:30:54.076 E/NetlinkEvent(  358): NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+12-24 15:30:54.076 E/NetlinkEvent(  358): NetlinkEvent::FindParam(): Parameter 'UID' not found
+12-24 15:30:54.114 I/netd    (  358): tetherGetStats() -> {[]} <0.27ms>
+12-24 15:30:54.134 V/NativeCrypto( 5632): Read error: ssl=0x7997bd0949d8: I/O error during system call, Software caused connection abort
+12-24 15:30:54.204 I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <0.50ms>
+12-24 15:30:54.205 I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.35ms>
+12-24 15:30:54.233 D/UpstreamNetworkMonitor( 1059): New default Internet network: 100
+12-24 15:30:54.245 V/NativeCrypto( 5632): Write error: ssl=0x7997bd0949d8: I/O error during system call, Broken pipe
+12-24 15:30:54.246 V/NativeCrypto( 5632): SSL shutdown failed: ssl=0x7997bd0949d8: I/O error during system call, Success
+12-24 15:30:54.249 D/NetworkTimeUpdateService(  546): New default network 100; checking time.
+12-24 15:30:54.262 I/netd    (  358): networkSetPermissionForNetwork(100, 0) <0.82ms>
+12-24 15:30:54.266 I/BugleRcsEngine( 5272): [57] bqvv.c: Connected state: [1], networkType: [MOBILE]
+12-24 15:30:54.266 I/BugleRcsEngine( 5272): [57] bqvv.c: Connected state: [1], networkType: [MOBILE]
+12-24 15:30:54.297 I/BugleRcsEngine( 5272): [57] bqvv.c: Connected state: [1], networkType: [MOBILE]
+12-24 15:30:54.304 D/Zygote  (  359): Forked child process 6439
+12-24 15:30:54.306 W/ActivityManager(  546): Slow operation: 342ms so far, now at startProcess: returned from zygote!
+12-24 15:30:54.307 W/ActivityManager(  546): Slow operation: 342ms so far, now at startProcess: done updating battery stats
+12-24 15:30:54.307 W/ActivityManager(  546): Slow operation: 342ms so far, now at startProcess: building log message
+12-24 15:30:54.307 I/ActivityManager(  546): Start proc 6439:com.google.android.apps.messaging/u0a131 for content provider {com.google.android.apps.messaging/com.google.android.apps.messaging.shared.datamodel.provider.sharedstorage.SharedStorageProvider}
+12-24 15:30:54.307 W/ActivityManager(  546): Slow operation: 342ms so far, now at startProcess: starting to update pids map
+12-24 15:30:54.307 W/ActivityManager(  546): Slow operation: 342ms so far, now at startProcess: done updating pids map
+12-24 15:30:54.307 D/ConnectivityService(  546): Sending CONNECTED broadcast for type 0 [100 CELLULAR] isDefaultNetwork=true
+12-24 15:30:54.308 W/ContextImpl(  546): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1626 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3278 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3248 android.net.connectivity.com.android.server.ConnectivityService.sendConnectedBroadcast:3221 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:10126 
+12-24 15:30:54.347 I/.apps.messaging( 6439): Using CollectorTypeCC GC.
+12-24 15:30:54.347 W/.apps.messaging( 6439): Unexpected CPU variant for x86: x86_64.
+12-24 15:30:54.347 W/.apps.messaging( 6439): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 15:30:54.354 D/ConnectivityService(  546): NetReassign [45 : null → 100, 77 : null → 100, 15 : null → 100, 37 : null → 100, 102 : null → 100, 39 : null → 100, 98 : null → 100, 116 : null → 100, 108 : null → 100, 32 : null → 100, 111 : null → 100, 22 : null → 100, 106 : null → 100, 67 : null → 100, 141 : null → 100, 7 : null → 100, 69 : null → 100, 42 : null → 100, 114 : null → 100, 19 : null → 100, 58 : null → 100, 82 : null → 100, 80 : null → 100, 71 : null → 100, 85 : null → 100, 17 : null → 100, 127 : null → 100, 35 : null → 100, 95 : null → 100, 123 : null → 100, 54 : null → 100, 60 : null → 100, 56 : null → 100, 30 : null → 100, 47 : null → 100, 51 : null → 100, 1 : null → 100, 87 : null → 100, 24 : null → 100, 132 : null → 100, 49 : null → 100, 28 : null → 100, 75 : null → 100, 125 : null → 100] [c 0] [a 285] [i 1]
+12-24 15:30:54.358 E/.apps.messaging( 6439): Not starting debugger since process cannot load the jdwp agent.
+12-24 15:30:54.373 I/netd    (  358): networkDestroy(102) <18.56ms>
+12-24 15:30:54.413 I/resolv  (  358): DNS cache flushed
+12-24 15:30:54.413 W/resolv  (  358): resolv_stats_set_addrs: Network 102 not found for PROTO_DOT
+12-24 15:30:54.413 W/resolv  (  358): resolv_stats_set_addrs: Network 102 not found for PROTO_DOH
+12-24 15:30:54.413 I/netd    (  358): destroyNetworkCache(102) <0.27ms>
+12-24 15:30:54.469 D/CompatibilityChangeReporter(  546): Compat change id reported: 168419799; UID 10131; state: DISABLED
+12-24 15:30:54.469 D/CompatibilityChangeReporter(  546): Compat change id reported: 273564678; UID 10131; state: DISABLED
+12-24 15:30:54.470 I/resolv  (  358): GetAddrInfoHandler::run: {100 786532 100 983140 10126 0}
+12-24 15:30:54.710 D/CompatibilityChangeReporter( 6439): Compat change id reported: 171979766; UID 10131; state: ENABLED
+12-24 15:30:54.711 D/CompatibilityChangeReporter( 6439): Compat change id reported: 242716250; UID 10131; state: ENABLED
+12-24 15:30:54.737 D/CompatibilityChangeReporter(  546): Compat change id reported: 170503758; UID 10131; state: ENABLED
+12-24 15:30:54.780 I/m.android.phone( 1131): Background young concurrent copying GC freed 76027(3493KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3624KB/7130KB, paused 21us,16us total 318.980ms
+12-24 15:30:54.812 W/ChimeraUtils( 5632): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): NONEXCLUSIVE background task ZIP_DOWNLOAD_PROCESSOR was cancelled.
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): java.util.concurrent.CancellationException: Task was cancelled.
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at com.google.common.util.concurrent.d.s(PG:3)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at com.google.common.util.concurrent.d.get(PG:4)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at com.google.android.libraries.i.i.run(PG:2)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at com.google.android.libraries.i.p.run(PG:4)
+12-24 15:30:54.969 E/BgTaskExecutorImpl( 1937): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 15:30:55.011 W/ChimeraUtils( 5632): Module com.google.android.gms.nearby_en missing resource null(0)
