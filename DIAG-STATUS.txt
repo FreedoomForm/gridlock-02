@@ -1,0 +1,168 @@
+run 51558803524
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14019 Dec 24 09:58 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 24 10:03 logcat-crash.txt
+-rw-r--r-- 1 runner runner 5132313 Dec 24 09:59 logcat.txt
+-rw-r--r-- 1 runner runner   25917 Dec 24 09:58 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 10:02 screenshot-180s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 09:59 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 10:02 screenshot-final.png
+-rw-r--r-- 1 runner runner   21459 Dec 24 10:04 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAABXKjcbDSoFtTGXQ1Pxo/Lgu1N1Q2lnd+Sls1mxjz46PmKn+WDghR5ifuLjBcAUWu5nAYSkv9VLSnf66cSdGvV3k9Uz/RLN/GOTbQqgwMkeOt2u3Fk3EaoIcFz0w0zMBTw3anLfV/QzNx9iZmwhxwVeS2Q3Rkz25iXGRNLDb2OnNvEmDkYbW6e6jscU4jkCRY/raZOLUDhuAV85PLPnUN0TXUnqFrSIMPr9XNgK+YZinLQTNIwL2oPA/B+vQ4R6FIfoV7M4RPmqcE7mRIISlNRsy7g8F9eqpGP5+LefM6VGbfOplLsICerV6UrI+DWsGplKQG3Njx5xPQcZqdgFgps7C97fBo0DZ+AtqezNYYmdlPZdQ7X/P7bP1nsHL8mY+gz2YcE4rbxRZYbEuhYtUFOb86Ii4XzMtwHZA7KrLVG+wwSNAEnBNDe9qZKW9J6BzCDbPRw8YSbnvqjtx0E4B6DnJon1sPPvuG+xkJX6TDC8uA1/i/npeWaUdzusYFC5ZD1QZ0pzpxSozGGSa4VTXfp825IEJshal/C3e/zUJiHwv0oste8BwYhrCAH4tI3NRp6M1jLBjgZzo0zphLy654myWl2dWPArgaoyvo8e87GxMDzWQL2tDq9rEUT3K4etBkygsu6sok8luVEsUY0M1nGvsMRcJY7YoayjcdWMrCOJJVb+cpAEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAABXKjcbDSoFtTGXQ1Pxo/Lgu1N1Q2lnd+Sls1mxjz46PmKn+WDghR5ifuLjBcAUWu5nAYSkv9VLSnf66cSdGvV3k9Uz/RLN/GOTbQqgwMkeOt2u3Fk3EaoIcFz0w0zMBTw3anLfV/QzNx9iZmwhxwVeS2Q3Rkz25iXGRNLDb2OnNvEmDkYbW6e6jscU4jkCRY/raZOLUDhuAV85PLPnUN0TXUnqFrSIMPr9XNgK+YZinLQTNIwL2oPA/B+vQ4R6FIfoV7M4RPmqcE7mRIISlNRsy7g8F9eqpGP5+LefM6VGbfOplLsICerV6UrI+DWsGplKQG3Njx5xPQcZqdgFgps7C97fBo0DZ+AtqezNYYmdlPZdQ7X/P7bP1nsHL8mY+gz2YcE4rbxRZYbEuhYtUFOb86Ii4XzMtwHZA7KrLVG+wwSNAEnBNDe9qZKW9J6BzCDbPRw8YSbnvqjtx0E4B6DnJon1sPPvuG+xkJX6TDC8uA1/i/npeWaUdzusYFC5ZD1QZ0pzpxSozGGSa4VTXfp825IEJshal/C3e/zUJiHwv0oste8BwYhrCAH4tI3NRp6M1jLBjgZzo0zphLy654myWl2dWPArgaoyvo8e87GxMDzWQL2tDq9rEUT3K4etBkygsu6sok8luVEsUY0M1nGvsMRcJY7YoayjcdWMrCOJJVb+cpAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fa582201000 as it is in the protected range from 0x7fa4c2200000 to 0x7fa582400000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3047/jwks/9e421861-a34f-431a-8c72-a623f5613cb9/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3047/jwks/9e421861-a34f-431a-8c72-a623f5613cb9 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3047.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 32496 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+--- logcat tail ---
+12-24 09:59:49.170 I/PermissionControllerServiceImpl(  901): Updating user sensitive for uid 10156
+12-24 09:59:49.175 D/StylusManager(  898): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-24 09:59:49.190 D/ImsResolver( 1126): maybeAddedImsService, packageName: com.google.android.contacts
+12-24 09:59:49.209 D/StylusManager(  898): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-24 09:59:49.210 D/StylusManager(  898): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-24 09:59:49.224 D/StylusManager(  898): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-24 09:59:49.225 D/StylusManager(  898): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-24 09:59:49.225 D/StylusManager(  898): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-24 09:59:49.225 D/StylusManager(  898): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-24 09:59:49.225 D/StylusManager(  898): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-24 09:59:49.225 D/StylusManager(  898): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-24 09:59:49.226 D/StylusManager(  898): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-24 09:59:49.644 I/Bugle   ( 4453): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@4b1e8d2
+12-24 09:59:49.689 I/Fitness ( 5441): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 09:59:49.711 I/Fitness ( 5441): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-24 09:59:49.731 W/ChimeraUtils( 5441): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 09:59:49.735 I/Icing   ( 5516): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-24 09:59:49.745 W/ChimeraUtils( 5441): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 09:59:49.746 W/ChimeraUtils( 5441): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 09:59:49.805 D/BoundBrokerSvc( 5516): onBind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-24 09:59:49.805 D/BoundBrokerSvc( 5516): Loading bound service for intent: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-24 09:59:49.827 E/system_server(  548): No package ID 7f found for resource ID 0x7f080107.
+12-24 09:59:49.827 E/system_server(  548): No package ID 7f found for resource ID 0x7f150560.
+12-24 09:59:49.842 I/AiAiEcho( 1761): AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-24 09:59:49.846 I/AiAiEcho( 1761): AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-24 09:59:49.846 I/AiAiEcho( 1761): AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-24 09:59:49.949 W/gle.android.gms( 5516): Long monitor contention with owner GoogleApiHandler (5556) at boolean abnp.d(abno, android.content.ServiceConnection, java.lang.String, java.util.concurrent.Executor)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):15) waiters=0 in void abnq.onServiceConnected(android.content.ComponentName, android.os.IBinder) for 136ms
+12-24 09:59:49.985 W/gle.android.gms( 5516): Cleared Reference was only reachable from finalizer (only reported once)
+12-24 09:59:50.003 I/gle.android.gms( 5516): Background concurrent copying GC freed 148940(6834KB) AllocSpace objects, 29(1208KB) LOS objects, 49% free, 11MB/22MB, paused 30us,14us total 265.525ms
+12-24 09:59:50.103 D/AudioFlinger(  420): mixer(0x75212e390930) throttle end: throttle time(10)
+12-24 09:59:50.269 W/Icing   ( 5516): No valid account for uploading user actions
+12-24 09:59:50.295 I/.gms.persistent( 5441): Background concurrent copying GC freed 283640(12MB) AllocSpace objects, 17(484KB) LOS objects, 49% free, 14MB/29MB, paused 119.409ms,26us total 1.322s
+12-24 09:59:50.304 I/system_server(  548): Background young concurrent copying GC freed 1059813(22MB) AllocSpace objects, 11(220KB) LOS objects, 45% free, 27MB/50MB, paused 52us,65us total 364.922ms
+12-24 09:59:50.314 I/Icing   ( 5516): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-24 09:59:50.421 W/ProcessStats(  548): Tracking association SourceState{cd0a5ff com.google.android.gms/10125 BFgs #9483} whose proc state 4 is better than process ProcessState{655ef1e com.google.process.gapps/10125 pkg=com.google.android.gsf} proc state 8 (415 skipped)
+12-24 09:59:50.459 I/Icing   ( 5516): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-24 09:59:50.463 W/Icing   ( 5516): No valid account for uploading user actions
+12-24 09:59:50.528 I/Icing   ( 5516): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-24 09:59:51.316 I/Icing   ( 5516): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-24 09:59:51.486 I/Icing   ( 5516): Indexing com.google.android.gms-apps from com.google.android.gms
+12-24 09:59:51.685 I/Icing   ( 5516): Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-24 09:59:51.702 I/Icing   ( 5516): Indexing done com.google.android.gms-apps
+12-24 09:59:52.204 D/ActivityManager(  548): freezing 2192 com.google.android.as.oss
+12-24 09:59:52.879 D/StatusBarIconController(  898): ignoring old pipeline callback because the new wifi icon is enabled
+12-24 09:59:53.223 D/OomAdjuster(  548): Not killing cached processes
+12-24 09:59:53.243 I/ChimeraConfigurator( 5516): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-24 09:59:53.266 I/ChimeraConfigurator( 5516): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-24 09:59:53.279 I/GmsDebugLogger( 5516): [73] 1801
+12-24 09:59:53.283 W/ZappDownloader( 5516): No successful module downloads for requested features [vision.ocr].
+12-24 09:59:53.284 I/GmsDebugLogger( 5516): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:59:53.287 W/ChimeraConfigService( 5516): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-24 09:59:53.287 I/GmsDebugLogger( 5516): [83] 1 [vision.ocr]
+12-24 09:59:53.289 W/Vision  ( 5516): Request for optional module download of ocr failed. Request again.
+12-24 09:59:53.290 W/Vision  ( 5516): Would have logged:
+12-24 09:59:53.290 W/Vision  ( 5516): # dsae@37884fe7
+12-24 09:59:53.290 I/Vision  ( 5516): Schedule retrying download ocr at 134615 with backoff 40 seconds
+12-24 09:59:53.453 I/NetworkScheduler.Stats( 5441): Task com.google.android.gms/com.google.android.gms.phenotype.service.sync.PhenotypeConfigurator started execution. cause:4 exec_start_elapsed_seconds: 134 [CONTEXT service_id=218 ]
+12-24 09:59:54.142 D/ConnectivityService(  548): requestNetwork for uid/pid:10131/3201 activeRequest: null callbackRequest: 139 [NetworkRequest [ REQUEST id=140, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 09:59:54.145 D/WifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=140, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-24 09:59:54.145 D/UntrustedWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=140, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-24 09:59:54.146 I/DialerConstellationSyncWorker( 3201): com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-24 09:59:54.147 I/DialerCountryCodeProvider( 3201): com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-24 09:59:54.147 I/DialerCachedVerifiedNumberProvider( 3201): com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-24 09:59:54.149 D/ConnectivityService(  548): NetReassign [140 : null → 100] [c 0] [a 1] [i 4]
+12-24 09:59:54.153 D/OemPaidWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=140, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-24 09:59:54.153 D/MultiInternetWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=140, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-24 09:59:54.155 D/BoundBrokerSvc( 5516): onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-24 09:59:54.155 D/BoundBrokerSvc( 5516): Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-24 09:59:54.190 W/DialerVerifiedNumberProvider( 3201): com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-24 09:59:54.190 W/DialerVerifiedNumberProvider( 3201): nkq: 5005: 
+12-24 09:59:54.190 W/DialerVerifiedNumberProvider( 3201): 	at nov.au(PG:1)
+12-24 09:59:54.190 W/DialerVerifiedNumberProvider( 3201): 	at nnf.g(PG:2)
+12-24 09:59:54.190 W/DialerVerifiedNumberProvider( 3201): 	at npo.a(Unknown Source:2)
+12-24 09:59:54.190 W/DialerVerifiedNumberProvider( 3201): 	at npy.dm(PG:9)
+12-24 09:59:54.190 W/DialerVerifiedNumberProvider( 3201): 	at ncz.onTransact(PG:4)
+12-24 09:59:54.190 W/DialerVerifiedNumberProvider( 3201): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-24 09:59:54.190 W/DialerVerifiedNumberProvider( 3201): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-24 09:59:54.193 W/DialerConstellationSyncWorker( 3201): com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5005
+12-24 09:59:54.194 I/WM-WorkerWrapper( 3201): Worker result RETRY for Work [ id=6f3986a4-cb96-419e-8e66-e86c8798e31e, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-24 09:59:54.863 I/.gms.persistent( 5441): Background young concurrent copying GC freed 264659(15MB) AllocSpace objects, 1(20KB) LOS objects, 54% free, 13MB/29MB, paused 24us,22us total 190.204ms
