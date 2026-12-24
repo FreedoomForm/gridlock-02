@@ -1,0 +1,168 @@
+run 51573126558
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14019 Dec 24 11:23 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 24 11:29 logcat-crash.txt
+-rw-r--r-- 1 runner runner 5262989 Dec 24 11:26 logcat.txt
+-rw-r--r-- 1 runner runner   25630 Dec 24 11:23 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 11:27 screenshot-180s.png
+-rw-r--r-- 1 runner runner   25917 Dec 24 11:25 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 11:27 screenshot-final.png
+-rw-r--r-- 1 runner runner   23178 Dec 24 11:31 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAANnekp6XPtb80KO6Jh29G6BcuaVA1GrsyS5Ko+SkCXnmQaU+vCid4dS5rkCAhfjNS4sfJ+cvF7Cj5E01yQQxOJYzIX2YpZfVDl5DCFz0DBwlKmQgf8dWHlFiDDZP1St3zNzXlMWHvJ1DzzhKL0Fl69HlCa0j3jcFVQ3pkdalgrrEFDdDEZu4wYEWLgqjD+PohseLZJhQsi33yjLPC3tDs4g2LDAiC0KtcSCjXVI0E1mnGPLXk3y78+bSbmEM/hG8LDZXKVWJgTsWaTnUIubxeEuiFrgo6ZNugReLMRnn/JdoLuR2RPBtztuFJisrEqSEV9ZZFruKOgN13h4TwN7QrJBGbDPN16ZQHUw/xuGbOQef3im0Z0+wCKXxT9iKEL9jKLsh7pTq0YWWj1g6jzBLJso1b7lBhQSMEkMNZGRgXuQyWfnYWFWCrAdxwMUjidX68Tl8Hk/el0DBaaMNZSkKWtIzoZP2tr+JW4xFv7Vfg9IqaqEvaYWcRI8TVKpYoxl/h3kLVvI/uzkeu1kmUJ04Ectslevp1NZ1VGOpy5BHwKNZtou4YvYz6FD3cGxJxZcIAPR1z0plzboN1yJq2+DpejYZfPpCCQ6eURugadydN8mIm/zS/Exc+wIR10KJUwy2zSC2Mk4ltpvVE+ACZlFddJNNzCKc0S7jQxfoL6ZRPoWpzAMufgEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAANnekp6XPtb80KO6Jh29G6BcuaVA1GrsyS5Ko+SkCXnmQaU+vCid4dS5rkCAhfjNS4sfJ+cvF7Cj5E01yQQxOJYzIX2YpZfVDl5DCFz0DBwlKmQgf8dWHlFiDDZP1St3zNzXlMWHvJ1DzzhKL0Fl69HlCa0j3jcFVQ3pkdalgrrEFDdDEZu4wYEWLgqjD+PohseLZJhQsi33yjLPC3tDs4g2LDAiC0KtcSCjXVI0E1mnGPLXk3y78+bSbmEM/hG8LDZXKVWJgTsWaTnUIubxeEuiFrgo6ZNugReLMRnn/JdoLuR2RPBtztuFJisrEqSEV9ZZFruKOgN13h4TwN7QrJBGbDPN16ZQHUw/xuGbOQef3im0Z0+wCKXxT9iKEL9jKLsh7pTq0YWWj1g6jzBLJso1b7lBhQSMEkMNZGRgXuQyWfnYWFWCrAdxwMUjidX68Tl8Hk/el0DBaaMNZSkKWtIzoZP2tr+JW4xFv7Vfg9IqaqEvaYWcRI8TVKpYoxl/h3kLVvI/uzkeu1kmUJ04Ectslevp1NZ1VGOpy5BHwKNZtou4YvYz6FD3cGxJxZcIAPR1z0plzboN1yJq2+DpejYZfPpCCQ6eURugadydN8mIm/zS/Exc+wIR10KJUwy2zSC2Mk4ltpvVE+ACZlFddJNNzCKc0S7jQxfoL6ZRPoWpzAMufgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f62c9801000 as it is in the protected range from 0x7f6209800000 to 0x7f62c9a00000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3504/jwks/7d5fef4c-eb44-45b2-b099-67e7b09d5ed3/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3504/jwks/7d5fef4c-eb44-45b2-b099-67e7b09d5ed3 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3504.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 26219 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+--- logcat tail ---
+12-24 11:26:17.043 E/A       ( 1869): java.util.concurrent.TimeoutException: ReferenceQueueDaemon timed out while targeting android.graphics.HardwareRenderer$DestroyContextRunnable@fcb96fb
+12-24 11:26:17.043 E/A       ( 1869): 	at java.lang.Daemons$FinalizerWatchdogDaemon.refQueueTimeoutException(Daemons.java:611)
+12-24 11:26:17.043 E/A       ( 1869): 	at java.lang.Daemons$FinalizerWatchdogDaemon.waitForProgress(Daemons.java:577)
+12-24 11:26:17.043 E/A       ( 1869): 	at java.lang.Daemons$FinalizerWatchdogDaemon.runInternal(Daemons.java:412)
+12-24 11:26:17.043 E/A       ( 1869): 	at java.lang.Daemons$Daemon.run(Daemons.java:145)
+12-24 11:26:17.043 E/A       ( 1869): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 11:26:17.047 I/Telecom (  542): SystemStateHelper: Exiting carmode: SSH.oR@ATA🔒
+12-24 11:26:17.089 D/CompatibilityChangeReporter(  542): Compat change id reported: 135634846; UID 10132; state: DISABLED
+12-24 11:26:17.090 D/CompatibilityChangeReporter(  542): Compat change id reported: 143937733; UID 10132; state: ENABLED
+12-24 11:26:17.093 I/Telecom (  542): InCallController: handleCarModeChange: packageName=com.google.android.googlequicksearchbox, priority=0, isCarMode=false: SSH.oR@ATA🔒
+12-24 11:26:17.103 W/Telecom (  542): CarModeTracker: handleExitCarMode: not in car mode at priority 0 (apps=): SSH.oR@ATA🔒
+12-24 11:26:17.104 I/Telecom (  542): InCallController: updateCarModeForConnections: car mode apps: : SSH.oR@ATA🔒
+12-24 11:26:17.104 I/Telecom (  542): InCallController: update carmode current:UserHandle{0} parent:null: SSH.oR@ATA🔒
+12-24 11:26:17.125 D/Zygote  (  357): Forked child process 6152
+12-24 11:26:17.132 I/ActivityManager(  542): Start proc 6152:com.google.android.googlequicksearchbox:primes_lifeboat/u0a132 for broadcast {com.google.android.googlequicksearchbox/com.google.android.libraries.performance.primes.transmitter.LifeboatReceiver}
+12-24 11:26:17.181 I/Process ( 1869): Sending signal. PID: 1869 SIG: 9
+12-24 11:26:17.192 I/primes_lifeboat( 6152): Using CollectorTypeCC GC.
+12-24 11:26:17.197 W/primes_lifeboat( 6152): Unexpected CPU variant for x86: x86_64.
+12-24 11:26:17.197 W/primes_lifeboat( 6152): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 11:26:17.198 I/DropBoxManagerService(  542): add tag=system_app_crash isTagEnabled=true flags=0x2
+12-24 11:26:17.200 W/Settings( 2940): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-24 11:26:17.201 I/DialerVoicemailStatusDataServiceImpl( 2940): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-24 11:26:17.206 E/primes_lifeboat( 6152): Not starting debugger since process cannot load the jdwp agent.
+12-24 11:26:17.217 D/CompatibilityChangeReporter(  542): Compat change id reported: 168419799; UID 10132; state: DISABLED
+12-24 11:26:17.217 D/CompatibilityChangeReporter(  542): Compat change id reported: 273564678; UID 10132; state: DISABLED
+12-24 11:26:17.228 D/CompatibilityChangeReporter(  542): Compat change id reported: 135634846; UID 10132; state: DISABLED
+12-24 11:26:17.229 I/DialerActivationTask( 2940): com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-24 11:26:17.239 D/CompatibilityChangeReporter(  542): Compat change id reported: 143937733; UID 10132; state: ENABLED
+12-24 11:26:17.276 D/Zygote  (  357): Forked child process 6168
+12-24 11:26:17.281 D/CompatibilityChangeReporter( 6152): Compat change id reported: 171979766; UID 10132; state: ENABLED
+12-24 11:26:17.281 D/CompatibilityChangeReporter( 6152): Compat change id reported: 242716250; UID 10132; state: DISABLED
+12-24 11:26:17.290 W/ActivityManager(  542): Slow operation: 62ms so far, now at startProcess: returned from zygote!
+12-24 11:26:17.291 W/ActivityManager(  542): Slow operation: 63ms so far, now at startProcess: done updating battery stats
+12-24 11:26:17.292 W/ActivityManager(  542): Slow operation: 64ms so far, now at startProcess: building log message
+12-24 11:26:17.292 I/ActivityManager(  542): Start proc 6168:com.google.android.googlequicksearchbox:crash_report/u0a132 for broadcast {com.google.android.googlequicksearchbox/com.google.android.apps.gsa.silentfeedback.CrashloopReceiver}
+12-24 11:26:17.292 W/ActivityManager(  542): Slow operation: 64ms so far, now at startProcess: starting to update pids map
+12-24 11:26:17.293 W/ActivityManager(  542): Slow operation: 64ms so far, now at startProcess: done updating pids map
+12-24 11:26:17.293 D/CompatibilityChangeReporter(  542): Compat change id reported: 170503758; UID 10132; state: ENABLED
+12-24 11:26:17.300 D/nativeloader( 6152): Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=31, uses_libraries=ALL, library_path=/product/priv-app/Velvet/lib/x86_64:/product/priv-app/Velvet/Velvet.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.googlequicksearchbox
+12-24 11:26:17.300 D/ApplicationLoaders( 6152): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-24 11:26:17.300 D/ApplicationLoaders( 6152): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-24 11:26:17.311 D/AudioFlinger(  420): mixer(0x75a27eec1930) throttle end: throttle time(5)
+12-24 11:26:17.329 D/SmsNumberUtils( 1123): enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-24 11:26:17.330 D/SmsNumberUtils( 1123): destAddr is not formatted.
+12-24 11:26:17.330 D/SmsNumberUtils( 1123): leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-24 11:26:17.343 I/BugleDataModel( 4511): ActionExecutorImpl: Timestamp for ACTION_EXECUTE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 195409 currentTimeMillis: 1798111577343
+12-24 11:26:17.344 I/BugleDataModel( 4511): ActionExecutorImpl: Timestamp for ACTION_BACKGROUND_QUEUED_GenericWorkerQueueAction elapsedRealTime: 195410 currentTimeMillis: 1798111577344
+12-24 11:26:17.351 I/ox:crash_report( 6168): Using CollectorTypeCC GC.
+12-24 11:26:17.356 I/Zygote  (  357): Process 1869 exited due to signal 9 (Killed)
+12-24 11:26:17.357 I/ActivityManager(  542): Process com.google.android.googlequicksearchbox:search (pid 1869) has died: vis BFGS
+12-24 11:26:17.358 I/MediaSessionStack(  542): removeSession | record: com.google.android.googlequicksearchbox/PodcastPlayer (userId=0)
+12-24 11:26:17.359 I/A       ( 1742): processToken binder died, :search process likely died
+12-24 11:26:17.359 I/A       ( 1742): StashOnboardingStateImpl.setOnboardingActive(false)
+12-24 11:26:17.360 I/Opa2NgaEvent( 1742): Search process died, resetting state.
+12-24 11:26:17.360 W/OpaStateMachine( 1742): Search process died, entering IDLE
+12-24 11:26:17.360 I/OpaStateMachine( 1742): Entered state IDLE
+12-24 11:26:17.367 W/ox:crash_report( 6168): Unexpected CPU variant for x86: x86_64.
+12-24 11:26:17.367 W/ox:crash_report( 6168): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 11:26:17.368 I/WindowManager(  542): WIN DEATH: Window{2ad21cf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+12-24 11:26:17.368 W/InputManager-JNI(  542): Input channel object '2ad21cf com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-24 11:26:17.375 E/ox:crash_report( 6168): Not starting debugger since process cannot load the jdwp agent.
+12-24 11:26:17.381 W/AudioMediaPlayerWrapper( 1094): The session was destroyed com.google.android.googlequicksearchbox
+12-24 11:26:17.386 D/MediaPlayerList( 1094): sessionUpdatedCallback(): packageName: com.google.android.googlequicksearchbox
+12-24 11:26:17.398 D/MediaPlayerList( 1094): sendMediaUpdate state=null
+12-24 11:26:17.398 I/libprocessgroup(  542): Successfully killed process cgroup uid 10132 pid 1869 in 0ms
+12-24 11:26:17.398 D/ConnectivityService(  542): releasing NetworkRequest [ REQUEST id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-24 11:26:17.399 D/ConnectivityService(  542): releasing NetworkRequest [ REQUEST id=76, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-24 11:26:17.399 D/ConnectivityService(  542): releasing NetworkRequest [ REQUEST id=146, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-24 11:26:17.399 I/ConnectivityService(  542): Update capabilities for net 101 : -FOREGROUND
+12-24 11:26:17.399 W/ActivityManager(  542): Scheduling restart of crashed service com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService in 1000ms for connection
+12-24 11:26:17.403 W/ActivityManager(  542): Scheduling restart of crashed service com.google.android.googlequicksearchbox/com.google.android.apps.gsa.nowoverlayservice.DrawerOverlayService in 10963ms for connection
+12-24 11:26:17.408 D/AvrcpTargetJni( 1094): sendMediaUpdateNative
+12-24 11:26:17.410 I/BugleJobs( 4511): GenericWorkerQueueAction: Work found
+12-24 11:26:17.410 W/ActivityManager(  542): Scheduling restart of crashed service com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService in 20955ms for connection
+12-24 11:26:17.410 D/nativeloader( 6152): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-24 11:26:17.410 D/nativeloader( 6152): Configuring product-clns-7 for unbundled product apk /product/priv-app/Velvet/Velvet.apk. target_sdk_version=31, uses_libraries=, library_path=/product/priv-app/Velvet/lib/x86_64:/product/priv-app/Velvet/Velvet.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.googlequicksearchbox:/product/lib64:/system/product/lib64
+12-24 11:26:17.412 D/nativeloader( 6152): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-24 11:26:17.413 I/BugleJobs( 4511): GenericWorkerQueueAction: Rescheduling immediately to continue processing since we didn't yet reach the end.
+12-24 11:26:17.416 W/ActivityManager(  542): setHasOverlayUi called on unknown pid: 1869
+12-24 11:26:17.429 I/bt_stack( 1094): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
