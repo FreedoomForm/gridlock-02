@@ -188,26 +188,29 @@ jobs:
           done
           tail -60 emulator.log || true
           test "$BOOTED" = "1"
-          # SwiftShader renders on host threads that peg every core, which
-          # starves adb and the logcat stream into 60s timeouts (screenshots
-          # died with them in every run so far).  Drop the emulator and all
-          # of its threads to the bottom of the priority queue so the capture
-          # tooling preempts it instantly; guest pauses stay in the
-          # millisecond range - far from the 60s system_server watchdog.
+          # SwiftShader renders on host threads that would otherwise peg all
+          # cores and starve adb/logcat into 60s timeouts (every run so far
+          # lost capture during the first heavy frame).  Pin the emulator -
+          # and every thread inside it - to the first half of the runner's
+          # cores so adb, the logcat stream and screencap keep cores qemu
+          # cannot touch.  (renice was tried first: it degraded the
+          # emulator's own adb bridge together with SwiftShader.)
+          N=$(nproc); HALF=$((N / 2)); [ "$HALF" -lt 1 ] && HALF=1
+          MASK="0-$((HALF - 1))"
           QEMU_PIDS="$(cat /tmp/emulator.pid) $(pgrep -f qemu-system | tr '\n' ' ')"
           for p in $QEMU_PIDS; do
-            renice -n 19 -p "$p" >/dev/null 2>&1 || true
+            taskset -pc "$MASK" "$p" >/dev/null 2>&1 || true
             for t in /proc/"$p"/task/*; do
-              renice -n 19 -p "$(basename "$t")" >/dev/null 2>&1 || true
+              taskset -pc "$MASK" "$(basename "$t")" >/dev/null 2>&1 || true
             done
-            echo "renice $p -> $(ps -o ni= -p "$p" 2>/dev/null | tr -d ' ')"
+            echo "taskset $p mask=$MASK"
           done
 
       - name: Install, launch and capture
         run: |
           set +e
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          A() { timeout 60 adb "$@"; }
+          A() { timeout 120 adb "$@"; }
           A wait-for-device
           adb devices > script-result.txt 2>&1
           # Stream logcat from before the install: if adb stalls partway
@@ -256,6 +259,13 @@ jobs:
           { echo "--- app files (run-as) ---";
             A shell "run-as com.gridlock02 sh -c 'ls -la files/ 2>/dev/null; echo === shader_error.log ===; tail -80 files/shader_error.log 2>/dev/null; echo === progress.log ===; tail -60 /sdcard/Android/data/com.gridlock02/files/progress.log 2>/dev/null; echo === crash.log ===; tail -60 /sdcard/Android/data/com.gridlock02/files/crash.log 2>/dev/null'"; } >> script-result.txt 2>&1
           { echo "--- GRIDLOCK02 log ---"; grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV\|libgridlock" logcat.txt | tail -140 || true; echo "--- shader failures ---"; grep -i "shader .* failed\|link .* failed" logcat.txt | tail -30 || true; echo "--- boot markers ---"; echo -n "initGame done: "; grep -c "initGame done" logcat.txt || true; echo -n "first frame: "; grep -c "first frame" logcat.txt || true; echo -n "debug screen shown: "; grep -c "debug screen shown" logcat.txt || true; echo -n "crash signal: "; grep -c "crash signal" logcat.txt || true; echo "--- app milestone lines (tail) ---"; grep "I/GRIDLOCK02\|E/GRIDLOCK02" logcat.txt | tail -40 || true; } >> script-result.txt
+          # Host-side evidence even when adb is gone: does qemu still run,
+          # how much memory did it take, did the kernel OOM/segfault it?
+          { echo "--- host state ---"; free -m; df -h / /tmp 2>&1 | head -6;
+            echo "qemu pid: $(cat /tmp/emulator.pid 2>/dev/null)";
+            ps -o pid,ni,rss,stat,etime,cmd -p $(cat /tmp/emulator.pid) 2>&1 | head -3;
+            pgrep -a qemu-system 2>&1 | head -3;
+            echo "--- dmesg tail ---"; dmesg 2>&1 | tail -25; } >> script-result.txt
           cat script-result.txt
           cat emulator.log | tail -20 || true
           if [ -f /tmp/emulator.pid ]; then kill $(cat /tmp/emulator.pid) || true; fi
