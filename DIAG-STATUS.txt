@@ -1,0 +1,166 @@
+run 51526657700
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14173 Dec 24 06:42 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 24 06:46 logcat-crash.txt
+-rw-r--r-- 1 runner runner 3162392 Dec 24 06:44 logcat.txt
+-rw-r--r-- 1 runner runner    5555 Dec 24 06:40 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 06:44 screenshot-180s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 06:42 screenshot-90s.png
+-rw-r--r-- 1 runner runner   17232 Dec 24 06:46 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAADebk7159dCjrHg9I1ch1sgcdBxI0lKLVdO0ljiIzm+FnBR+XI9A5S/8fnvfYHnc3es4+zC9JAbHSp1TPfDtYdGs8S9K16Z1+uiCwI23ldkPOK/WYYEDNmC52DMVTXqN++L/r8zpmWiRVH0AjjmYr3gCKZXg41ngH90n8PMT7w69Ue38yIKEn3Er9gJ8HXwD0Oc+pwo8B8PWv4VQJqOI4otQgG63CbQ4zG7nLuDIyzZX0s02AzSjR2VFPJ/fk9ohhtnt0ZCow9Iyd1SLwOq8Ttq9rcsw3q6pp+BLrE2yVO3YFAqivCIpo/RuRDuHk0zFH+RgX7HPydRkI7wK6jlFtlC4iHG/B0Muyqeib6ZbxFjgiAdbw9xQ4QwyIkMPWXaYwJoeSFni075sWC/CGPhVIMxJOf9/nFCYVcKgjeNJzacXQz9cBS3W0sQnVaBUovtKpnzn6DuyREFidGGbEo37AmH0fiPkM+fkwlvxwS29ok/NSBbX2IM5Yj/iMvSXcaV1fIPLAhDY1D9tW/DP7kQZFk0Tjdx6ugVC3WevNFm3+LCpCthvJT8upOzC9ram5owTC2NDxdN9u2ZxDvlDmZ4xKa0Io0SNNPMD4S3nVxX1gJLIsPPsKbAvrQf1VthBYqfPsFU93n/v92A3lNaz9uuYQPDHX/Eb1AyxM2QXiNPzGhMlTfrVXAEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAADebk7159dCjrHg9I1ch1sgcdBxI0lKLVdO0ljiIzm+FnBR+XI9A5S/8fnvfYHnc3es4+zC9JAbHSp1TPfDtYdGs8S9K16Z1+uiCwI23ldkPOK/WYYEDNmC52DMVTXqN++L/r8zpmWiRVH0AjjmYr3gCKZXg41ngH90n8PMT7w69Ue38yIKEn3Er9gJ8HXwD0Oc+pwo8B8PWv4VQJqOI4otQgG63CbQ4zG7nLuDIyzZX0s02AzSjR2VFPJ/fk9ohhtnt0ZCow9Iyd1SLwOq8Ttq9rcsw3q6pp+BLrE2yVO3YFAqivCIpo/RuRDuHk0zFH+RgX7HPydRkI7wK6jlFtlC4iHG/B0Muyqeib6ZbxFjgiAdbw9xQ4QwyIkMPWXaYwJoeSFni075sWC/CGPhVIMxJOf9/nFCYVcKgjeNJzacXQz9cBS3W0sQnVaBUovtKpnzn6DuyREFidGGbEo37AmH0fiPkM+fkwlvxwS29ok/NSBbX2IM5Yj/iMvSXcaV1fIPLAhDY1D9tW/DP7kQZFk0Tjdx6ugVC3WevNFm3+LCpCthvJT8upOzC9ram5owTC2NDxdN9u2ZxDvlDmZ4xKa0Io0SNNPMD4S3nVxX1gJLIsPPsKbAvrQf1VthBYqfPsFU93n/v92A3lNaz9uuYQPDHX/Eb1AyxM2QXiNPzGhMlTfrVXAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fc16ac01000 as it is in the protected range from 0x7fc0aac00000 to 0x7fc16ae00000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3364/jwks/62fd4413-cda3-4710-84a5-868a4f8c7160/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3364/jwks/62fd4413-cda3-4710-84a5-868a4f8c7160 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3364.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 39513 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+--- logcat tail ---
+12-24 06:44:27.929 E/AstreaHttpConnection( 1801): qhi: UNKNOWN
+12-24 06:44:27.929 E/AstreaHttpConnection( 1801): 	at qhg.i(Unknown Source:2)
+12-24 06:44:27.929 E/AstreaHttpConnection( 1801): 	at qur.Q(PG:2)
+12-24 06:44:27.929 E/AstreaHttpConnection( 1801): 	at qkv.a(PG:3)
+12-24 06:44:27.929 E/AstreaHttpConnection( 1801): 	at qlo.run(PG:2)
+12-24 06:44:27.929 E/AstreaHttpConnection( 1801): 	at qqt.run(PG:2)
+12-24 06:44:27.929 E/AstreaHttpConnection( 1801): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 06:44:27.929 E/AstreaHttpConnection( 1801): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 06:44:27.929 E/AstreaHttpConnection( 1801): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 06:44:27.934 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@287871,RTM_NEWNEIGH,if=16,fe80::2,NUD_FAILED,[null]}
+12-24 06:44:27.937 D/TrafficStats( 1570): tagSocket(158) with statsTag=0x30003000, statsUid=-1
+12-24 06:44:29.618 W/system_server(  547): Thread suspension timed out: 23
+12-24 06:44:30.129 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@287775,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]} to: NeighborEvent{@290075,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:30.133 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@290075,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:30.259 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@287871,RTM_NEWNEIGH,if=16,fe80::2,NUD_FAILED,[null]} to: NeighborEvent{@290203,RTM_NEWNEIGH,if=16,fe80::2,NUD_FAILED,[null]}
+12-24 06:44:30.265 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@290203,RTM_NEWNEIGH,if=16,fe80::2,NUD_FAILED,[null]}
+12-24 06:44:32.438 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@290075,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]} to: NeighborEvent{@292383,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:32.440 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@292383,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:34.603 W/system_server(  547): Thread suspension timed out: 241
+12-24 06:44:34.740 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@292383,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]} to: NeighborEvent{@294687,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:34.742 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@294687,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:35.656 W/id.gms.unstable( 3048): Thread suspension timed out: 15
+12-24 06:44:37.040 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@294687,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]} to: NeighborEvent{@296987,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:37.043 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@296987,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:39.349 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@296987,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]} to: NeighborEvent{@299295,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:39.350 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@299295,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:39.624 W/system_server(  547): Thread suspension timed out: 23
+12-24 06:44:40.813 I/GMS_MM_Logger( 1570): Memory Metric Logging not allowed. Stopping.
+12-24 06:44:41.649 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@299295,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]} to: NeighborEvent{@301595,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:41.653 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@301595,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:41.929 E/A       ( 1806): Sending request failed
+12-24 06:44:41.934 W/NamedFutures( 1806): Timeout future task has been cancelled: 50000 milliseconds
+12-24 06:44:41.941 D/OomAdjuster(  547): Not killing cached processes
+12-24 06:44:41.943 E/A       ( 1806): Task 397 failed or timed out. Client 7944670093476201 disconnecting from SearchService!
+12-24 06:44:41.943 E/A       ( 1806): java.util.concurrent.CancellationException: Task was cancelled.
+12-24 06:44:41.943 E/A       ( 1806): 	at com.google.common.util.concurrent.d.s(PG:3)
+12-24 06:44:41.943 E/A       ( 1806): 	at com.google.common.util.concurrent.d.get(PG:4)
+12-24 06:44:41.943 E/A       ( 1806): 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-24 06:44:41.943 E/A       ( 1806): 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-24 06:44:41.943 E/A       ( 1806): 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-24 06:44:41.943 E/A       ( 1806): 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-24 06:44:41.943 E/A       ( 1806): 	at android.os.Handler.handleCallback(Handler.java:958)
+12-24 06:44:41.943 E/A       ( 1806): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-24 06:44:41.943 E/A       ( 1806): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 06:44:41.943 E/A       ( 1806): 	at android.os.Looper.loop(Looper.java:294)
+12-24 06:44:41.943 E/A       ( 1806): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 06:44:41.943 E/A       ( 1806): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 06:44:41.943 E/A       ( 1806): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 06:44:41.943 E/A       ( 1806): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 06:44:41.947 W/ProcessStats(  547): Tracking association SourceState{7b154b7 com.google.android.gms.unstable/10128 Fgs #5409} whose proc state 3 is better than process ProcessState{c7ab2fb com.google.android.gms.persistent/10128 pkg=com.google.android.gms} proc state 4 (11 skipped)
+12-24 06:44:43.957 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@301595,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]} to: NeighborEvent{@303903,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:43.961 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@303903,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:44.609 W/system_server(  547): Thread suspension timed out: 241
+12-24 06:44:45.659 W/id.gms.unstable( 3048): Thread suspension timed out: 15
+12-24 06:44:46.260 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@303903,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]} to: NeighborEvent{@306206,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:46.261 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@306206,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:48.463 F/BUG     (    0): workqueue lockup - pool cpus=3 node=0 flags=0x0 nice=0 stuck for 115s!
+12-24 06:44:48.467 F/BUG     (    0): workqueue lockup - pool cpus=3 node=0 flags=0x0 nice=-20 stuck for 112s!
+12-24 06:44:48.471 I/        (    0): Showing busy workqueues and worker pools:
+12-24 06:44:48.474 I/workqueue events(    0): flags=0x0
+12-24 06:44:48.476 I/pwq 6   (    0): cpus=3 node=0 flags=0x0 nice=0 active=2/256 refcnt=3
+12-24 06:44:48.476 I/pending (    0): hwsim_virtio_rx_work [mac80211_hwsim], kfree_rcu_monitor
+12-24 06:44:48.476 I/workqueue mm_percpu_wq(    0): flags=0x8
+12-24 06:44:48.485 I/pwq 6   (    0): cpus=3 node=0 flags=0x0 nice=0 active=1/256 refcnt=2
+12-24 06:44:48.485 I/pending (    0): vmstat_update
+12-24 06:44:48.485 I/workqueue kblockd(    0): flags=0x18
+12-24 06:44:48.492 I/pwq 7   (    0): cpus=3 node=0 flags=0x0 nice=-20 active=3/256 refcnt=4
+12-24 06:44:48.492 I/pending (    0): blk_mq_timeout_work, blk_mq_timeout_work, blk_mq_timeout_work
+12-24 06:44:48.565 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@306206,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]} to: NeighborEvent{@308511,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:48.566 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@308511,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:49.626 W/system_server(  547): Thread suspension timed out: 23
+12-24 06:44:50.082 D/OomAdjuster(  547): Not killing cached processes
+12-24 06:44:50.209 I/GMS_MM_Logger( 3048): Memory Metric Logging not allowed. Stopping.
+12-24 06:44:50.771 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-24 06:44:50.868 W/IpClient.wlan0( 1077): [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@308511,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]} to: NeighborEvent{@310815,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:50.870 W/IpReachabilityMonitor( 1077): FAILURE: LOST_PROVISIONING, NeighborEvent{@310815,RTM_NEWNEIGH,if=16,10.0.2.2,NUD_FAILED,[null]}
+12-24 06:44:52.592 I/ResourceTimer(  547): GetResourceValue count=6236 pvalues=2000,11000,20000,53000
+12-24 06:44:52.593 I/ResourceTimer(  547): RetrieveAttributes count=12460 pvalues=1000,1000,4000,32000
+12-24 06:44:54.615 W/system_server(  547): Thread suspension timed out: 241
+12-24 06:44:55.662 W/id.gms.unstable( 3048): Thread suspension timed out: 15

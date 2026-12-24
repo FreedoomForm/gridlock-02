@@ -1,0 +1,122 @@
+List of devices attached
+emulator-5554	device
+
+logcat stream pid=3644
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.gridlock02/android.app.NativeActivity }
+--- liveness 5s ---
+alive
+2595
+screencap-10s rc=0
+--- process state (90s) ---
+2595
+screencap-90s rc=124
+--- process state (180s) ---
+2595
+screencap-180s rc=124
+--- app files (run-as) ---
+adb: no devices/emulators found
+--- GRIDLOCK02 log ---
+12-24 06:40:20.792 V/BackupManagerService(  547): [UserID:0] restoreAtInstall pkg=com.gridlock02 token=1 restoreSet=0
+12-24 06:40:21.439 V/SplashScreenExceptionList(  547): SplashScreen checking exception for package com.gridlock02 (target sdk:34) -> false
+12-24 06:40:21.442 I/ActivityTaskManager(  547): START u0 {flg=0x10000000 cmp=com.gridlock02/android.app.NativeActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-24 06:40:21.556 I/SdkSandboxManager(  547): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.gridlock02, mAppProcessToken='null'}
+12-24 06:40:21.558 I/com.gridlock02( 2595): Late-enabling -Xcheck:jni
+12-24 06:40:21.577 I/ActivityManager(  547): Start proc 2595:com.gridlock02/u0a192 for next-top-activity {com.gridlock02/android.app.NativeActivity}
+12-24 06:40:21.581 I/com.gridlock02( 2595): Using CollectorTypeCC GC.
+12-24 06:40:21.584 W/com.gridlock02( 2595): Unexpected CPU variant for x86: x86_64.
+12-24 06:40:21.584 W/com.gridlock02( 2595): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 06:40:21.697 D/CoreBackPreview(  547): Window{5e7dd05 u0 Splash Screen com.gridlock02}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@50e2eb6, mPriority=0, mIsAnimationCallback=false}
+12-24 06:40:21.873 W/ziparchive( 2595): Unable to open '/data/app/~~eXRCRD4WwVG2kZluJwfNxg==/com.gridlock02-9aQUDECXfFZcwzBRL2GKLA==/base.dm': No such file or directory
+12-24 06:40:21.873 W/ziparchive( 2595): Unable to open '/data/app/~~eXRCRD4WwVG2kZluJwfNxg==/com.gridlock02-9aQUDECXfFZcwzBRL2GKLA==/base.dm': No such file or directory
+12-24 06:40:21.875 D/nativeloader( 2595): Configuring clns-6 for other apk /data/app/~~eXRCRD4WwVG2kZluJwfNxg==/com.gridlock02-9aQUDECXfFZcwzBRL2GKLA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~eXRCRD4WwVG2kZluJwfNxg==/com.gridlock02-9aQUDECXfFZcwzBRL2GKLA==/lib/x86_64:/data/app/~~eXRCRD4WwVG2kZluJwfNxg==/com.gridlock02-9aQUDECXfFZcwzBRL2GKLA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.gridlock02
+12-24 06:40:21.952 V/GraphicsEnvironment( 2595): ANGLE GameManagerService for com.gridlock02: false
+12-24 06:40:21.952 V/GraphicsEnvironment( 2595): com.gridlock02 is not listed in per-application setting
+12-24 06:40:22.044 W/ActivityThread( 2595): getPackageInfo() called with an older ApplicationInfo than the cached version for package com.gridlock02
+12-24 06:40:22.277 I/SafetyLabelChangedBroadcastReceiver(  899): received broadcast packageName: com.gridlock02, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-24 06:40:22.317 V/WindowManager(  547):     info={id=6 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ab9ba02 Task{855cfc6 #8 type=standard A=10192:com.gridlock02}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0x3cb1cc1 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) d=0 endFixedRotation=1}]}
+12-24 06:40:22.385 D/CarrierSvcBindHelper( 1130): onPackageAdded: com.gridlock02
+12-24 06:40:22.642 I/GRIDLOCK02( 2595): prev run: valid=0 crash=0 prog=0 last=''
+12-24 06:40:22.642 I/GRIDLOCK02( 2595): android_main entered
+12-24 06:40:22.772 I/WindowManager(  547): finishDrawing of orientation change: Window{5e7dd05 u0 Splash Screen com.gridlock02} 8ms
+12-24 06:40:22.785 V/WindowManagerShell(  896): onTransitionReady android.os.BinderProxy@c173b42: {id=7 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{3ee0fab u0 com.gridlock02/android.app.NativeActivity)/@0x4d59e84 sb=Rect(0, 0 - 1280, 720) eb=Rect(0, 0 - 720, 1280) d=0 r=1->0:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@8ea2b33} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x358e66d sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) d=0}]}
+12-24 06:40:22.790 D/ImsResolver( 1130): maybeAddedImsService, packageName: com.gridlock02
+12-24 06:40:22.817 D/CoreBackPreview(  547): Window{58359f9 u0 com.gridlock02/android.app.NativeActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@18aa0ec, mPriority=0, mIsAnimationCallback=false}
+12-24 06:40:22.897 I/GRIDLOCK02( 2595): INIT_WINDOW
+12-24 06:40:22.897 I/GRIDLOCK02( 2595): initEGL...
+12-24 06:40:22.979 I/GRIDLOCK02( 2595): initEGL ok
+12-24 06:40:23.028 I/GRIDLOCK02( 2595): GL_VERSION  OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+12-24 06:40:23.029 I/GRIDLOCK02( 2595): GL_RENDERER Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-24 06:40:23.029 I/GRIDLOCK02( 2595): ext EXT_color_buffer_float=1 EXT_color_buffer_half_float=1 (16F/32F colour attachments need these)
+12-24 06:40:23.087 I/GRIDLOCK02( 2595): text program ready (es3=1)
+12-24 06:40:23.158 V/WindowManager(  547):     info={id=7 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{3ee0fab u0 com.gridlock02/android.app.NativeActivity)/@0x5d33b54 sb=Rect(0, 0 - 1280, 720) eb=Rect(0, 0 - 720, 1280) d=0 r=1->0:-1},{WCT{RemoteToken{6309888 Display{#0 state=ON size=720x1280 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x1712093 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) d=0}]}
+12-24 06:40:23.318 I/GRIDLOCK02( 2595): makeSurface ok, initGame...
+12-24 06:40:23.318 I/GRIDLOCK02( 2595): getFilesDir...
+12-24 06:40:23.319 I/GRIDLOCK02( 2595): /data/user/0/com.gridlock02/files
+12-24 06:40:23.319 I/GRIDLOCK02( 2595): game.init...
+12-24 06:40:23.437 V/WindowManagerShell(  896): start default transition animation, info = {id=7 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{3ee0fab u0 com.gridlock02/android.app.NativeActivity)/@0x4d59e84 sb=Rect(0, 0 - 1280, 720) eb=Rect(0, 0 - 720, 1280) d=0 r=1->0:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@8ea2b33} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x358e66d sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) d=0}]}
+12-24 06:40:23.677 I/ImeTracker(  547): com.gridlock02:e5b35411: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 06:40:23.677 I/ImeTracker(  547): com.gridlock02:e5b35411: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 06:40:23.730 I/GoogleInputMethodService( 1673): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gridlock02 fieldId=0 fieldName=null extras=null}, false)
+12-24 06:40:23.825 W/ziparchive(  547): Unable to open '/data/app/~~eXRCRD4WwVG2kZluJwfNxg==/com.gridlock02-9aQUDECXfFZcwzBRL2GKLA==/base.dm': No such file or directory
+12-24 06:40:23.828 I/ActivityTaskManager(  547): Displayed com.gridlock02/android.app.NativeActivity for user 0: +2s93ms
+12-24 06:40:23.925 I/ImeTracker(  547): com.gridlock02:537382d7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-24 06:40:23.928 I/ImeTracker(  547): com.gridlock02:537382d7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 06:40:24.036 I/GoogleInputMethodService( 1673): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gridlock02 fieldId=0 fieldName=null extras=null}, false)
+12-24 06:40:24.064 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{f0fbc58 com.google.android.youtube/10139} BLOCKED
+12-24 06:40:24.065 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{92631b1 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-24 06:40:24.065 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{84d4696 com.google.android.as/10124} BLOCKED
+12-24 06:40:24.065 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{26cf217 com.google.android.gm/10145} BLOCKED
+12-24 06:40:24.065 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{ef04604 com.google.android.devicelockcontroller/10184} BLOCKED
+12-24 06:40:24.065 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{cbb37ed com.google.android.contacts/10154} BLOCKED
+12-24 06:40:24.065 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{50f3622 com.google.android.partnersetup/10125} BLOCKED
+12-24 06:40:24.065 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{a4498b3 com.google.android.apps.youtube.music/10155} BLOCKED
+12-24 06:40:24.065 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{32dbe70 com.google.android.cellbroadcastreceiver/10187} BLOCKED
+12-24 06:40:24.065 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{52065e9 com.google.android.inputmethod.latin/10140} BLOCKED
+12-24 06:40:24.717 I/GoogleInputMethodService( 1673): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gridlock02 fieldId=0 fieldName=null extras=null}, true)
+12-24 06:40:24.836 I/WindowManager(  547): finishDrawing of orientation change: Window{58359f9 u0 com.gridlock02/android.app.NativeActivity} 183ms
+12-24 06:40:25.104 I/ImeTracker(  547): com.gridlock02:6e162540: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-24 06:40:25.104 I/ImeTracker(  547): com.gridlock02:6e162540: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 06:40:25.176 W/InputManager-JNI(  547): Input channel object '5e7dd05 Splash Screen com.gridlock02 (client)' was disposed without first being removed with the input manager!
+12-24 06:40:25.211 I/GoogleInputMethodService( 1673): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gridlock02 fieldId=0 fieldName=null extras=null}, false)
+12-24 06:40:25.213 D/CarrierSvcBindHelper( 1130): onPackageModified: com.gridlock02
+12-24 06:40:25.352 V/WindowManager(  547):     info={id=8 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ab9ba02 Task{855cfc6 #8 type=standard A=10192:com.gridlock02}}} m=CHANGE f=NONE p=WCT{RemoteToken{d46a0e8 DefaultTaskDisplayArea@258989660}} leash=Surface(name=Task=8)/@0x3cb1cc1 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 1280, 720) d=0 r=0->1:0},{WCT{RemoteToken{d46a0e8 DefaultTaskDisplayArea@258989660}} m=CHANGE f=NONE p=WCT{RemoteToken{6309888 Display{#0 state=ON size=1280x720 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x7c67e0c sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 1280, 720) d=0 r=0->1:-1},{WCT{RemoteToken{6309888 Display{#0 state=ON size=1280x720 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x1712093 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 1280, 720) d=0 r=0->1:-1}]}
+12-24 06:40:25.925 D/ImsResolver( 1130): maybeAddedImsService, packageName: com.gridlock02
+12-24 06:40:29.379 I/AiAiEcho( 1801): AppFetcherImplV2 updateApps package:[com.gridlock02], userId:[0], reason:[package is added.].
+12-24 06:40:34.177 I/Launcher.IconCache( 1177): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.gridlock02/android.app.NativeActivity}
+12-24 06:40:34.198 I/AiAiEcho( 1801): AppFetcherImpl onPackageChanged com.gridlock02.
+12-24 06:40:34.257 I/AiAiEcho( 1801): AppIndexer Package:[com.gridlock02] UserProfile:[0] Enabled:[true].
+12-24 06:40:34.257 I/AiAiEcho( 1801): AppFetcherImplV2 updateApps package:[com.gridlock02], userId:[0], reason:[package is updated.].
+12-24 06:40:34.475 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{1067d03 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-24 06:40:34.476 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{d2c5480 com.android.camera2/10143} BLOCKED
+12-24 06:40:34.476 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{89f2ab9 com.google.android.gm/10145} BLOCKED
+12-24 06:40:34.477 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{edfbefe com.google.android.dialer/10130} BLOCKED
+12-24 06:40:34.477 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{7e9e65f com.google.android.contacts/10154} BLOCKED
+12-24 06:40:34.478 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{f4238ac com.google.android.apps.youtube.music/10155} BLOCKED
+12-24 06:40:37.083 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{f3e2fe2 com.google.android.gm/10145} BLOCKED
+12-24 06:40:39.065 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{6ad014e com.google.android.settings.intelligence/10118} BLOCKED
+12-24 06:40:39.069 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{e63826f com.google.android.settings.intelligence/10118} BLOCKED
+12-24 06:40:40.758 I/FontLog ( 1490): Package com.gridlock02 has no metadata [CONTEXT service_id=132 ]
+12-24 06:40:40.827 I/BlockstoreStorage( 1570): Clearing Blockstore Data for package com.gridlock02 [CONTEXT service_id=258 ]
+12-24 06:40:42.067 I/GRIDLOCK02( 2595): game.init ok, warm...
+12-24 06:40:42.149 I/GRIDLOCK02( 2595): msFb status=0x8cd5 (8cd5=complete) 720x1144
+12-24 06:40:44.473 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{8f08bdd com.google.android.googlequicksearchbox/10132} BLOCKED
+12-24 06:40:44.473 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{2f71352 com.google.android.gm/10145} BLOCKED
+12-24 06:40:44.473 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{e826623 com.google.android.devicelockcontroller/10184} BLOCKED
+12-24 06:40:44.473 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{ab65720 com.google.android.rkpdapp/10170} BLOCKED
+12-24 06:40:44.474 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{ef08d9 com.google.android.settings.intelligence/10118} BLOCKED
+12-24 06:40:44.474 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{ab7bcef com.google.android.projection.gearhead/10123} BLOCKED
+12-24 06:40:50.965 I/com.gridlock02( 2595): Background concurrent copying GC freed 12296(660KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 2087KB/4175KB, paused 52us,10us total 424.965ms
+12-24 06:40:56.320 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{faf586e com.google.android.apps.messaging/10131} BLOCKED
+12-24 06:41:07.326 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{d0c70dc com.google.android.apps.messaging/10131} BLOCKED
+12-24 06:41:07.326 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{ed745e5 com.google.android.contacts/10154} BLOCKED
+12-24 06:41:18.127 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{66479a9 com.google.android.contacts/10154} BLOCKED
+12-24 06:41:39.355 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{f504a62 com.google.android.apps.messaging/10131} BLOCKED
+12-24 06:42:11.069 I/AppsFilter(  547): interaction: PackageSetting{b29bd3b com.gridlock02/10192} -> PackageSetting{fbded3c com.google.android.googlequicksearchbox/10132} BLOCKED
+--- shader failures ---
+--- boot markers ---
+initGame done: 0
+first frame: 0
+debug screen shown: 0
+crash signal: 0
