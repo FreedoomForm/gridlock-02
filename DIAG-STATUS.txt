@@ -1,0 +1,168 @@
+run 51543365715
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14163 Dec 24 08:28 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 24 08:31 logcat-crash.txt
+-rw-r--r-- 1 runner runner 6468836 Dec 24 08:29 logcat.txt
+-rw-r--r-- 1 runner runner   25917 Dec 24 08:25 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 08:30 screenshot-180s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 08:27 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 08:30 screenshot-final.png
+-rw-r--r-- 1 runner runner   17099 Dec 24 08:32 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAJ2KlkNLtHvAc25bX2F8rO8TvNU/Wyjxv+/8tfv3vTPoE1qpyDyNappZlWKqzNPKmQgBCSRXtgWG8l2w630qoD9NMBpQ3VDDWz8jJl7gs5SFtyAmwIi8ITwZMj1IJfkgsTgsadH9xGYVEK8E0Tdlt36gVQ14r/5HtdQemoNyapCiIrUadoNEHnSzVyv9R7JR/1a040TAulq1ZjjBMnTMXr8hF8xBJlnJA/OC3LFDQ8t3O5lzl8GIBR1JxU/3/BmC02eEn3XACqPu6hWe2N242Q5quqf1WRYrX5q3GsGII9WFeAICd7PSKxLNz+Y8y6OiSWqsEdWSWG+42arTNJCODyxnJXOymlikbIHTb8w4ZVgbgW59oBLuPe3atChlv4eUX18zOi9AyEx5BJOh2ItnZlO36j5S9mG6Zqr3weUSJ0HH1P45jzHI+XZa55rL8QsWC+D3bQEMR1OYt3nZ/RgdrlY3JSXUfWoW7TCdhlHtP7vE4X7+d7nblMEn5KPJEXvCix4psZoongykp4oBhUXJks8EAVVadgVt0H/qXSiPJpjJ+SoacE7UgwAmr5sj0TJ+2aHbUOfuP1u4jsykf2JrLTn9XEDsfJhsFpWTrd3Tdiu2QtSz6Y4xrBHhKGQ3ax1y0fO05ohC7bAYtLU04IwQ2x53ajDVNsYNcGABl57W1vo7GR2pOAEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAJ2KlkNLtHvAc25bX2F8rO8TvNU/Wyjxv+/8tfv3vTPoE1qpyDyNappZlWKqzNPKmQgBCSRXtgWG8l2w630qoD9NMBpQ3VDDWz8jJl7gs5SFtyAmwIi8ITwZMj1IJfkgsTgsadH9xGYVEK8E0Tdlt36gVQ14r/5HtdQemoNyapCiIrUadoNEHnSzVyv9R7JR/1a040TAulq1ZjjBMnTMXr8hF8xBJlnJA/OC3LFDQ8t3O5lzl8GIBR1JxU/3/BmC02eEn3XACqPu6hWe2N242Q5quqf1WRYrX5q3GsGII9WFeAICd7PSKxLNz+Y8y6OiSWqsEdWSWG+42arTNJCODyxnJXOymlikbIHTb8w4ZVgbgW59oBLuPe3atChlv4eUX18zOi9AyEx5BJOh2ItnZlO36j5S9mG6Zqr3weUSJ0HH1P45jzHI+XZa55rL8QsWC+D3bQEMR1OYt3nZ/RgdrlY3JSXUfWoW7TCdhlHtP7vE4X7+d7nblMEn5KPJEXvCix4psZoongykp4oBhUXJks8EAVVadgVt0H/qXSiPJpjJ+SoacE7UgwAmr5sj0TJ+2aHbUOfuP1u4jsykf2JrLTn9XEDsfJhsFpWTrd3Tdiu2QtSz6Y4xrBHhKGQ3ax1y0fO05ohC7bAYtLU04IwQ2x53ajDVNsYNcGABl57W1vo7GR2pOAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f66f3601000 as it is in the protected range from 0x7f6633600000 to 0x7f66f3800000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3077/jwks/02b6985b-b2bd-4fb7-aba1-782b605aa64d/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3077/jwks/02b6985b-b2bd-4fb7-aba1-782b605aa64d for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3077.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 32712 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+ERROR        | Failed to find process owned resources for puid 14.
+--- logcat tail ---
+12-24 08:29:09.535 I/ChimeraConfigurator( 5961): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-24 08:29:09.552 I/ChimeraConfigurator( 5961): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-24 08:29:09.558 D/ActivityManager(  539): freezing 4035 com.google.android.projection.gearhead:shared
+12-24 08:29:09.581 I/GmsDebugLogger( 5961): [73] 1801
+12-24 08:29:09.588 W/ZappDownloader( 5961): No successful module downloads for requested features [vision.ocr].
+12-24 08:29:09.589 I/GmsDebugLogger( 5961): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 08:29:09.600 W/ChimeraConfigService( 5961): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-24 08:29:09.602 I/GmsDebugLogger( 5961): [83] 1 [vision.ocr]
+12-24 08:29:09.608 W/Vision  ( 5961): Request for optional module download of ocr failed. Request again.
+12-24 08:29:09.608 W/Vision  ( 5961): Would have logged:
+12-24 08:29:09.608 W/Vision  ( 5961): # dsae@37884fe7
+12-24 08:29:09.611 I/Vision  ( 5961): Schedule retrying download ocr at 253648 with backoff 20 seconds
+12-24 08:29:09.681 I/gle.android.gms( 5961): Background young concurrent copying GC freed 318286(13MB) AllocSpace objects, 96(3820KB) LOS objects, 52% free, 14MB/30MB, paused 34us,17us total 128.645ms
+12-24 08:29:09.965 W/system_server(  539): Weak pointer dereference blocked for 11 milliseconds.
+12-24 08:29:09.974 I/system_server(  539): Background young concurrent copying GC freed 995194(20MB) AllocSpace objects, 0(0B) LOS objects, 42% free, 27MB/48MB, paused 6.281ms,1.382ms total 67.754ms
+12-24 08:29:10.054 D/OomAdjuster(  539): Not killing cached processes
+12-24 08:29:10.055 W/ProcessStats(  539): Tracking association SourceState{c1597eb com.google.android.gms.persistent/10125 BFgs #12117} whose proc state 4 is better than process ProcessState{5fb98ed com.google.android.gms/10125 pkg=com.google.android.gms} proc state 8 (1577 skipped)
+12-24 08:29:10.715 D/BoundBrokerSvc( 5961): onUnbind: Intent { act=com.google.android.gms.people.contactssync.service.START pkg=com.google.android.gms }
+12-24 08:29:10.871 D/BoundBrokerSvc( 5481): onUnbind: Intent { act=com.google.android.gms.pseudonymous.service.START pkg=com.google.android.gms }
+12-24 08:29:11.094 D/ConnectivityService(  539): requestNetwork for uid/pid:10130/3264 activeRequest: null callbackRequest: 147 [NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 08:29:11.098 I/DialerConstellationSyncWorker( 3264): com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-24 08:29:11.098 I/DialerCountryCodeProvider( 3264): com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-24 08:29:11.099 I/DialerCachedVerifiedNumberProvider( 3264): com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-24 08:29:11.103 D/BoundBrokerSvc( 5961): onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-24 08:29:11.104 D/BoundBrokerSvc( 5961): Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-24 08:29:11.106 D/WifiNetworkFactory(  539): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-24 08:29:11.106 D/UntrustedWifiNetworkFactory(  539): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-24 08:29:11.112 D/OemPaidWifiNetworkFactory(  539): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-24 08:29:11.112 D/MultiInternetWifiNetworkFactory(  539): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-24 08:29:11.113 D/ConnectivityService(  539): NetReassign [148 : null → 100] [c 0] [a 4] [i 6]
+12-24 08:29:11.216 D/BoundBrokerSvc( 5961): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 08:29:11.216 D/BoundBrokerSvc( 5961): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 08:29:11.222 D/BoundBrokerSvc( 5961): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 08:29:11.224 E/constellation( 5961): [api_verify_phone_operation] Failed to generate Client Signature
+12-24 08:29:11.224 E/constellation( 5961): acwp: Stored private key deleted
+12-24 08:29:11.224 E/constellation( 5961): 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-24 08:29:11.224 E/constellation( 5961): 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-24 08:29:11.224 E/constellation( 5961): 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-24 08:29:11.224 E/constellation( 5961): 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-24 08:29:11.224 E/constellation( 5961): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-24 08:29:11.224 E/constellation( 5961): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-24 08:29:11.224 E/constellation( 5961): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-24 08:29:11.224 E/constellation( 5961): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-24 08:29:11.224 E/constellation( 5961): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-24 08:29:11.224 E/constellation( 5961): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 08:29:11.224 E/constellation( 5961): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 08:29:11.224 E/constellation( 5961): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-24 08:29:11.224 E/constellation( 5961): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 08:29:11.239 W/DialerVerifiedNumberProvider( 3264): com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-24 08:29:11.239 W/DialerVerifiedNumberProvider( 3264): nkq: 5004: 
+12-24 08:29:11.239 W/DialerVerifiedNumberProvider( 3264): 	at nov.au(PG:1)
+12-24 08:29:11.239 W/DialerVerifiedNumberProvider( 3264): 	at nnf.g(PG:2)
+12-24 08:29:11.239 W/DialerVerifiedNumberProvider( 3264): 	at npo.a(Unknown Source:2)
+12-24 08:29:11.239 W/DialerVerifiedNumberProvider( 3264): 	at npy.dm(PG:9)
+12-24 08:29:11.239 W/DialerVerifiedNumberProvider( 3264): 	at ncz.onTransact(PG:4)
+12-24 08:29:11.239 W/DialerVerifiedNumberProvider( 3264): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-24 08:29:11.239 W/DialerVerifiedNumberProvider( 3264): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-24 08:29:11.242 W/DialerConstellationSyncWorker( 3264): com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-24 08:29:11.243 I/WM-WorkerWrapper( 3264): Worker result RETRY for Work [ id=829023da-616a-4ad5-9baf-32e47c26571e, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-24 08:29:13.458 D/BoundBrokerSvc( 5961): onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-24 08:29:13.610 D/ActivityManager(  539): freezing 3936 com.google.android.rkpdapp
+12-24 08:29:14.112 I/keystore2(  178): system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-24 08:29:14.576 D/BoundBrokerSvc( 5961): onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-24 08:29:14.580 D/BoundBrokerSvc( 5961): onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-24 08:29:16.240 I/WorkerManager( 1893): dispose()
+12-24 08:29:17.274 D/OomAdjuster(  539): Not killing cached processes
+12-24 08:29:19.473 D/BoundBrokerSvc( 5961): onUnbind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-24 08:29:19.821 D/BoundBrokerSvc( 5481): onUnbind: Intent { act=com.google.android.gms.presencemanager.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-24 08:29:19.827 D/BoundBrokerSvc( 5481): onUnbind: Intent { act=com.google.android.gms.presencemanager.service.INTERNAL_IDENTITY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-24 08:29:21.072 W/ProcessStats(  539): Tracking association SourceState{1d4dbe3 com.google.android.gms.persistent/10125 BFgs #12172} whose proc state 4 is better than process ProcessState{2fc3349 com.google.android.gms.unstable/10125 pkg=com.google.android.gms} proc state 6 (145 skipped)
+12-24 08:29:22.074 I/.gms.persistent( 5481): Background young concurrent copying GC freed 102642(6379KB) AllocSpace objects, 0(0B) LOS objects, 21% free, 23MB/29MB, paused 38us,23us total 116.406ms
+12-24 08:29:22.470 D/TrafficStats( 5961): tagSocket(85) with statsTag=0x30001803, statsUid=-1
+12-24 08:29:23.498 D/OomAdjuster(  539): Not killing cached processes
+12-24 08:29:23.564 D/ActivityManager(  539): freezing 896 com.google.android.permissioncontroller
+12-24 08:29:23.576 I/NetworkScheduler.Stats( 5481): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:7 result: 3 elapsed_millis: 40050 uptime_millis: 40050 exec_start_elapsed_seconds: 227 [CONTEXT service_id=218 ]
+12-24 08:29:23.775 I/NetworkScheduler.Stats( 5481): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 267 [CONTEXT service_id=218 ]
+12-24 08:29:24.595 I/.gms.persistent( 5481): Background concurrent copying GC freed 290257(14MB) AllocSpace objects, 9(424KB) LOS objects, 49% free, 14MB/29MB, paused 29us,24us total 478.131ms
+12-24 08:29:26.182 D/BoundBrokerSvc( 5961): onUnbind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-24 08:29:29.752 D/OomAdjuster(  539): Not killing cached processes
+12-24 08:29:29.758 W/.gms.persistent( 5481): Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] processing com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener for action com.google.android.gms.phenotype.COMMITTED (6289) at void hjm.run()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=0 in void hjm.run() for 28.710s
