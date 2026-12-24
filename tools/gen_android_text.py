@@ -128,7 +128,9 @@ out.append('struct CGPoint { float x = 0, y = 0; };\n'
            'enum { kCGLineCapRound = 1 };\n'
            'enum { kCGBlendModeClear = 1 };\n'
            'typedef void *CGColorSpaceRef;\n'
-           'typedef void *CGImageRef;\n\n')
+           'typedef void *CGImageRef;\n'
+           'struct CgCtx;\n'
+           'typedef CgCtx *CGContextRef;\n\n')
 
 # ---- CgCtx rasterizer ----
 out.append(r'''
@@ -364,8 +366,14 @@ for c in sorted(G):
     out.append('static const int16_t %s[] = {%s};\n' % (name, ', '.join(str(v) for v in arr) if arr else '0'))
 out.append('static const StrokeDef STROKE_FONT[128] = {\n')
 for i in range(128):
-    if i in G:
-        out.append('  [%d] = {%s, %d},\n' % (i, 'SG_%02X' % i, len(G[i])))
+    c = chr(i)
+    # G is keyed by characters, so `i in G` was always false and the table
+    # came out empty - no glyph ever drew on Android.  Emit sequential
+    # entries (C++17-clean; designated [i] = ... would need C++20).
+    if c in G:
+        out.append('  {SG_%02X, %d},\n' % (i, len(G[c])))
+    else:
+        out.append('  {nullptr, 0},\n')
 out.append('};\n')
 out.append(r'''
 static inline const StrokeDef &strokeDef(int c) {

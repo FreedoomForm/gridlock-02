@@ -218,12 +218,30 @@ jobs:
           { echo "--- process state (180s) ---"; A shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING (180s)"; } >> script-result.txt 2>&1
           A exec-out screencap -p > screenshot-180s.png
           echo "screencap-180s rc=$?" >> script-result.txt
+          # Warm-up renders run at seconds-per-frame under SwiftShader; wait for
+          # the game's completion marker in the streamed log (up to 12 more
+          # minutes; no adb in this loop, so a wedged server cannot stretch it).
+          for i in $(seq 1 24); do
+            if grep -q "initGame done" logcat.txt; then
+              echo "initGame done seen at poll $i (~$((180 + i * 30))s after launch)" >> script-result.txt
+              break
+            fi
+            sleep 30
+          done
+          A exec-out screencap -p > screenshot-final.png
+          echo "screencap-final rc=$?" >> script-result.txt
           kill $LOGCAT_PID 2>/dev/null
           wait $LOGCAT_PID 2>/dev/null
+          # adb can wedge while SwiftShader pegs the host CPUs; restart it for
+          # the remaining reads (the streamed log above is already on disk).
+          adb kill-server >/dev/null 2>&1
+          adb start-server >/dev/null 2>&1
+          sleep 3
+          A wait-for-device
           A logcat -d -b crash > logcat-crash.txt 2>&1 || true
           { echo "--- app files (run-as) ---";
             A shell "run-as com.gridlock02 sh -c 'ls -la files/ 2>/dev/null; echo === shader_error.log ===; tail -80 files/shader_error.log 2>/dev/null; echo === progress.log ===; tail -60 /sdcard/Android/data/com.gridlock02/files/progress.log 2>/dev/null; echo === crash.log ===; tail -60 /sdcard/Android/data/com.gridlock02/files/crash.log 2>/dev/null'"; } >> script-result.txt 2>&1
-          { echo "--- GRIDLOCK02 log ---"; grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV\|libgridlock" logcat.txt | tail -140 || true; echo "--- shader failures ---"; grep -i "shader .* failed\|link .* failed" logcat.txt | tail -30 || true; echo "--- boot markers ---"; echo -n "initGame done: "; grep -c "initGame done" logcat.txt || true; echo -n "first frame: "; grep -c "first frame" logcat.txt || true; echo -n "debug screen shown: "; grep -c "debug screen shown" logcat.txt || true; echo -n "crash signal: "; grep -c "crash signal" logcat.txt || true; } >> script-result.txt
+          { echo "--- GRIDLOCK02 log ---"; grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV\|libgridlock" logcat.txt | tail -140 || true; echo "--- shader failures ---"; grep -i "shader .* failed\|link .* failed" logcat.txt | tail -30 || true; echo "--- boot markers ---"; echo -n "initGame done: "; grep -c "initGame done" logcat.txt || true; echo -n "first frame: "; grep -c "first frame" logcat.txt || true; echo -n "debug screen shown: "; grep -c "debug screen shown" logcat.txt || true; echo -n "crash signal: "; grep -c "crash signal" logcat.txt || true; echo "--- app milestone lines (tail) ---"; grep "I/GRIDLOCK02\|E/GRIDLOCK02" logcat.txt | tail -40 || true; } >> script-result.txt
           cat script-result.txt
           cat emulator.log | tail -20 || true
           if [ -f /tmp/emulator.pid ]; then kill $(cat /tmp/emulator.pid) || true; fi
@@ -234,9 +252,9 @@ jobs:
           set +e
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          { echo "run $GITHUB_RUN_ID"; git status --porcelain; ls -la screenshot-10s.png screenshot-90s.png screenshot-180s.png logcat.txt logcat-crash.txt script-result.txt emulator.log 2>&1; echo "--- avd.log ---"; cat /tmp/avd.log 2>&1; echo "--- emulator.log tail ---"; tail -60 emulator.log 2>&1; echo "--- logcat tail ---"; tail -80 logcat.txt 2>&1; } > DIAG-STATUS.txt
+          { echo "run $GITHUB_RUN_ID"; git status --porcelain; ls -la screenshot-10s.png screenshot-90s.png screenshot-180s.png screenshot-final.png logcat.txt logcat-crash.txt script-result.txt emulator.log 2>&1; echo "--- avd.log ---"; cat /tmp/avd.log 2>&1; echo "--- emulator.log tail ---"; tail -60 emulator.log 2>&1; echo "--- logcat tail ---"; tail -80 logcat.txt 2>&1; } > DIAG-STATUS.txt
           git checkout -f HEAD || echo "checkout failed" >> DIAG-STATUS.txt
-          for f in screenshot-10s.png screenshot-90s.png screenshot-180s.png logcat.txt logcat-crash.txt script-result.txt emulator.log; do
+          for f in screenshot-10s.png screenshot-90s.png screenshot-180s.png screenshot-final.png logcat.txt logcat-crash.txt script-result.txt emulator.log; do
             if [ -f "$f" ]; then git add -f "$f" || echo "add $f failed" >> DIAG-STATUS.txt; fi
           done
           git add -f DIAG-STATUS.txt || echo "add DIAG-STATUS failed" >> DIAG-STATUS.txt

@@ -75418,7 +75418,10 @@ struct AndroidWindow {
     gridlockProgress("game.init...");
     game.init([this](float k) { loading(k); });
     gridlockProgress("game.init ok, warm...");
-    game.warm(0, pw, ph, scale, [this](float k) { loading(.95f + .05f * k); });
+    game.warm(0, pw, ph, scale, [this](float k) {
+      __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "warm %.0f%%", k * 100.f);
+      loading(.95f + .05f * k);
+    });
     gridlockProgress("warm ok, snd.start...");
     game.in = Input();
     ready = true;
