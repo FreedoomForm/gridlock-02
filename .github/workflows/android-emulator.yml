@@ -188,6 +188,20 @@ jobs:
           done
           tail -60 emulator.log || true
           test "$BOOTED" = "1"
+          # SwiftShader renders on host threads that peg every core, which
+          # starves adb and the logcat stream into 60s timeouts (screenshots
+          # died with them in every run so far).  Drop the emulator and all
+          # of its threads to the bottom of the priority queue so the capture
+          # tooling preempts it instantly; guest pauses stay in the
+          # millisecond range - far from the 60s system_server watchdog.
+          QEMU_PIDS="$(cat /tmp/emulator.pid) $(pgrep -f qemu-system | tr '\n' ' ')"
+          for p in $QEMU_PIDS; do
+            renice -n 19 -p "$p" >/dev/null 2>&1 || true
+            for t in /proc/"$p"/task/*; do
+              renice -n 19 -p "$(basename "$t")" >/dev/null 2>&1 || true
+            done
+            echo "renice $p -> $(ps -o ni= -p "$p" 2>/dev/null | tr -d ' ')"
+          done
 
       - name: Install, launch and capture
         run: |
