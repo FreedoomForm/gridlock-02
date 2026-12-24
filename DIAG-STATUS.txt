@@ -1,0 +1,168 @@
+run 51535178560
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14173 Dec 24 07:37 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 24 07:52 logcat-crash.txt
+-rw-r--r-- 1 runner runner 4943391 Dec 24 07:37 logcat.txt
+-rw-r--r-- 1 runner runner   25917 Dec 24 07:34 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 07:39 screenshot-180s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 07:36 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 07:51 screenshot-final.png
+-rw-r--r-- 1 runner runner   17904 Dec 24 07:53 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAADfUSyB53mco457alrDa0ehPHENufldiCEm4pIkNlHq7ibp5FDe7J4Q3PukQNjhlGsOV0K0Wt6VxbGStdflYEV/Z9ZmOXyZNSYJjtxiLN6J72bJMFY6CyjP/+mli01bFIdrWolf0+w8qx4koPdBCZciWIxw2PDJv7srVjHtOVTP26UpvMS+xnVHzPl+EuD6zB5bns3D0Ih+ZkpKdYgkc9rsJA9Fal2RBjLyxudR4G2kwsMiGQ6UrToV+Eu9040BqrCojBB8bdi6M2jEuqesZ1F1ik1I8QTgxRlJd+6Y+3VczPfx0e2pJ7elYNvq5HQaga1Em8ngKOr/HBBNDpC63Rw/m0ZPWVWw34WaNAQW5lrkJ5d2uXxTUfPKGESsKXg0qapZ709gXCc/KNFADBNy1OiAVMMu2TyL3bTCUzd++riCoS0mGcoE4vSxNskNzwDwMpUJtWS2S9KQox7T2fx4OjjBGFoyi7fpw1oREHkw9DwhyqGm0/zEKSZBLIHXMhpJwLYRTO5kAkmE1bFMulBJx/y4THZPvzfrqzZzKGO3ATON5p+1BHAUX6oQ5oTE0tbPk44LuPxRCuivAzNEiLLPujW0FYyBH7mfDjvXn5e+U99xO0YgZB/dWgvimwu1FKYMpVkRICEPTjx5mXve5fJHWNRg8+EZt2bs/crgQZ2Si32/mXJNpHgEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAADfUSyB53mco457alrDa0ehPHENufldiCEm4pIkNlHq7ibp5FDe7J4Q3PukQNjhlGsOV0K0Wt6VxbGStdflYEV/Z9ZmOXyZNSYJjtxiLN6J72bJMFY6CyjP/+mli01bFIdrWolf0+w8qx4koPdBCZciWIxw2PDJv7srVjHtOVTP26UpvMS+xnVHzPl+EuD6zB5bns3D0Ih+ZkpKdYgkc9rsJA9Fal2RBjLyxudR4G2kwsMiGQ6UrToV+Eu9040BqrCojBB8bdi6M2jEuqesZ1F1ik1I8QTgxRlJd+6Y+3VczPfx0e2pJ7elYNvq5HQaga1Em8ngKOr/HBBNDpC63Rw/m0ZPWVWw34WaNAQW5lrkJ5d2uXxTUfPKGESsKXg0qapZ709gXCc/KNFADBNy1OiAVMMu2TyL3bTCUzd++riCoS0mGcoE4vSxNskNzwDwMpUJtWS2S9KQox7T2fx4OjjBGFoyi7fpw1oREHkw9DwhyqGm0/zEKSZBLIHXMhpJwLYRTO5kAkmE1bFMulBJx/y4THZPvzfrqzZzKGO3ATON5p+1BHAUX6oQ5oTE0tbPk44LuPxRCuivAzNEiLLPujW0FYyBH7mfDjvXn5e+U99xO0YgZB/dWgvimwu1FKYMpVkRICEPTjx5mXve5fJHWNRg8+EZt2bs/crgQZ2Si32/mXJNpHgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fecdb201000 as it is in the protected range from 0x7fec1b200000 to 0x7fecdb400000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3077/jwks/ba02e298-7913-49cd-9a41-c04b92fa5a2d/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3077/jwks/ba02e298-7913-49cd-9a41-c04b92fa5a2d for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3077.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 32027 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+--- logcat tail ---
+12-24 07:37:24.438 V/SystemServerTiming( 5767): StartPowerManager took to complete: 11ms
+12-24 07:37:24.438 D/SystemServerTiming( 5767): StartThermalManager
+12-24 07:37:24.438 I/SystemServiceManager( 5767): Starting com.android.server.power.ThermalManagerService
+12-24 07:37:24.439 V/SystemServerTiming( 5767): StartThermalManager took to complete: 2ms
+12-24 07:37:24.439 D/SystemServerTiming( 5767): StartHintManager
+12-24 07:37:24.439 I/SystemServiceManager( 5767): Starting com.android.server.power.hint.HintManagerService
+12-24 07:37:24.440 V/SystemServerTiming( 5767): StartHintManager took to complete: 0ms
+12-24 07:37:24.440 D/SystemServerTiming( 5767): InitPowerManagement
+12-24 07:37:24.444 V/SystemServerTiming( 5767): InitPowerManagement took to complete: 4ms
+12-24 07:37:24.444 D/SystemServerTiming( 5767): StartRecoverySystemService
+12-24 07:37:24.444 I/SystemServiceManager( 5767): Starting com.android.server.recoverysystem.RecoverySystemService$Lifecycle
+12-24 07:37:24.445 V/SystemServerTiming( 5767): StartRecoverySystemService took to complete: 0ms
+12-24 07:37:24.445 D/SystemServerTiming( 5767): StartLightsService
+12-24 07:37:24.445 I/SystemServiceManager( 5767): Starting com.android.server.lights.LightsService
+12-24 07:37:24.620 I/servicemanager(    0): Found android.hardware.light.ILights/default in device VINTF manifest.
+12-24 07:37:24.453 I/android.hardware.lights-service.example(  400): Lights reporting supported lights
+12-24 07:37:24.454 V/SystemServerTiming( 5767): StartLightsService took to complete: 9ms
+12-24 07:37:24.454 D/SystemServerTiming( 5767): StartDisplayOffloadService
+12-24 07:37:24.454 V/SystemServerTiming( 5767): StartDisplayOffloadService took to complete: 0ms
+12-24 07:37:24.454 D/SystemServerTiming( 5767): StartSidekickService
+12-24 07:37:24.454 V/SystemServerTiming( 5767): StartSidekickService took to complete: 0ms
+12-24 07:37:24.454 D/SystemServerTiming( 5767): StartDisplayManager
+12-24 07:37:24.454 I/SystemServiceManager( 5767): Starting com.android.server.display.DisplayManagerService
+12-24 07:37:24.458 V/SystemServerTiming( 5767): StartDisplayManager took to complete: 3ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): WaitForDisplay
+12-24 07:37:24.458 I/SystemServiceManager( 5767): Starting phase 100
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.security.FileIntegrityService
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.security.FileIntegrityService took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.pm.Installer
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.pm.Installer took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.os.DeviceIdentifiersPolicyService
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.os.DeviceIdentifiersPolicyService took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.uri.UriGrantsManagerService$Lifecycle
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.uri.UriGrantsManagerService$Lifecycle took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.powerstats.PowerStatsService
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.powerstats.PowerStatsService took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.permission.access.AccessCheckingService
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.permission.access.AccessCheckingService took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.wm.ActivityTaskManagerService$Lifecycle
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.wm.ActivityTaskManagerService$Lifecycle took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.am.ActivityManagerService$Lifecycle
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.am.ActivityManagerService$Lifecycle took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.pm.DataLoaderManagerService
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.pm.DataLoaderManagerService took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.power.PowerManagerService
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.power.PowerManagerService took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.power.ThermalManagerService
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.power.ThermalManagerService took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.power.hint.HintManagerService
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.power.hint.HintManagerService took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.recoverysystem.RecoverySystemService$Lifecycle
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.recoverysystem.RecoverySystemService$Lifecycle took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.lights.LightsService
+12-24 07:37:24.458 V/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.lights.LightsService took to complete: 0ms
+12-24 07:37:24.458 D/SystemServerTiming( 5767): OnBootPhase_100_com.android.server.display.DisplayManagerService
+12-24 07:37:24.700 D/BufferPoolAccessor2.0(  485): evictor expired: 6, evicted: 0
+12-24 07:37:25.255 W/sched   (    0): RT throttling activated
+12-24 07:37:25.700 D/BufferPoolAccessor2.0(  485): evictor expired: 3, evicted: 0
+12-24 07:37:27.058 I/keystore2(  177): system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-24 07:37:28.674 I/servicemanager(    0): Notifying apexservice they do (previously: don't) have clients when we now have a record of a client
+12-24 07:37:28.677 I/AidlLazyServiceRegistrar(    0): Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
+12-24 07:37:40.889 E/SensorsMultiHal(  376): Dropping 1 events after blockingWrite failed.
+12-24 07:37:41.776 W/adbd    (  432): timeout expired while flushing socket, closing
+12-24 07:37:41.954 W/binder_debug(    0): 207 callbacks suppressed
+12-24 07:37:41.954 I/binder  (    0): release 5625:5625 transaction 480925 out, still active
+12-24 07:37:41.959 I/binder  (    0): undelivered TRANSACTION_COMPLETE
+12-24 07:37:42.616 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-24 07:37:42.952 I/init    (    0): Untracked pid 5625 received signal 1
+12-24 07:37:42.954 I/init    (    0): Untracked pid 5625 did not have an associated service entry and will not be reaped
+12-24 07:37:45.889 E/SensorsMultiHal(  376): Dropping 1 events after blockingWrite failed.
+12-24 07:37:48.674 I/servicemanager(    0): Notifying apexservice they don't (previously: do) have clients when we now have no record of a client
+12-24 07:37:48.677 I/AidlLazyServiceRegistrar(    0): Process has 0 (of 1 available) client(s) in use after notification apexservice has clients: 0
+12-24 07:37:48.681 I/AidlLazyServiceRegistrar(    0): Trying to shut down the service. No clients in use for any service in process.
+12-24 07:37:48.685 I/servicemanager(    0): Unregistering apexservice
+12-24 07:37:48.686 I/BpBinder(    0): onLastStrongRef automatically unlinking death recipients:
+12-24 07:37:48.691 I/AidlLazyServiceRegistrar(    0): Unregistered all clients and exiting
+12-24 07:37:48.696 I/init    (    0): Service 'apexd' (pid 5793) exited with status 0 oneshot service took 25.038000 seconds in background
+12-24 07:37:48.700 I/init    (    0): Sending signal 9 to service 'apexd' (pid 5793) process group...
+12-24 07:37:48.702 I/libprocessgroup(    0): Successfully killed process cgroup uid 0 pid 5793 in 0ms
