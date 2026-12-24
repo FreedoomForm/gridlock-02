@@ -1,0 +1,168 @@
+run 51555018734
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14173 Dec 24 09:36 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 24 09:38 logcat-crash.txt
+-rw-r--r-- 1 runner runner 5111236 Dec 24 09:36 logcat.txt
+-rw-r--r-- 1 runner runner    5555 Dec 24 09:33 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 09:37 screenshot-180s.png
+-rw-r--r-- 1 runner runner 1014857 Dec 24 09:36 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 09:37 screenshot-final.png
+-rw-r--r-- 1 runner runner   21617 Dec 24 09:39 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAAVJ9aUz5NJRlE9n5oOb84No4xzExT/jFDFQIL3o0gfqGKSvue2a0Av085RjsK8/27X2JRMYstMarb7Qvh+c06IOR1RU6RRy33OfZXFGuoRwGIp3uPIW6PntkOkpc3yaaXoyVDMt8QyNjxPigfehMoIDRltNKBEVGSKPAOVuOuD6r3W8SI8egzx2dnZ/87OWN4ijqaYGNLzpWIoTlCIdA3ix/pyiioByvvsG9WqjwzZfLeT+Rk61n01ErGTxD5/OsXIheBUJu5r9WowObUkzG/GJCuDTfNOtAO5+X0f0RguDAW7gLPgnqJJznW8pH0lbwnq0xJvKDuWfaBTA0wTXucbGQt/lRrB4NW6bpHvvGe8olxeIlWdSRjAt8Qg31+aVTQPrO29pjsI7qa1jd6Pz0GRBZwbMH+LH2NWM0H3wUKYrweWV30bUwsOroRPvlNbtOdrR9xJsUYkDQb00oD2OwimG0DuPtVkTE5XxkKDa1cO8LYO8PnB+BjSwcK8UAUHqGM8tIfTMJaXCKHRa9RG+Riot9Z+1V6W6CAd+/vaygYmbfWOzOyI5DWFxcfydj1B0o3U45zCeU+YUvV+uDh5sYnYO3Qzo7S3jJRJrteaQszjSqZua1GCG2xoEUkHI8GuUnQgBW1hbGM9Xb++aP+LZIMWlQxNdkTO5GA9wrT/PmG1y1s0QMwEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAAVJ9aUz5NJRlE9n5oOb84No4xzExT/jFDFQIL3o0gfqGKSvue2a0Av085RjsK8/27X2JRMYstMarb7Qvh+c06IOR1RU6RRy33OfZXFGuoRwGIp3uPIW6PntkOkpc3yaaXoyVDMt8QyNjxPigfehMoIDRltNKBEVGSKPAOVuOuD6r3W8SI8egzx2dnZ/87OWN4ijqaYGNLzpWIoTlCIdA3ix/pyiioByvvsG9WqjwzZfLeT+Rk61n01ErGTxD5/OsXIheBUJu5r9WowObUkzG/GJCuDTfNOtAO5+X0f0RguDAW7gLPgnqJJznW8pH0lbwnq0xJvKDuWfaBTA0wTXucbGQt/lRrB4NW6bpHvvGe8olxeIlWdSRjAt8Qg31+aVTQPrO29pjsI7qa1jd6Pz0GRBZwbMH+LH2NWM0H3wUKYrweWV30bUwsOroRPvlNbtOdrR9xJsUYkDQb00oD2OwimG0DuPtVkTE5XxkKDa1cO8LYO8PnB+BjSwcK8UAUHqGM8tIfTMJaXCKHRa9RG+Riot9Z+1V6W6CAd+/vaygYmbfWOzOyI5DWFxcfydj1B0o3U45zCeU+YUvV+uDh5sYnYO3Qzo7S3jJRJrteaQszjSqZua1GCG2xoEUkHI8GuUnQgBW1hbGM9Xb++aP+LZIMWlQxNdkTO5GA9wrT/PmG1y1s0QMwEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fb6c0a01000 as it is in the protected range from 0x7fb600a00000 to 0x7fb6c0c00000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3045/jwks/81bee7a0-0a70-4846-b392-5b03a5c6c706/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3045/jwks/81bee7a0-0a70-4846-b392-5b03a5c6c706 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3045.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 28091 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+--- logcat tail ---
+12-24 09:36:36.572 I/resolv  (  360): res_nmkquery: (QUERY, IN, AAAA)
+12-24 09:36:36.576 I/resolv  (  360): res_nsend: used send_dg 161 terrno: 0
+12-24 09:36:36.576 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=161
+12-24 09:36:36.587 I/resolv  (  360): res_nsend: used send_dg 257 terrno: 0
+12-24 09:36:36.587 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=257
+12-24 09:36:36.589 D/TrafficStats( 5947): tagSocket(88) with statsTag=0xffffffff, statsUid=-1
+12-24 09:36:36.633 W/DynamiteModule( 5947): Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+12-24 09:36:36.700 W/ProviderHelper( 5536): Unknown dynamite feature providerinstaller.dynamite
+12-24 09:36:36.708 I/DynamiteModule( 5947): Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-24 09:36:36.708 W/ProviderInstaller( 5947): Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+12-24 09:36:36.760 D/nativeloader( 5947): Configuring clns-8 for other apk /system/framework/com.android.media.remotedisplay.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-24 09:36:36.763 D/nativeloader( 5947): Configuring clns-9 for other apk /system/framework/com.android.location.provider.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-24 09:36:36.851 D/ApplicationLoaders( 5947): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-24 09:36:36.851 D/ApplicationLoaders( 5947): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-24 09:36:36.891 D/nativeloader( 5947): Configuring product-clns-10 for unbundled product apk /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk. target_sdk_version=33, uses_libraries=, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms:/product/lib64:/system/product/lib64
+12-24 09:36:36.956 V/NativeCrypto( 5947): Registering com/google/android/gms/org/conscrypt/NativeCrypto's 295 native methods...
+12-24 09:36:37.284 I/ProviderInstaller( 5947): Installed default security provider GmsCore_OpenSSL
+12-24 09:36:37.636 D/PhFileGroupPop( 5947): Added file groups smart_actions_ml_models
+12-24 09:36:37.681 D/cevx    ( 5947): Starting download: https://www.gstatic.com/compose/manifest_configs/manifest_20230622.pb
+12-24 09:36:37.681 V/cevx    ( 5947): Is http uri, downloading (uri: https://www.gstatic.com/compose/manifest_configs/manifest_20230622.pb)
+12-24 09:36:37.695 D/TrafficStats( 5947): tagSocket(87) with statsTag=0xffffffff, statsUid=-1
+12-24 09:36:37.795 D/PhFileGroupPop( 5947): Added file groups text_classifier
+12-24 09:36:38.088 I/.gms.persistent( 5536): Background young concurrent copying GC freed 273047(16MB) AllocSpace objects, 0(0B) LOS objects, 39% free, 24MB/40MB, paused 36us,22us total 183.507ms
+12-24 09:36:38.164 E/System  ( 1888): ReferenceQueueDaemon timed out while targeting android.graphics.HardwareRenderer$DestroyContextRunnable@e48acfc. Total nanos: 10001087168
+12-24 09:36:38.256 W/DiscoveryManager( 5536): BroadcastReceiver not registered
+12-24 09:36:38.274 I/DiscoveryManager( 5536): Filter criteria(null) scannerFlags(0)
+12-24 09:36:38.275 W/DatabaseProcessor( 5536): processLocalDevices: failed to get the network info with non-null networkId.
+12-24 09:36:38.341 I/CastMediaRouteProvider( 5536): Published 0 routes
+12-24 09:36:38.415 D/TrafficStats( 5947): tagSocket(101) with statsTag=0xffffffff, statsUid=-1
+12-24 09:36:38.455 W/resolv  (  360): SSL_connect write error 0, mark 0xf0066: Try again
+12-24 09:36:38.455 W/resolv  (  360): TLS Handshake failed
+12-24 09:36:38.455 W/resolv  (  360): query failed
+12-24 09:36:38.455 W/resolv  (  360): validateDnsTlsServer returned 0 for 10.0.2.3
+12-24 09:36:38.455 W/resolv  (  360): Validation failed
+12-24 09:36:39.142 D/ConnectivityService(  548): handleLingerComplete for [101 CELLULAR]
+12-24 09:36:40.530 I/system_server(  548): Background young concurrent copying GC freed 1184024(23MB) AllocSpace objects, 0(0B) LOS objects, 46% free, 26MB/50MB, paused 48us,64us total 174.541ms
+12-24 09:36:40.575 D/OomAdjuster(  548): Not killing cached processes
+12-24 09:36:40.778 D/PhFileGroupPop( 5947): Added file groups smart_actions_emotive_models
+12-24 09:36:41.107 D/ActivityManager(  548): freezing 1685 com.google.android.apps.wellbeing
+12-24 09:36:41.107 D/ActivityManager(  548): freezing 5197 com.android.settings
+12-24 09:36:41.108 D/ActivityManager(  548): freezing 3892 com.google.android.configupdater
+12-24 09:36:41.376 V/ClearcutMetricXmitter( 5947): Transmission is done.
+12-24 09:36:41.376 V/ClearcutMetricXmitter( 5947): Transmission is done.
+12-24 09:36:42.979 W/ProcessStats(  548): Tracking association SourceState{72081dc com.google.android.apps.messaging/10131 ImpBg #9367} whose proc state 6 is better than process ProcessState{3c5a5f8 com.google.android.gms.persistent/10125 pkg=com.google.android.gms} proc state 9 (691 skipped)
+12-24 09:36:43.591 I/.apps.messaging( 5947): Background concurrent copying GC freed 124162(6493KB) AllocSpace objects, 406(19MB) LOS objects, 49% free, 5704KB/11MB, paused 33us,15us total 178.283ms
+12-24 09:36:43.800 D/ConnectivityService(  548): releasing NetworkRequest [ REQUEST id=140, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-24 09:36:43.800 I/ConnectivityService(  548): Update capabilities for net 101 : -FOREGROUND
+12-24 09:36:43.801 I/Netd    (  360): Destroyed 2 sockets for netId 101 permission=1 in 462us
+12-24 09:36:43.802 I/netd    (  360): networkSetPermissionForNetwork(101, 1) <1.74ms>
+12-24 09:36:43.811 V/NativeCrypto( 1563): Read error: ssl=0x7f2dc8d53b18: I/O error during system call, Software caused connection abort
+12-24 09:36:43.811 V/NativeCrypto( 1563): Read error: ssl=0x7f2dc8d5b798: I/O error during system call, Software caused connection abort
+12-24 09:36:43.819 I/resolv  (  360): GetAddrInfoHandler::run: {102 786534 102 983142 10125 0}
+12-24 09:36:43.820 I/resolv  (  360): res_nmkquery: (QUERY, IN, A)
+12-24 09:36:43.821 I/resolv  (  360): GetAddrInfoHandler::run: {102 786534 102 983142 10125 0}
+12-24 09:36:43.821 V/NativeCrypto( 1563): Write error: ssl=0x7f2dc8d53b18: I/O error during system call, Broken pipe
+12-24 09:36:43.821 V/NativeCrypto( 1563): SSL shutdown failed: ssl=0x7f2dc8d53b18: I/O error during system call, Success
+12-24 09:36:43.822 I/resolv  (  360): res_nmkquery: (QUERY, IN, AAAA)
+12-24 09:36:43.825 I/resolv  (  360): res_nsend: used send_dg 274 terrno: 0
+12-24 09:36:43.825 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=274
+12-24 09:36:43.826 V/NativeCrypto( 1563): Write error: ssl=0x7f2dc8d5b798: I/O error during system call, Broken pipe
+12-24 09:36:43.826 V/NativeCrypto( 1563): SSL shutdown failed: ssl=0x7f2dc8d5b798: I/O error during system call, Success
+12-24 09:36:43.826 I/resolv  (  360): res_nmkquery: (QUERY, IN, A)
+12-24 09:36:43.826 I/resolv  (  360): resolv_cache_lookup: Waiting for previous request
+12-24 09:36:43.831 I/resolv  (  360): res_nsend: used send_dg 178 terrno: 0
+12-24 09:36:43.831 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=178
+12-24 09:36:43.831 I/resolv  (  360): resolv_cache_lookup: FOUND IN CACHE entry=0x768bf0b69270
+12-24 09:36:43.831 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=178
+12-24 09:36:43.832 I/resolv  (  360): res_nmkquery: (QUERY, IN, AAAA)
+12-24 09:36:43.832 I/resolv  (  360): resolv_cache_lookup: FOUND IN CACHE entry=0x768d80b6bd90
+12-24 09:36:43.832 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=274
+12-24 09:36:44.074 D/AudioFlinger(  420): mixer(0x70ffea0fe930) throttle end: throttle time(4)
+12-24 09:36:44.135 D/WifiNl80211Manager(  548): Scan result ready event
+12-24 09:36:44.135 D/WifiNative(  548): Scan result ready event
+12-24 09:36:44.496 I/.gms.persistent( 5536): Background young concurrent copying GC freed 252547(15MB) AllocSpace objects, 0(0B) LOS objects, 11% free, 35MB/40MB, paused 31us,19us total 440.615ms
+12-24 09:36:44.498 W/SQLiteConnectionPool( 5536): The connection pool for database '/data/user/0/com.google.android.gms/databases/phenotype.db' has been unable to grant a connection to thread 61 (highpool[3]) with flags 0x2 for 30.001001 seconds.
+12-24 09:36:44.498 W/SQLiteConnectionPool( 5536): Connections: 0 active, 1 idle, 2 available.
+12-24 09:36:44.512 D/AudioFlinger(  420): mixer(0x70ffea0fe930) throttle end: throttle time(26)
+12-24 09:36:44.525 I/system_server(  548): Background young concurrent copying GC freed 1206354(23MB) AllocSpace objects, 0(0B) LOS objects, 41% free, 29MB/50MB, paused 46us,96us total 306.145ms
+12-24 09:36:44.822 D/AudioFlinger(  420): mixer(0x70ffea0fe930) throttle end: throttle time(7)
+12-24 09:36:45.003 I/.gms.persistent( 5536): Background concurrent copying GC freed 482076(22MB) AllocSpace objects, 4(3240KB) LOS objects, 50% free, 15MB/30MB, paused 32us,19us total 248.414ms
