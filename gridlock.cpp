@@ -75482,13 +75482,18 @@ struct AndroidWindow {
     gridlockProgress("game.init...");
     game.init([this](float k) { loading(k); });
     gridlockProgress("game.init ok, warm...");
-    // SwiftShader-class GPUs cannot afford full-size frames: warm runs two
-    // iterations at 0.45x, then the seeded scale carries into the game loop
-    // (warm's own cleanup resets R.scale to 1) where pace() keeps adjusting.
+    // SwiftShader-class GPUs cannot afford full-size frames or the puddle
+    // reflection pass: lite mode kills the mirror (15.9s / 51.9s per warm
+    // iteration in the phase logs) along with beams and wet-ground
+    // reflections, and one warm iteration suffices - the second costs about
+    // three times the first as host-side shader/JIT pressure builds.  The
+    // seeded scale carries into the game loop (warm's cleanup resets
+    // R.scale to 1) where pace() keeps adjusting it.
+    R.lite = true;
     game.warm(0, pw, ph, scale * .45f, [this](float k) {
       __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "warm %.0f%%", k * 100.f);
       loading(.95f + .05f * k);
-    }, 2);
+    }, 1);
     R.scale = .45f;
     gridlockProgress("warm ok, snd.start...");
     game.in = Input();
