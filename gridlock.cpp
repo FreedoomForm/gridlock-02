@@ -3206,8 +3206,28 @@ struct Renderer {
   bool dozing = false;  // dozing: only a few pictures a second are made and the chip runs at its slowest, which says nothing about what it can do
   int tqTurn = 0;       // only one picture in four is timed: asking costs a break in the GPU's work
 #ifdef __ANDROID__
-  void clockStart() {}
-  void clockStop() {}
+  // ES 3.0 has no GL_TIME_ELAPSED: time one frame in four on the wall clock
+  // (glFinish included) so gpuMs - and with it pace()'s adaptive resolution -
+  // works here too.  Without this the controller never runs, every frame
+  // renders at full size, and under SwiftShader the host stays pegged until
+  // the guest's system_server watchdog reboots the emulator.
+  double clkT = 0;
+  static double wclock() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+  void clockStart() {
+    if (tqTurn = (tqTurn + 1) & 3, tqTurn) return;
+    glFinish();
+    clkT = wclock();
+  }
+  void clockStop() {
+    if (tqTurn) return;
+    glFinish();
+    float ms = (float)((wclock() - clkT) * 1000.0);
+    clkT = 0;
+    if (ms > .05f && ms < 60000.f) {  // SwiftShader frames take seconds; the desktop's 400ms cap would reject them all
+      gpuMs = gpuMs == 0 ? ms : lerp(gpuMs, ms, .2f);
+      pace();
+    }
+  }
 #else
   void clockStart() {
     if (tqTurn = (tqTurn + 1) & 3; tqTurn) return;
@@ -74195,7 +74215,7 @@ struct Game {
   }
   // One small thing of every kind in daylight, at night and in the rain, drawn behind the loading picture: the graphics driver finishes a shader when something
   // is first drawn with it, and nobody should meet that pause in the street.
-  void warm(GLuint fb, int pw, int ph, float scale, const std::function<void(float)> &show = [](float) {}) {
+  void warm(GLuint fb, int pw, int ph, float scale, const std::function<void(float)> &show = [](float) {}, int iters = -1) {
     const Env sky = gEnv;
     const Puddle at = R.pud.empty() ? Puddle{-33, 0, 1, 1} : R.pud[0];
     View v;
@@ -74203,13 +74223,17 @@ struct Game {
     v.at = {at.x, 1.4f, at.z};
     static const Mat mat[FM_N] = {M_METAL, M_ASPHALT, M_BRICK, M_SHOPWIN, M_SIGN, M_PANE};
     GpuMesh one[FM_N];
-    for (int k = 0; k < 2 * FM_N; k++) {
+    if (iters < 0) iters = 2 * FM_N;
+    for (int k = 0; k < iters; k++) {
       const int f = k % FM_N;
       Mesh m;
       MB b(&m);
       b.st = S(0x808080, mat[f]);
       b.quad({at.x, .3f, at.z - 1}, {at.x, .3f, at.z + 1}, {at.x, 2, at.z + 1}, {at.x, 2, at.z - 1});
       if (!one[f].vb) one[f].upload(m);
+#ifdef __ANDROID__
+      auto wt0 = std::chrono::steady_clock::now();
+#endif
       show((k + 1.f) / (2 * FM_N));
       R.resize(std::max(64, (int)(pw * scale)), std::max(64, (int)(ph * scale)));
       gEnv.hour = k < FM_N ? 16 : 21.5f;
@@ -74227,6 +74251,11 @@ struct Game {
       R.parts.assign(3, PartV());
       R.dyn.upload(m, true);
       R.render(v, v.at, fb, pw, ph);
+#ifdef __ANDROID__
+      glFinish();
+      __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "warm k=%d iter=%lldms", k,
+                          (long long)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - wt0).count());
+#endif
     }
     ui.begin(pw, ph);
     ui.rect(0, 0, 1, 1, {0, 0, 0, 1});
@@ -75418,10 +75447,14 @@ struct AndroidWindow {
     gridlockProgress("game.init...");
     game.init([this](float k) { loading(k); });
     gridlockProgress("game.init ok, warm...");
-    game.warm(0, pw, ph, scale, [this](float k) {
+    // SwiftShader-class GPUs cannot afford full-size frames: warm runs two
+    // iterations at 0.45x, then the seeded scale carries into the game loop
+    // (warm's own cleanup resets R.scale to 1) where pace() keeps adjusting.
+    game.warm(0, pw, ph, scale * .45f, [this](float k) {
       __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "warm %.0f%%", k * 100.f);
       loading(.95f + .05f * k);
-    });
+    }, 2);
+    R.scale = .45f;
     gridlockProgress("warm ok, snd.start...");
     game.in = Input();
     ready = true;
