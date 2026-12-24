@@ -75495,10 +75495,15 @@ struct AndroidWindow {
     // seeded scale carries into the game loop (warm's cleanup resets
     // R.scale to 1) where pace() keeps adjusting it.
     R.lite = true;
+    // One iteration per material family: scene[f] is a separate program
+    // per family (makeProg), warm's six materials map onto all six
+    // families (famOf), and compiling the other five inside the first
+    // game frame crashed qemu in run 51573126558.  Spreading them
+    // across iterations also pins any future crash to warm k=N.
     game.warm(0, pw, ph, scale * .45f, [this](float k) {
       __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "warm %.0f%%", k * 100.f);
       loading(.95f + .05f * k);
-    }, 1);
+    }, FM_N);
     R.scale = .45f;
     gridlockProgress("warm ok, snd.start...");
     game.in = Input();
