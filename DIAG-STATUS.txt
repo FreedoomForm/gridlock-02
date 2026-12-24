@@ -1,0 +1,168 @@
+run 51578041114
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14173 Dec 24 11:58 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 24 12:12 logcat-crash.txt
+-rw-r--r-- 1 runner runner 4555807 Dec 24 11:59 logcat.txt
+-rw-r--r-- 1 runner runner   25514 Dec 24 11:55 screenshot-10s.png
+-rw-r--r-- 1 runner runner 1564220 Dec 24 11:58 screenshot-180s.png
+-rw-r--r-- 1 runner runner   25917 Dec 24 11:57 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 12:10 screenshot-final.png
+-rw-r--r-- 1 runner runner   24606 Dec 24 12:14 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAIUCaFSzWa5suNXa1baemcA0Zb/yCfijPMXSirdRrotn5lqKV9Ua1ZKWWP/ssuDdmnjw+p2I8PGoiuy0HwHzghuumpeY5oRXMfCS1HVszbcLnDEnT5ZKAi5cnQxjyH4NcvGBa8kbwlMFu4g1EfcOiwrbjEqcOKc7dtUEo0AI3NBlfD9g9tBjMmtJ7Fk0Md//FKY3WKQR5gKgwJ+k8qcUYmudySPRktY5mBqCHQKqV/MNi+hhItnTiNaeYVa1aT/ZrS4V57sxCgklZVF9DV4hBRZMlQgwD73cYRlz3gRuVn9rrImUPFEK6MHzeWFwxMETYZr0sB3EE0xnNL9dRF4cgDlnsAjf/82vpNdGkdajONUhDAzmk6m4XLtiHa9iRSVNUkfgPbh/42uLMF23xeWp4+uXqBAAWt5QgCO8YG5gWNU2S3uRZccrNWy3huadgzAS/Ed4IOG3aBVib4abxyI8ZlLvfPQh9b4gOpOK4OTKKQv5u0u9MTp4or/cVPYd+ZG7QEQ2XCl4m97DdTYdVM20/7HRxC8nE0Vl0EwKrla5kAvIO26kHFrhvSzvzQdBFX/Azkz3sgLsP4zm3w2gqrcqApaoB5P4ZqrnWFKJ1pwIPJtLctHjRyF5kpjrq23O3fjCA9tXaBKRbwgi4LQgR+fYbfAD611CBl8+u6qHuQ6uLNAapxKyXQEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAIUCaFSzWa5suNXa1baemcA0Zb/yCfijPMXSirdRrotn5lqKV9Ua1ZKWWP/ssuDdmnjw+p2I8PGoiuy0HwHzghuumpeY5oRXMfCS1HVszbcLnDEnT5ZKAi5cnQxjyH4NcvGBa8kbwlMFu4g1EfcOiwrbjEqcOKc7dtUEo0AI3NBlfD9g9tBjMmtJ7Fk0Md//FKY3WKQR5gKgwJ+k8qcUYmudySPRktY5mBqCHQKqV/MNi+hhItnTiNaeYVa1aT/ZrS4V57sxCgklZVF9DV4hBRZMlQgwD73cYRlz3gRuVn9rrImUPFEK6MHzeWFwxMETYZr0sB3EE0xnNL9dRF4cgDlnsAjf/82vpNdGkdajONUhDAzmk6m4XLtiHa9iRSVNUkfgPbh/42uLMF23xeWp4+uXqBAAWt5QgCO8YG5gWNU2S3uRZccrNWy3huadgzAS/Ed4IOG3aBVib4abxyI8ZlLvfPQh9b4gOpOK4OTKKQv5u0u9MTp4or/cVPYd+ZG7QEQ2XCl4m97DdTYdVM20/7HRxC8nE0Vl0EwKrla5kAvIO26kHFrhvSzvzQdBFX/Azkz3sgLsP4zm3w2gqrcqApaoB5P4ZqrnWFKJ1pwIPJtLctHjRyF5kpjrq23O3fjCA9tXaBKRbwgi4LQgR+fYbfAD611CBl8+u6qHuQ6uLNAapxKyXQEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f8e50001000 as it is in the protected range from 0x7f8d90000000 to 0x7f8e50200000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3065/jwks/76dfff1e-5033-4af5-b411-3538736b4b67/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3065/jwks/76dfff1e-5033-4af5-b411-3538736b4b67 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3065.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 32356 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+--- logcat tail ---
+12-24 11:59:43.957 I/netd    (  359): tetherGetStats() -> {[]} <0.39ms>
+12-24 11:59:43.969 D/ActivityManager(  544): sync unfroze 4517 com.google.android.apps.messaging for 3
+12-24 11:59:43.984 W/Bugle   ( 4517): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-24 11:59:43.992 W/Bugle   ( 4517): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-24 11:59:43.999 I/Bugle   ( 4517): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@1ce799f
+12-24 11:59:43.999 I/Bugle   ( 4517): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@1ce799f
+12-24 11:59:44.008 I/Bugle   ( 4517): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@95e9cb9
+12-24 11:59:44.019 I/PhenotypeBackgroundRecv( 4517): Successfully updated snapshot for com.google.android.libraries.internal.growth.growthkit#com.google.android.apps.messaging
+12-24 11:59:44.020 I/netd    (  359): bandwidthSetGlobalAlert(2097152) <0.13ms>
+12-24 11:59:44.028 I/netd    (  359): bandwidthRemoveInterfaceQuota(eth0) <0.59ms>
+12-24 11:59:44.029 I/netd    (  359): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.33ms>
+12-24 11:59:44.057 I/Bugle   ( 4517): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@855d2ac
+12-24 11:59:44.064 I/PhenotypeBackgroundRecv( 4517): Skipping com.google.android.gms.icing.mdd#com.google.android.apps.messaging which doesn't use ProcessStable flags.
+12-24 11:59:44.110 W/Bugle   ( 4517): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-24 11:59:44.148 D/CarrierSvcBindHelper( 1128): onPackageModified: com.google.android.contacts
+12-24 11:59:44.156 D/CarrierSvcBindHelper( 1128): No carrier app for: 0
+12-24 11:59:44.156 D/ActivityManager(  544): sync unfroze 5126 com.google.android.settings.intelligence for 3
+12-24 11:59:44.189 I/ConfigUpdateInstallReceiver(  544): Couldn't find current metadata, assuming first update
+12-24 11:59:44.190 I/ConfigUpdateInstallReceiver(  544): Failed to read current content, assuming first update!
+12-24 11:59:44.190 I/ConfigUpdateInstallReceiver(  544): Found new update, installing...
+12-24 11:59:44.202 D/ActivityManager(  544): sync unfroze 2954 com.android.chrome for 10
+12-24 11:59:44.258 D/CompatibilityChangeReporter(  544): Compat change id reported: 253665015; UID 10118; state: ENABLED
+12-24 11:59:44.258 D/CompatibilityChangeReporter(  544): Compat change id reported: 194532703; UID 10118; state: ENABLED
+12-24 11:59:44.320 I/ConfigUpdateInstallReceiver(  544): Installation successful
+12-24 11:59:44.389 D/ImsResolver( 1128): maybeAddedImsService, packageName: com.google.android.contacts
+12-24 11:59:44.428 W/SQLiteConnectionPool( 5305): The connection pool for database '/data/user/0/com.google.android.gms/databases/phenotype.db' has been unable to grant a connection to thread 98 (highpool[4]) with flags 0x2 for 60.085003 seconds.
+12-24 11:59:44.428 W/SQLiteConnectionPool( 5305): Connections: 0 active, 1 idle, 0 available.
+12-24 11:59:44.429 I/Icing   ( 5366): Indexing com.google.android.gms-apps from com.google.android.gms
+12-24 11:59:44.434 D/OomAdjuster(  544): Not killing cached processes
+12-24 11:59:44.445 W/rules.WifiRx( 5126): FenceState currentState is not true
+12-24 11:59:44.501 I/Icing   ( 5366): Indexing done com.google.android.gms-apps
+12-24 11:59:44.909 V/ContactsProvider( 1609): Scheduled notifyChange started.
+12-24 11:59:44.910 D/BluetoothPbapService( 1098):  onChange on contact uri 
+12-24 11:59:45.205 D/BluetoothPbapUtils( 1098): primaryVersionCounter = 0, secondaryVersionCounter=0
+12-24 11:59:45.441 I/NetworkScheduler.Stats( 5305): Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:9 exec_start_elapsed_seconds: 299 [CONTEXT service_id=218 ]
+12-24 11:59:45.584 I/NetworkScheduler.Stats( 5305): Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:9 result: 1 elapsed_millis: 291 uptime_millis: 291 exec_start_elapsed_seconds: 299 [CONTEXT service_id=218 ]
+12-24 11:59:45.894 D/WifiNl80211Manager(  544): Scan result ready event
+12-24 11:59:45.897 D/WifiNative(  544): Scan result ready event
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): Failed to update local snapshot for com.google.android.libraries.consentverifier#com.google.android.youtube
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): java.util.concurrent.ExecutionException: alnc: Timed out: alkh@f5239a2[status=PENDING, setFuture=[allh@8de1633[status=PENDING, info=[futures=[alkh@fc52df0[status=PENDING, info=[inputFuture=[alkh@293df69[status=PENDING, info=[inputFuture=[alki@b3e4dee[status=PENDING, info=[inputFuture=[aljo@959e28f[status=PENDING, info=[inputFuture=[rua@7e7391c[status=PENDING, info=[poz@8820925]]], exceptionType=[class oqq], fallback=[sdv@5c55afa]]]], function=[tqt@e1c18ab]]]], function=[ses@bccb08]]]], function=[qga@66f12a1]]]]]]]]
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at alkf.n(PG:21)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at alkf.get(PG:3)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at a.Z(PG:2)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at altn.aB(PG:10)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at qko.run(PG:1159)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 11:59:45.939 W/PhenotypeBackgroundRecv( 1958): Caused by: alnc: Timed out: alkh@f5239a2[status=PENDING, setFuture=[allh@8de1633[status=PENDING, info=[futures=[alkh@fc52df0[status=PENDING, info=[inputFuture=[alkh@293df69[status=PENDING, info=[inputFuture=[alki@b3e4dee[status=PENDING, info=[inputFuture=[aljo@959e28f[status=PENDING, info=[inputFuture=[rua@7e7391c[status=PENDING, info=[poz@8820925]]], exceptionType=[class oqq], fallback=[sdv@5c55afa]]]], function=[tqt@e1c18ab]]]], function=[ses@bccb08]]]], function=[qga@66f12a1]]]]]]]]
+12-24 11:59:46.027 W/JobScheduler(  544): Job didn't exist in JobStore: aed8ea5 #u0a154/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+12-24 11:59:46.241 I/NetworkScheduler.Stats( 5305): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 299 [CONTEXT service_id=218 ]
+12-24 11:59:46.458 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:46.465 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:46.927 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:46.999 D/PackageManager(  544): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-24 11:59:47.000 D/PackageManager(  544): Clear ephemeral installer activity
+12-24 11:59:47.036 D/PackageManager(  544): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-24 11:59:47.036 D/PackageManager(  544): Clear ephemeral installer activity
+12-24 11:59:48.005 I/AppsFilter(  544): interaction: PackageSetting{92336a2 com.gridlock02/10192} -> PackageSetting{fbdab7 com.google.android.contacts/10154} BLOCKED
+12-24 11:59:49.054 I/system_server(  544): Background concurrent copying GC freed 882697(25MB) AllocSpace objects, 15(360KB) LOS objects, 47% free, 26MB/50MB, paused 65us,60us total 2.046s
+12-24 11:59:50.556 D/OomAdjuster(  544): Not killing cached processes
+12-24 11:59:50.863 I/.gms.persistent( 5305): Background young concurrent copying GC freed 245334(14MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 14MB/28MB, paused 42us,22us total 380.942ms
+12-24 11:59:51.668 I/BistoDBWrapper( 1918): Close DB
+12-24 11:59:52.052 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:52.061 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:52.240 W/.gms.persistent( 5305): Long monitor contention with owner highpool[3] (5356) at boolean android.content.res.AssetManager.getResourceValue(int, int, android.util.TypedValue, boolean)(AssetManager.java:566) waiters=0 in boolean android.content.res.AssetManager.isUpToDate() for 125ms
+12-24 11:59:52.254 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:52.358 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:52.375 I/rkstack.process( 1073): Background concurrent copying GC freed 37014(2208KB) AllocSpace objects, 8(160KB) LOS objects, 49% free, 2922KB/5845KB, paused 24us,13us total 116.871ms
+12-24 11:59:52.408 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:52.540 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:52.582 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:52.641 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:52.955 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:52.968 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:52.969 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 11:59:53.059 W/ChimeraUtils( 5305): Module com.google.android.gms.nearby_en missing resource null(0)
