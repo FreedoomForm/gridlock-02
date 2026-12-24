@@ -1,0 +1,168 @@
+run 51549619054
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14096 Dec 24 09:06 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 24 09:11 logcat-crash.txt
+-rw-r--r-- 1 runner runner 5680890 Dec 24 09:09 logcat.txt
+-rw-r--r-- 1 runner runner   25917 Dec 24 09:04 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 09:08 screenshot-180s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 09:06 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 09:09 screenshot-final.png
+-rw-r--r-- 1 runner runner   18162 Dec 24 09:12 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAG+yYDJxE51Y6h22bFN0Wf3BoKhZ2NgzZajHikbvKfHaB3p/qdVpMAzhWew+jCOYGglGdBFOtofEP2CFPYRYLD/4d45qaR8EZyVUkDRikKAiq5Bjiw3PxJKquD/4dvQT7oxIG6A46YHVEI8v8z73rF0f/Kfh49LXdOdOR5D867ACN0g2cOL6bnwsoOH3Kh8HuP5bYdxRhgEcPVxxt40CVfAJ6J61WaZukWG8/F/Gi3LTJjKp76KZcA3ACwI1t4JtbB1tW9pGY+9tEw19srdj7JgfqG9S1QLjTesFF2nTj3LOYAbUGVdT2a5XIreuX3ak10zRTA96KGk3ZSNDw5tTbWEDAsHzLypwMUtyXXyX9oOzJxxw2u2yJGzDrt7Yu5oc4e3H4d5qR9vs0qWcPmsZg/kVlJNbiORK59Dg9nIzBWE7o0wUtQU/ClW9NyPTU74GV0JI5dy791f3boaqyDlOc2VE0JwIZbykRfeSr4jvTpNBnsvfaU7fBIkaM0zE2deJ3AKX1UkCq0KVFguDKnylGSfUZ4XBRLt0X437qMrPWoYcn24ewANxO5TTWhkmW7rnQS5MgLfvpyIoWlr3m6yJ5Eut+DTflmPCpoEallWZ7M8M2P3jWjNBdZOTXGDpFW5uigpCMtbwJ6RynaP9F4a9FskZjysMt6SmHwu879V9ABKp3mtLeQEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAG+yYDJxE51Y6h22bFN0Wf3BoKhZ2NgzZajHikbvKfHaB3p/qdVpMAzhWew+jCOYGglGdBFOtofEP2CFPYRYLD/4d45qaR8EZyVUkDRikKAiq5Bjiw3PxJKquD/4dvQT7oxIG6A46YHVEI8v8z73rF0f/Kfh49LXdOdOR5D867ACN0g2cOL6bnwsoOH3Kh8HuP5bYdxRhgEcPVxxt40CVfAJ6J61WaZukWG8/F/Gi3LTJjKp76KZcA3ACwI1t4JtbB1tW9pGY+9tEw19srdj7JgfqG9S1QLjTesFF2nTj3LOYAbUGVdT2a5XIreuX3ak10zRTA96KGk3ZSNDw5tTbWEDAsHzLypwMUtyXXyX9oOzJxxw2u2yJGzDrt7Yu5oc4e3H4d5qR9vs0qWcPmsZg/kVlJNbiORK59Dg9nIzBWE7o0wUtQU/ClW9NyPTU74GV0JI5dy791f3boaqyDlOc2VE0JwIZbykRfeSr4jvTpNBnsvfaU7fBIkaM0zE2deJ3AKX1UkCq0KVFguDKnylGSfUZ4XBRLt0X437qMrPWoYcn24ewANxO5TTWhkmW7rnQS5MgLfvpyIoWlr3m6yJ5Eut+DTflmPCpoEallWZ7M8M2P3jWjNBdZOTXGDpFW5uigpCMtbwJ6RynaP9F4a9FskZjysMt6SmHwu879V9ABKp3mtLeQEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f6652801000 as it is in the protected range from 0x7f6592800000 to 0x7f6652a00000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3765/jwks/07f9dedc-1d7b-4074-b116-ac677958a35f/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3765/jwks/07f9dedc-1d7b-4074-b116-ac677958a35f for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3765.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 38367 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+--- logcat tail ---
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 09:09:12.764 E/cr_CronetUrlRequestContext( 1996): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-24 09:09:12.773 E/A       ( 1996): onError
+12-24 09:09:12.773 E/A       ( 1996): com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.cd.g.a.f.e(PG:2)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-24 09:09:12.773 E/A       ( 1996): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-24 09:09:12.773 E/A       ( 1996): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-24 09:09:12.773 E/A       ( 1996): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 09:09:12.773 E/A       ( 1996): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 09:09:12.773 E/A       ( 1996): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-24 09:09:12.773 E/A       ( 1996): Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-24 09:09:12.773 E/A       ( 1996): 	... 15 more
+12-24 09:09:12.773 E/A       ( 1996): Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-24 09:09:12.773 E/A       ( 1996): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-24 09:09:12.773 E/A       ( 1996): 	... 12 more
+12-24 09:09:12.775 I/NetworkRecognitionRnr( 1996): Using pair HTTP connection
+12-24 09:09:12.776 I/A       ( 1996): [Upload] Connected
+12-24 09:09:12.785 W/A       ( 1996): Failed to sync device settings.
+12-24 09:09:12.785 I/A       ( 1996): Retrying to sync device settings.
+12-24 09:09:12.829 W/JobScheduler(  544): Job didn't exist in JobStore: 71b47cf #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-24 09:09:13.240 W/gle.android.gms( 5547): Cleared Reference was only reachable from finalizer (only reported once)
+12-24 09:09:13.259 I/gle.android.gms( 5547): Background concurrent copying GC freed 303542(13MB) AllocSpace objects, 25(1816KB) LOS objects, 49% free, 10MB/21MB, paused 31us,24us total 754.308ms
+12-24 09:09:13.441 D/StatusBarIconController(  897): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 09:09:14.371 D/ActivityManager(  544): freezing 900 com.google.android.permissioncontroller
+12-24 09:09:16.057 D/AudioFlinger(  403): mixer(0x73af77305930) throttle end: throttle time(6)
+12-24 09:09:16.384 W/A       ( 1996): [Download] response code: 400
+12-24 09:09:16.947 D/AudioFlinger(  403): mixer(0x73af77305930) throttle end: throttle time(24)
+12-24 09:09:17.349 D/AudioFlinger(  403): mixer(0x73af77305930) throttle end: throttle time(19)
+12-24 09:09:17.779 D/OverviewProxyService(  897): disconnectFromLauncherService bound?: true currentProxy: null disconnectReason: runnable: startConnectionToCurrentUser
+12-24 09:09:17.779 D/OverviewProxyService(  897): java.lang.Throwable
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at com.android.systemui.recents.OverviewProxyService.disconnectFromLauncherService(go/retraceme 19693c2b0a8439b7183751b64d60893829dbf56dc1e08e0669fc0cfc55754948:37)
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at com.android.systemui.recents.OverviewProxyService.internalConnectToCurrentUser(go/retraceme 19693c2b0a8439b7183751b64d60893829dbf56dc1e08e0669fc0cfc55754948:1)
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at com.android.systemui.recents.OverviewProxyService$$ExternalSyntheticLambda0.run(go/retraceme 19693c2b0a8439b7183751b64d60893829dbf56dc1e08e0669fc0cfc55754948:27)
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at android.os.Handler.handleCallback(Handler.java:958)
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at android.os.Looper.loop(Looper.java:294)
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 09:09:17.779 D/OverviewProxyService(  897): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 09:09:17.784 D/OomAdjuster(  544): Not killing cached processes
+12-24 09:09:17.870 D/AudioFlinger(  403): mixer(0x73af77305930) throttle end: throttle time(45)
+12-24 09:09:17.907 I/.gms.persistent( 5564): Background young concurrent copying GC freed 143940(8971KB) AllocSpace objects, 1(68KB) LOS objects, 30% free, 16MB/24MB, paused 30us,25us total 627.360ms
+12-24 09:09:18.176 W/SQLiteConnectionPool( 5564): The connection pool for database '/data/user/0/com.google.android.gms/databases/phenotype.db' has been unable to grant a connection to thread 63 (highpool[1]) with flags 0x2 for 30.007002 seconds.
+12-24 09:09:18.176 W/SQLiteConnectionPool( 5564): Connections: 0 active, 1 idle, 2 available.
+12-24 09:09:18.278 D/AudioFlinger(  403): mixer(0x73af77305930) throttle end: throttle time(3)
+12-24 09:09:18.731 D/AudioFlinger(  403): mixer(0x73af77305930) throttle end: throttle time(7)
+12-24 09:09:19.045 I/DialerOmtpVvmCarrierConfigHelper( 3233): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-24 09:09:19.046 I/DialerRetryPolicy( 3233): com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-24 09:09:19.068 I/DialerTaskExecutor( 3233): com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-24 09:09:19.070 I/DialerLogcatLoggingBindings( 3233): com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-24 09:09:19.071 I/DialerTaskReceiver( 3233): com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-24 09:09:19.071 I/DialerTaskReceiver( 3233): com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-24 09:09:19.071 I/DialerTasks( 3233): com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-24 09:09:19.071 I/DialerRetryPolicy( 3233): com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #4 for com.android.voicemail.impl.ActivationTask@21cb3b9 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-24 09:09:19.229 I/DialerTaskExecutor( 3233): com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@21cb3b9 added [CONTEXT enable_persistent_logger=true ]
+12-24 09:09:19.229 I/DialerTaskExecutor( 3233): com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4842 [CONTEXT enable_persistent_logger=true ]
+12-24 09:09:19.229 I/DialerTaskExecutor( 3233): com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4842 millis [CONTEXT enable_persistent_logger=true ]
