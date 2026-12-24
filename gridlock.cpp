@@ -3284,6 +3284,18 @@ struct Renderer {
 
   void render(const View &v, vec3 focus, GLuint outFb, int outW, int outH) {
     clockStart();
+#ifdef __ANDROID__
+    // Per-phase wall-clock marks (cumulative from entry): which part of the
+    // frame actually costs what under SwiftShader.
+    auto pt0 = std::chrono::steady_clock::now();
+    auto ph = [&](const char *n) {
+      glFinish();
+      __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "  phase %s %lldms", n,
+                          (long long)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - pt0).count());
+    };
+#else
+    auto ph = [](const char *) {};
+#endif
     mat4 P = mPersp(v.fov, (float)W / H, nearZ, farZ);
     vec3 fwd = norm(v.at - v.eye), upv = v.up;
     if (v.roll != 0) upv = qrot(qaxis(fwd, v.roll), upv);
@@ -3561,6 +3573,7 @@ struct Renderer {
     if (cw > 0 && sunCol.x > .3f) ss = {c.x / cw * .5f + .5f, c.y / cw * .5f + .5f, sat(dot(fwd, sun) * 2.f - .4f) * sat(sunCol.x)};
     glDisable(GL_DEPTH_TEST);
     auto tri = [] { glDrawArrays(GL_TRIANGLES, 0, 3); };
+    ph("scene");
     full(zT);
     linz.use();
 #ifdef __ANDROID__
@@ -3621,6 +3634,7 @@ struct Renderer {
       lastEye = v.eye;
       lastHour = gEnv.hour;
       lastT = gTime;
+      ph("postz");
       full(eyeT);
       common(meter, v.eye, 1, 1);
       meter.f("uRate", cut ? 1.f : 1 - expf(-1.4f * dt));
@@ -3633,6 +3647,7 @@ struct Renderer {
       glDisable(GL_BLEND);
       tex(TU_METER, GL_TEXTURE_2D, eyeT.tex);
     }
+    ph("meter");
     full(aoT);
     common(ao, v.eye, (float)aoT.w, (float)aoT.h);
     ao.m("uP", P);
@@ -3642,6 +3657,7 @@ struct Renderer {
     tex(TU_A, GL_TEXTURE_2D, aoT.tex);
     blur.v3("uSunS", ss);
     tri();
+    ph("ao");
     down.use();
     for (int i = 0; i < BL; i++) {
       full(bloom[i]);
@@ -3658,6 +3674,7 @@ struct Renderer {
       tri();
     }
     glDisable(GL_BLEND);
+    ph("bloom");
     glBindFramebuffer(GL_FRAMEBUFFER, outFb);
     glViewport(0, 0, outW, outH);
     glBindVertexArray(emptyVao);
@@ -3674,6 +3691,7 @@ struct Renderer {
     post.f("uNear", nearZ);
     post.f("uFar", farZ);
     tri();
+    ph("post");
     clockStop();
   }
   vec3 roofAt{1e9f, 0, 0};
@@ -74235,6 +74253,9 @@ struct Game {
       auto wt0 = std::chrono::steady_clock::now();
 #endif
       show((k + 1.f) / (2 * FM_N));
+#ifdef __ANDROID__
+      auto wt1 = std::chrono::steady_clock::now();
+#endif
       R.resize(std::max(64, (int)(pw * scale)), std::max(64, (int)(ph * scale)));
       gEnv.hour = k < FM_N ? 16 : 21.5f;
       gEnv.rain = gEnv.wet = k < FM_N ? 0 : 1;
@@ -74253,8 +74274,11 @@ struct Game {
       R.render(v, v.at, fb, pw, ph);
 #ifdef __ANDROID__
       glFinish();
-      __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "warm k=%d iter=%lldms", k,
-                          (long long)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - wt0).count());
+      auto wt2 = std::chrono::steady_clock::now();
+      __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "warm k=%d show=%lldms rest=%lldms total=%lldms", k,
+                          (long long)std::chrono::duration_cast<std::chrono::milliseconds>(wt1 - wt0).count(),
+                          (long long)std::chrono::duration_cast<std::chrono::milliseconds>(wt2 - wt1).count(),
+                          (long long)std::chrono::duration_cast<std::chrono::milliseconds>(wt2 - wt0).count());
 #endif
     }
     ui.begin(pw, ph);
