@@ -116,9 +116,12 @@ jobs:
           cat /tmp/avd.log
           ls -la "$HOME/.android/avd" || true
           find / -name "gridlock.ini" 2>/dev/null >> /tmp/avd.log || true
-          # Fallback: create the AVD manually if avdmanager did not.
-          if [ ! -f "$HOME/.android/avd/gridlock.ini" ]; then
-            echo "avdmanager did not create AVD; creating manually" >> /tmp/avd.log
+          # Always write our known-good config: the small 720x1280 panel keeps
+          # SwiftShader fill load low (2.7x fewer fragments than pixel_5's
+          # 1080x2340), and ANDROID_AVD_HOME below pins the emulator to this
+          # copy no matter where avdmanager put its own.
+          if true; then
+            echo "writing manual AVD config (720x1280)" >> /tmp/avd.log
             mkdir -p "$HOME/.android/avd/gridlock.avd"
             cat > "$HOME/.android/avd/gridlock.ini" <<EOF
           avd.ini.encoding=UTF-8
@@ -151,9 +154,9 @@ jobs:
           hw.gpu.mode = swiftshader_indirect
           hw.initialOrientation = landscape
           hw.keyboard = yes
-          hw.lcd.density = 440
-          hw.lcd.height = 2340
-          hw.lcd.width = 1080
+          hw.lcd.density = 320
+          hw.lcd.height = 1280
+          hw.lcd.width = 720
           hw.mainKeys = no
           hw.ramSize = 3072
           hw.sdCard = yes
@@ -168,6 +171,9 @@ jobs:
           fi
           test -f "$HOME/.android/avd/gridlock.ini"
           if [ -c /dev/kvm ]; then sudo chmod 666 /dev/kvm 2>/dev/null || true; ACCEL="-accel on"; else ACCEL="-accel off"; fi
+          # Pin the emulator to the config we just wrote (avdmanager may have
+          # stored its copy under ~/.config/.android/avd instead).
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
           echo "accel: $ACCEL"
           nohup emulator -avd gridlock -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect $ACCEL -qemu -serial file:/tmp/qemu.log > emulator.log 2>&1 &
           echo $! > /tmp/emulator.pid
@@ -189,18 +195,35 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           A() { timeout 60 adb "$@"; }
           A wait-for-device
-          A install -r android/app/build/outputs/apk/debug/app-debug.apk || true
-          A shell am start -n com.gridlock02/android.app.NativeActivity || true
-          sleep 10
-          A exec-out screencap -p > screenshot-10s.png || true
+          adb devices > script-result.txt 2>&1
+          # Stream logcat from before the install: if adb stalls partway
+          # through the run (the failure mode of the last test), the file
+          # still holds everything logged up to the stall.
+          A logcat -c || true
+          adb logcat -v time > logcat.txt 2>&1 &
+          LOGCAT_PID=$!
+          echo "logcat stream pid=$LOGCAT_PID" >> script-result.txt
+          A install -r android/app/build/outputs/apk/debug/app-debug.apk >> script-result.txt 2>&1 || true
+          A shell am start -n com.gridlock02/android.app.NativeActivity >> script-result.txt 2>&1 || true
+          sleep 5
+          { echo "--- liveness 5s ---"; A shell echo alive; A shell pidof com.gridlock02 || echo "NOT RUNNING"; } >> script-result.txt 2>&1
+          sleep 5
+          A exec-out screencap -p > screenshot-10s.png
+          echo "screencap-10s rc=$?" >> script-result.txt
           sleep 80
-          { echo "--- process state (90s) ---"; A shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING"; } > script-result.txt
-          A exec-out screencap -p > screenshot-90s.png || true
+          { echo "--- process state (90s) ---"; A shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING"; } >> script-result.txt 2>&1
+          A exec-out screencap -p > screenshot-90s.png
+          echo "screencap-90s rc=$?" >> script-result.txt
           sleep 90
-          { echo "--- process state (180s) ---"; A shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING (180s)"; } >> script-result.txt
-          A exec-out screencap -p > screenshot-180s.png || true
-          A logcat -d > logcat.txt || true
-          { echo "--- GRIDLOCK02 log ---"; grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV\|libgridlock" logcat.txt | tail -80 || true; echo "--- boot markers ---"; echo -n "initGame done: "; grep -c "initGame done" logcat.txt || true; echo -n "first frame: "; grep -c "first frame" logcat.txt || true; echo -n "debug screen shown: "; grep -c "debug screen shown" logcat.txt || true; echo -n "crash signal: "; grep -c "crash signal" logcat.txt || true; } >> script-result.txt
+          { echo "--- process state (180s) ---"; A shell pidof com.gridlock02 || echo "PROCESS NOT RUNNING (180s)"; } >> script-result.txt 2>&1
+          A exec-out screencap -p > screenshot-180s.png
+          echo "screencap-180s rc=$?" >> script-result.txt
+          kill $LOGCAT_PID 2>/dev/null
+          wait $LOGCAT_PID 2>/dev/null
+          A logcat -d -b crash > logcat-crash.txt 2>&1 || true
+          { echo "--- app files (run-as) ---";
+            A shell "run-as com.gridlock02 sh -c 'ls -la files/ 2>/dev/null; echo === shader_error.log ===; tail -80 files/shader_error.log 2>/dev/null; echo === progress.log ===; tail -60 /sdcard/Android/data/com.gridlock02/files/progress.log 2>/dev/null; echo === crash.log ===; tail -60 /sdcard/Android/data/com.gridlock02/files/crash.log 2>/dev/null'"; } >> script-result.txt 2>&1
+          { echo "--- GRIDLOCK02 log ---"; grep -i "GRIDLOCK02\|Fatal signal\|FATAL\|UnsatisfiedLink\|SIGSEGV\|libgridlock" logcat.txt | tail -140 || true; echo "--- shader failures ---"; grep -i "shader .* failed\|link .* failed" logcat.txt | tail -30 || true; echo "--- boot markers ---"; echo -n "initGame done: "; grep -c "initGame done" logcat.txt || true; echo -n "first frame: "; grep -c "first frame" logcat.txt || true; echo -n "debug screen shown: "; grep -c "debug screen shown" logcat.txt || true; echo -n "crash signal: "; grep -c "crash signal" logcat.txt || true; } >> script-result.txt
           cat script-result.txt
           cat emulator.log | tail -20 || true
           if [ -f /tmp/emulator.pid ]; then kill $(cat /tmp/emulator.pid) || true; fi
@@ -211,9 +234,9 @@ jobs:
           set +e
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          { echo "run $GITHUB_RUN_ID"; git status --porcelain; ls -la screenshot-10s.png screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log 2>&1; echo "--- avd.log ---"; cat /tmp/avd.log 2>&1; echo "--- emulator.log tail ---"; tail -60 emulator.log 2>&1; } > DIAG-STATUS.txt
+          { echo "run $GITHUB_RUN_ID"; git status --porcelain; ls -la screenshot-10s.png screenshot-90s.png screenshot-180s.png logcat.txt logcat-crash.txt script-result.txt emulator.log 2>&1; echo "--- avd.log ---"; cat /tmp/avd.log 2>&1; echo "--- emulator.log tail ---"; tail -60 emulator.log 2>&1; echo "--- logcat tail ---"; tail -80 logcat.txt 2>&1; } > DIAG-STATUS.txt
           git checkout -f HEAD || echo "checkout failed" >> DIAG-STATUS.txt
-          for f in screenshot-10s.png screenshot-90s.png screenshot-180s.png logcat.txt script-result.txt emulator.log; do
+          for f in screenshot-10s.png screenshot-90s.png screenshot-180s.png logcat.txt logcat-crash.txt script-result.txt emulator.log; do
             if [ -f "$f" ]; then git add -f "$f" || echo "add $f failed" >> DIAG-STATUS.txt; fi
           done
           git add -f DIAG-STATUS.txt || echo "add DIAG-STATUS failed" >> DIAG-STATUS.txt
