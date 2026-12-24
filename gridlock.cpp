@@ -3306,6 +3306,11 @@ struct Renderer {
     gridLights(v.eye);
     lights.clear();
     sortInsts();
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "  scene-info defN=%d insts=%zu fades=%zu",
+                          defN, insts.size(), fades.size());
+#endif
+    ph("env");
     // which shadow maps need work: the sun moves in steps of a thirtieth of a degree, the big maps take turns
     static const float R[CASC] = {12, 48, 175, 760}, SNAP[CASC] = {0, 8, 24, 110};
     static const int WAIT[CASC] = {0, 0, 14, 45};
@@ -3376,6 +3381,10 @@ struct Renderer {
     tex(TU_LIDX, GL_TEXTURE_2D, lIdx);
     tex(TU_REFL, GL_TEXTURE_2D, noise);
 
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "  scene-info mirror=%d lit=%d", (int)mirror, (int)lit);
+#endif
+    ph("cull");
     glEnable(GL_DEPTH_TEST);
     glDepthMask(GL_TRUE);
     glDisable(GL_BLEND);
@@ -3420,6 +3429,7 @@ struct Renderer {
     glDisable(GL_DEPTH_CLAMP);
     tex(TU_SHADOW, GL_TEXTURE_2D_ARRAY, smTex);
     tex(TU_E, GL_TEXTURE_2D, roofTex);
+    ph("shadow");
 
     if (!parts.empty()) {
       glBindBuffer(GL_ARRAY_BUFFER, partVb);
@@ -3490,6 +3500,7 @@ struct Renderer {
       glDisable(GL_SCISSOR_TEST);
       tex(TU_REFL, GL_TEXTURE_2D, refl.tex);
     }
+    ph("mirror");
     // main view
     const float fw = (float)W, fh = (float)H;
     glBindFramebuffer(GL_FRAMEBUFFER, msFb);
