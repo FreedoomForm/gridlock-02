@@ -45,8 +45,10 @@
 #include <aaudio/AAudio.h>
 #include <android/input.h>
 #include <android/log.h>
+#include <android/looper.h>  // ALooper_pollOnce: pumpBootEvents in AndroidWindow
 #include <android_native_app_glue.h>
 #include <android/native_window.h>
+#include <android/native_activity.h>  // ANativeActivity_setWindowFlags: keep the screen on
 #include <dlfcn.h>
 #include <fcntl.h>
 #include <jni.h>
@@ -2351,8 +2353,10 @@ struct Renderer {
 // compile, so if the phone stalls inside Renderer::init the crash-report
 // screen on the next launch names the exact program (stuck at 35%).
     auto mark = [](const char *n) { gridlockProgress((std::string("compile ") + n).c_str()); };
+    auto done = [](const char *n) { gridlockProgress((std::string(n) + " done").c_str()); };
 #else
     auto mark = [](const char *) {};
+    auto done = [](const char *) {};
 #endif
     static const char *fam[FM_N] = {"P_BASE", "P_GROUND", "P_WALL", "P_RICH", "P_CUT", "P_PANE"};
     for (int f = 0; f < FM_N; f++) {
@@ -2360,18 +2364,24 @@ struct Renderer {
       mark(fam[f]);
       scene[f] = makeProg(fam[f], VS_SCENE, FS_SCENE, d);
       if (f != FM_PANE) low[f] = makeProg(fam[f], VS_SCENE, FS_SCENE, d + "#define LOW\n#define MIRROR\n");
+      done(fam[f]);
       show(.1f + .05f * (f + 1));
     }
     mark("depth");
     depth = makeProg("depth", VS_SCENE, "void main(){}", "", false, false);
+    done("depth");
     mark("depth cut-out");
     depthCut = makeProg("depth cut-out", VS_SCENE, FS_DEPTH, std::string("#define CUTDEPTH\n") + LEAF_GLSL, false, false);
+    done("depth cut-out");
     mark("sky");
     sky = makeProg("sky", VS_FULL, FS_SKY);
+    done("sky");
     mark("particles");
     part = makeProg("particles", VS_PART, FS_PART, "", true);
+    done("particles");
     mark("rain");
     rainP = makeProg("rain", VS_RAIN, FS_RAIN, "", true);
+    done("rain");
 #ifdef __ANDROID__
     // ES 3.00 has no sampler2DMS (multisample textures are ES 3.1): the depth
     // resolve and post passes sample the ordinary single-sample depth texture.
@@ -2381,35 +2391,50 @@ struct Renderer {
 #endif
     mark("depth resolve");
     linz = makeProg("depth resolve", VS_FULL, FS_LINZ, depthDefs);
+    done("depth resolve");
     mark("reflections");
     ssr = makeProg("reflections", VS_FULL, FS_SSR);
+    done("reflections");
     mark("reflection mix");
     ssrMix = makeProg("reflection mix", VS_FULL, FS_SSRMIX);
+    done("reflection mix");
     mark("air light");
     air = makeProg("air light", VS_FULL, FS_AIR);
+    done("air light");
     mark("copy");
     copy = makeProg("copy", VS_FULL, FS_COPY);
+    done("copy");
     mark("exposure meter");
     meter = makeProg("exposure meter", VS_FULL, FS_METER);
+    done("exposure meter");
     mark("ao");
     ao = makeProg("ao", VS_FULL, FS_AO);
+    done("ao");
     mark("blur");
     blur = makeProg("blur", VS_FULL, FS_BLUR);
+    done("blur");
     mark("down");
     down = makeProg("down", VS_FULL, FS_DOWN);
+    done("down");
     mark("up");
     up = makeProg("up", VS_FULL, FS_UP);
+    done("up");
     mark("post");
     post = makeProg("post", VS_FULL, FS_POST, depthDefs);
+    done("post");
     mark("ui");
     ui = makeProg("ui", VS_UI, FS_UI, "", false, false);
+    done("ui");
     glGenVertexArrays(1, &emptyVao);
     mark("wear texture");
     makeWear();
+    done("wear texture");
     mark("wave texture");
     makeWaves();
+    done("wave texture");
     mark("leaf texture");
     makeLeaves();
+    done("leaf texture");
     glGenBuffers(1, &ubo);
     glGenBuffers(1, &ivb);
     auto depthArray = [&](GLuint &t, GLuint *fb, int n, bool cmp) {
@@ -75345,6 +75370,13 @@ struct AndroidWindow {
                         (int)glHasExt("GL_EXT_color_buffer_half_float"));
     scale = std::min(1.f, 1400.f / (float)pw);
     R.budget = 13.5f;
+    windowLost = false;  // fresh surface on the current window: swaps are safe
+    static bool rendererLogged = false;
+    if (!rendererLogged) {
+      rendererLogged = true;
+      const char *gr = (const char *)glGetString(GL_RENDERER);
+      if (gr) gridlockProgress((std::string("GL_RENDERER ") + gr).c_str());
+    }
     return true;
   }
   void destroySurface() {
@@ -75356,6 +75388,8 @@ struct AndroidWindow {
   }
   void loading(float k) {
     if (surf == EGL_NO_SURFACE) return;
+    pumpBootEvents();  // may rebuild the surface (resume) or set windowLost
+    if (windowLost || paused) return;
     if (bootMode) {
       char buf[48];
       std::snprintf(buf, sizeof buf, "LOADING %d%%", (int)(k * 100));
@@ -75617,6 +75651,23 @@ struct AndroidWindow {
   void onInput(AInputEvent *ev) {
     if (AInputEvent_getType(ev) == AINPUT_SOURCE_TOUCHSCREEN) onMotion(ev);
   }
+  // Drain lifecycle commands that queued up while initGame() blocked the
+  // glue thread.  Without this a TERM_WINDOW (user switched away, display
+  // slept) stays unprocessed and the loading screen keeps swapping into a
+  // buffer queue nothing drains: eglSwapBuffers never returns - exactly the
+  // hang frozen in every crash report.  Only main-loop commands are
+  // handled; input stays queued (a touch must not reach a half-built game).
+  void pumpBootEvents() {
+    for (;;) {
+      int fd = -1, events = 0;
+      android_poll_source *source = nullptr;
+      int id = ALooper_pollOnce(0, &fd, &events, (void **)&source);
+      if (id < 0) return;  // nothing pending
+      if (!source || !source->process) continue;
+      if (source->id != 1) return;  // LOOPER_ID_MAIN = 1; leave input queued
+      source->process(app, source);
+    }
+  }
   void onCmd(int32_t cmd) {
     switch (cmd) {
       case APP_CMD_INIT_WINDOW:
@@ -75646,7 +75697,16 @@ struct AndroidWindow {
         else gridlockProgress("makeSurface FAILED or already init");
         paused = false;
         break;
-      case APP_CMD_TERM_WINDOW: destroySurface(); break;
+      case APP_CMD_TERM_WINDOW:
+        // initGame() runs inside the INIT_WINDOW handler; if the window
+        // dies mid-load, destroying the surface now would kill every later
+        // compile, and swapping afterwards blocks forever.  Defer it: stop
+        // swapping (loading/frame check windowLost) and let the next
+        // INIT_WINDOW rebuild the surface; the context stays valid so the
+        // remaining shaders still compile.
+        if (!ready) windowLost = true;
+        else destroySurface();
+        break;
       case APP_CMD_LOST_FOCUS:
       case APP_CMD_PAUSE:
         paused = true;
@@ -75660,7 +75720,12 @@ struct AndroidWindow {
     }
   }
   bool quit = false;
+  // TERM_WINDOW arrived while initGame() still ran: the window is gone but
+  // the context is alive; swaps must stop until INIT_WINDOW rebuilds the
+  // surface (makeSurface clears this on success).
+  bool windowLost = false;
   void frame() {
+    if (windowLost) return;  // window gone mid-init: never swap into it
     if (debugMode) { drawDebug(); eglSwapBuffers(dpy, surf); return; }
     if (surf == EGL_NO_SURFACE || !ready || paused) return;
     static bool first = true;
@@ -75745,6 +75810,10 @@ static AndroidWindow androidWindow;
 extern "C" void android_main(android_app *app) {
   gridlockInstallCrashHandler();
   androidWindow.capturePreviousRun();  // before any progress.log write
+  // Hold the screen on: a loader that outlives the screen timeout kept
+  // swapping into a queue nothing drained - the hang behind every
+  // "LOADING NN%" report.  A game keeps the display on anyway.
+  ANativeActivity_setWindowFlags(app->activity, 0x00000080 /* AWINDOW_FLAG_KEEP_SCREEN_ON */, 0);
   gridlockProgress("android_main entered");
   androidWindow.run(app);
   gridlockProgress("android_main exited");
