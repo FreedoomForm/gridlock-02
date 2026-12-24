@@ -1354,7 +1354,7 @@ in vec2 vQ; in vec3 vC; out vec4 o; void main(){ float a=(1.-abs(vQ.x))*smoothst
 )GLSL";
 
 static const char *FS_LINZ = R"GLSL(
-out vec4 o; uniform sampler2DMS uDepth; uniform mat4 uP; void main(){ o=vec4(uP[3][2]/(texelFetch(uDepth,ivec2(gl_FragCoord.xy)*2,0).r*2.-1.+uP[2][2])); }        // half-size view depth
+out vec4 o; uniform DEPTH_T uDepth; uniform mat4 uP; void main(){ o=vec4(uP[3][2]/(texelFetch(uDepth,ivec2(gl_FragCoord.xy)*2,0).r*2.-1.+uP[2][2])); }        // half-size view depth
 )GLSL";
 // Reflections on wet streets and water: follows the mirrored ray through the picture itself, half size. What it cannot find there comes from the sky and the
 // stand-in canyon.
@@ -1412,8 +1412,8 @@ static const char *FS_UP = R"GLSL(
 in vec2 q; out vec4 o; uniform sampler2D uTex; void main(){ vec2 e=1./vec2(textureSize(uTex,0)); vec3 c=texture(uTex,q).rgb*4.; c+=(texture(uTex,q+vec2(e.x,0)).rgb+texture(uTex,q-vec2(e.x,0)).rgb+texture(uTex,q+vec2(0,e.y)).rgb+texture(uTex,q-vec2(0,e.y)).rgb)*2.; c+=texture(uTex,q+e).rgb+texture(uTex,q-e).rgb+texture(uTex,q+vec2(e.x,-e.y)).rgb+texture(uTex,q+vec2(-e.x,e.y)).rgb; o=vec4(c/16.,1.); }
 )GLSL";
 static const char *FS_POST = R"GLSL(
-in vec2 q; out vec4 o; uniform sampler2D uTex,uBloom,uAO,uZ,uMeter; uniform sampler2DMS uDepth; uniform vec3 uSunS; uniform float uVhs,uDof,uFocus,uFade,uSat,uNear,uFar;
-float lin(vec2 u){ ivec2 sz=textureSize(uDepth); float z=texelFetch(uDepth,clamp(ivec2(u*vec2(sz)),ivec2(0),sz-1),0).r*2.-1.; return 2.*uNear*uFar/(uFar+uNear-z*(uFar-uNear)); }
+in vec2 q; out vec4 o; uniform sampler2D uTex,uBloom,uAO,uZ,uMeter; uniform DEPTH_T uDepth; uniform vec3 uSunS; uniform float uVhs,uDof,uFocus,uFade,uSat,uNear,uFar;
+float lin(vec2 u){ ivec2 sz=depthSize(uDepth); float z=texelFetch(uDepth,clamp(ivec2(u*vec2(sz)),ivec2(0),sz-1),0).r*2.-1.; return 2.*uNear*uFar/(uFar+uNear-z*(uFar-uNear)); }
 vec3 scene(vec2 u){ vec3 c=textureLod(uTex,u,0.).rgb; return c*mix(1.,texture(uAO,u).r,.90-.55*smoothstep(.35,1.4,lum(c)*uExp)); }        // occlusion mostly dims ambient light
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
 void main(){ vec2 u=q; float t=uTime;
@@ -2025,7 +2025,7 @@ static GLuint makeTex(int w, int h, GLenum ifmt, GLenum fmt, GLenum type, const 
 #ifdef __ANDROID__
   if (ifmt == GL_DEPTH_COMPONENT32F || ifmt == GL_DEPTH_COMPONENT24) {  // 32F depth is not renderable in ES 3.0; 24-bit fetches back as normalised depth
     ifmt = GL_DEPTH_COMPONENT24;
-    type = GL_UNSIGNED_INT_24_8;
+    type = GL_UNSIGNED_INT;  // DEPTH_COMPONENT24 pairs with UNSIGNED_INT; UNSIGNED_INT_24_8 is only for DEPTH_STENCIL
   }
   static std::vector<uint8_t> conv8;  // scratch for 16-bit -> 8-bit noise conversion
   if (ifmt == GL_RGBA16 && px && fmt == GL_RGBA && type == GL_UNSIGNED_SHORT) {
@@ -2351,7 +2351,14 @@ struct Renderer {
     sky = makeProg("sky", VS_FULL, FS_SKY);
     part = makeProg("particles", VS_PART, FS_PART, "", true);
     rainP = makeProg("rain", VS_RAIN, FS_RAIN, "", true);
-    linz = makeProg("depth resolve", VS_FULL, FS_LINZ);
+#ifdef __ANDROID__
+    // ES 3.00 has no sampler2DMS (multisample textures are ES 3.1): the depth
+    // resolve and post passes sample the ordinary single-sample depth texture.
+    const char *depthDefs = "#define DEPTH_T sampler2D\n#define depthSize(t) textureSize(t,0)\n";
+#else
+    const char *depthDefs = "#define DEPTH_T sampler2DMS\n#define depthSize(t) textureSize(t)\n";
+#endif
+    linz = makeProg("depth resolve", VS_FULL, FS_LINZ, depthDefs);
     ssr = makeProg("reflections", VS_FULL, FS_SSR);
     ssrMix = makeProg("reflection mix", VS_FULL, FS_SSRMIX);
     air = makeProg("air light", VS_FULL, FS_AIR);
@@ -2361,7 +2368,7 @@ struct Renderer {
     blur = makeProg("blur", VS_FULL, FS_BLUR);
     down = makeProg("down", VS_FULL, FS_DOWN);
     up = makeProg("up", VS_FULL, FS_UP);
-    post = makeProg("post", VS_FULL, FS_POST);
+    post = makeProg("post", VS_FULL, FS_POST, depthDefs);
     ui = makeProg("ui", VS_UI, FS_UI, "", false, false);
     glGenVertexArrays(1, &emptyVao);
     makeWear();
@@ -2784,17 +2791,25 @@ struct Renderer {
     glBindFramebuffer(GL_FRAMEBUFFER, msFb);
     glGenRenderbuffers(1, &msCol);
     glBindRenderbuffer(GL_RENDERBUFFER, msCol);
+#ifdef __ANDROID__
+    // ES 3.0 has no multisample textures (they arrived in ES 3.1) and no sample
+    // masks, so the main target is single-sample: float colour renderbuffer
+    // plus an ordinary depth texture the post passes sample directly.
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA16F, w, h);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, msCol);
+    msDep = makeTex(w, h, GL_DEPTH_COMPONENT32F, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr, false);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, msDep, 0);
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "msFb status=0x%x (8cd5=complete) %dx%d",
+                        glCheckFramebufferStatus(GL_FRAMEBUFFER), w, h);
+#else
     glRenderbufferStorageMultisample(GL_RENDERBUFFER, 4, GL_RGBA16F, w, h);
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, msCol);
     glGenTextures(1, &msDep);
     glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, msDep);
-#ifdef __ANDROID__
-    glTexStorage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_DEPTH_COMPONENT24, w, h, GL_TRUE);
-#else
     glTexImage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_DEPTH_COMPONENT32F, w, h, GL_TRUE);
-#endif
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D_MULTISAMPLE, msDep,
                            0);  // a texture, so the post passes can read depth without a resolve
+#endif
     for (Target *t : {&hdr, &refl, &zT, &ssrT, &aoT, &aoB, &airT}) freeTarget(*t);
     for (auto &b : bloom) freeTarget(b);
     int hw = std::max(1, w / 2), hh = std::max(1, h / 2);
@@ -3449,30 +3464,46 @@ struct Renderer {
     glViewport(0, 0, W, H);
     glClearColor(0, 0, 0, 0);
     glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
-    glEnable(GL_MULTISAMPLE);
+#ifndef __ANDROID__
+    glEnable(GL_MULTISAMPLE);  // not an ES enum (the headers never define it)
+#endif
     see(view, all, v.eye, px, 0, 1e9f, &veil);
     opaque(scene, VP, v.eye, fw, fh, inMain);
     if (!fades.empty()) {
-      static const GLbitfield some[] = {0, 1, 9, 11, 15};
-      glEnable(GL_SAMPLE_MASK);
+#ifndef __ANDROID__  // glSampleMaski/GL_SAMPLE_MASK are ES 3.1; the swap
+      static const GLbitfield some[] = {0, 1, 9, 11, 15};  // dissolve degrades
+      glEnable(GL_SAMPLE_MASK);                            // to plain draws
+#endif
       for (auto &q : fades) {
+#ifndef __ANDROID__
         const GLbitfield b = some[(int)(q.k * 4 + .5f)];
         glSampleMaski(0, q.rest ? 15 & ~b : b);
+#endif
         see(view, {q.m}, v.eye, px, 0, 1e9f, &veil);
         opaque(scene, VP, v.eye, fw, fh, {});
       }
+#ifndef __ANDROID__
       glDisable(GL_SAMPLE_MASK);
+#endif
     }
     auto thinly = [&](const std::function<void(const std::vector<Batch> &)> &draw) {
-      static const GLbitfield some[] = {11, 9, 1};
+#ifndef __ANDROID__  // per-sample thin-geometry splits need ES 3.1 masks;
+      static const GLbitfield some[] = {11, 9, 1};  // Android draws all groups
+#endif                                              // with depth testing instead
       if (!any) return;
+#ifndef __ANDROID__
       glEnable(GL_SAMPLE_MASK);
+#endif
       for (int k = 0; k < 3; k++)
         if (!inThin[k].empty()) {
+#ifndef __ANDROID__
           glSampleMaski(0, some[k]);
+#endif
           draw(inThin[k]);
         }
+#ifndef __ANDROID__
       glDisable(GL_SAMPLE_MASK);
+#endif
     };
     thinly([&](const std::vector<Batch> &b) {
       see(view, {}, v.eye, px);
@@ -3512,7 +3543,11 @@ struct Renderer {
     auto tri = [] { glDrawArrays(GL_TRIANGLES, 0, 3); };
     full(zT);
     linz.use();
+#ifdef __ANDROID__
+    tex(TU_C, GL_TEXTURE_2D, msDep);
+#else
     tex(TU_C, GL_TEXTURE_2D_MULTISAMPLE, msDep);
+#endif
     linz.m("uP", P);
     tri();
     tex(TU_B, GL_TEXTURE_2D, zT.tex);
@@ -75135,6 +75170,8 @@ static void gridlockInstallCrashHandler() {
 static void gridlockProgress(const char *msg) {
   __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "%s", msg);
   const char *path = "/sdcard/Android/data/com.gridlock02/files/progress.log";
+  mkdir("/sdcard/Android/data/com.gridlock02", 0777);  // the Java side creates these lazily;
+  mkdir("/sdcard/Android/data/com.gridlock02/files", 0777);  // native code runs way before it
   int fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0644);
   if (fd >= 0) { (void)!write(fd, msg, std::strlen(msg)); (void)!write(fd, "\n", 1); close(fd); }
 }
@@ -75194,6 +75231,15 @@ struct AndroidWindow {
     surf = eglCreateWindowSurface(dpy, cfg, app->window, nullptr);
     if (surf == EGL_NO_SURFACE) return false;
     if (eglMakeCurrent(dpy, surf, surf, ctx) != EGL_TRUE) return false;
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "GL_VERSION  %s",
+                        (const char *)glGetString(GL_VERSION));
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "GL_RENDERER %s",
+                        (const char *)glGetString(GL_RENDERER));
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02",
+                        "ext EXT_color_buffer_float=%d EXT_color_buffer_half_float=%d "
+                        "(16F/32F colour attachments need these)",
+                        (int)glHasExt("GL_EXT_color_buffer_float"),
+                        (int)glHasExt("GL_EXT_color_buffer_half_float"));
     scale = std::min(1.f, 1400.f / (float)pw);
     R.budget = 13.5f;
     return true;
@@ -75281,19 +75327,47 @@ struct AndroidWindow {
     }
     CGContextRelease(g);
     if (!debugProg) {
-      GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+      // ESSL 3.00 needs an explicit #version - without it the LOADING screen
+      // is black.  compileStage injects "#version 300 es" + precision and
+      // logs failures; vUv flips y because the CPU rasteriser writes y-up
+      // rows (android_text.h) and GL_UNPACK_FLIP_Y_WEBGL is a WebGL-only
+      // no-op on native GLES.
       const char *vsrc = es3Ok
-          ? "layout(location=0) in vec2 aP; out vec2 vUv; void main(){ vUv=aP*.5+.5; gl_Position=vec4(aP,0.,1.); }"
-          : "attribute vec2 aP; varying vec2 vUv; void main(){ vUv=aP*.5+.5; gl_Position=vec4(aP,0.,1.); }";
-      glShaderSource(vs, 1, &vsrc, nullptr); glCompileShader(vs);
-      GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+          ? "layout(location=0) in vec2 aP; out vec2 vUv; void main(){ vUv=vec2(aP.x*.5+.5,.5-aP.y*.5); gl_Position=vec4(aP,0.,1.); }"
+          : "attribute vec2 aP; varying vec2 vUv; void main(){ vUv=vec2(aP.x*.5+.5,.5-aP.y*.5); gl_Position=vec4(aP,0.,1.); }";
       const char *fsrc = es3Ok
           ? "in vec2 vUv; out vec4 oC; uniform sampler2D uTex; void main(){ oC=texture(uTex,vUv); }"
           : "varying vec2 vUv; uniform sampler2D uTex; void main(){ gl_FragColor=texture2D(uTex,vUv); }";
-      glShaderSource(fs, 1, &fsrc, nullptr); glCompileShader(fs);
+      GLuint vs = 0, fs = 0;
+      if (es3Ok) {
+        vs = compileStage(GL_VERTEX_SHADER, "text-screen", vsrc, false, "");
+        fs = compileStage(GL_FRAGMENT_SHADER, "text-screen", fsrc, false, "");
+      } else {  // ES 2.0 diagnostics screen: plain ESSL 1.00, no version line
+        vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &vsrc, nullptr); glCompileShader(vs);
+        fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &fsrc, nullptr); glCompileShader(fs);
+      }
+      if (!vs || !fs) {
+        if (vs) glDeleteShader(vs);
+        if (fs) glDeleteShader(fs);
+        return false;
+      }
       debugProg = glCreateProgram();
       glAttachShader(debugProg, vs); glAttachShader(debugProg, fs); glLinkProgram(debugProg);
       glDeleteShader(vs); glDeleteShader(fs);
+      GLint linked = GL_FALSE;
+      glGetProgramiv(debugProg, GL_LINK_STATUS, &linked);
+      if (!linked) {
+        char lg[1024];
+        GLsizei n = 0;
+        glGetProgramInfoLog(debugProg, sizeof lg, &n, lg);
+        __android_log_print(ANDROID_LOG_ERROR, "GRIDLOCK02", "text program link failed: %s", lg);
+        glDeleteProgram(debugProg);
+        debugProg = 0;
+        return false;
+      }
+      __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "text program ready (es3=%d)", (int)es3Ok);
       glGenVertexArrays(1, &debugVao);
       glBindVertexArray(debugVao);
       float tri[6] = {-1, -1, 3, -1, -1, 3};
@@ -75313,9 +75387,9 @@ struct AndroidWindow {
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    glPixelStorei(GL_UNPACK_FLIP_Y_WEBGL, GL_TRUE);
+    // No GL_UNPACK_FLIP_Y_WEBGL: that pname is WebGL-only (INVALID_ENUM here,
+    // no flip happens) - the y flip lives in the text shader's vUv now.
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, TW, TH, 0, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
-    glPixelStorei(GL_UNPACK_FLIP_Y_WEBGL, GL_FALSE);
     return true;
   }
   void drawDebug() {
