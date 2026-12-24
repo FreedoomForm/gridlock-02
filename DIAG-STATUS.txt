@@ -1,0 +1,168 @@
+run 51569101296
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14019 Dec 24 10:58 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 24 11:03 logcat-crash.txt
+-rw-r--r-- 1 runner runner 4833176 Dec 24 10:59 logcat.txt
+-rw-r--r-- 1 runner runner   25917 Dec 24 10:58 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 11:02 screenshot-180s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 11:00 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 24 11:02 screenshot-final.png
+-rw-r--r-- 1 runner runner   22161 Dec 24 11:04 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAJUDjWFD0LPU5W+1q7ItBlKLbXtVW08sBaVw2RlnsyGy1QMn8VrGu86PlE+bpTLAuRAF7D+nIQ4MZtdDLimpTT71Up/X02xS4awjGOU2uTuzxcHPtdjKcidp0c14UwsxxR9JiFfQzjtAF3oz/U1ViLjEVZayCaCJYXeEKP4nbKTr1nQYXE20LahwD05Xi2hhDeaSQCfsT8HtiGvd2PnSUa44jRceWfeUUGt4z86sZwqLtLrqCtsOYasgZcvkadCLLps5Pa4jbDp89VEP7qvaEfwWiucoegJZdNOA9vMf654SdB3+DWHcv4/3xcF/xbPOR8n+xuqRmTeh8lXjIO4OBxi/o/KiBsgkQS2/3MdEJL23USL8ZGrtkCaU3QMGNdiWpMMvAaZV2WberKaC+e0gcr8bWnDwLp7Dg8EfZ7zatVrpYraYD7I83OFx4tOjMrbkJN2y7kRu0lkfE3qwgv8RFneuAkPfLZ0tyOp/9Xx+7g/IPIBsE+wb3IfUlqRp6pWuRFQUIv8Jtp3tS4uWLbEMNtHzByvJZKykv1I/H92iR4F9gftfLPoeQwcJ9vVneSOAb7swoIrhyAKBEvKrG5ju5/Zv3ogXP/M4TAwCzMjU4L2GrSysFBFChaA5vi58q2CtR2NRRkJ7YCTT5k/9NAxAW9W4JK+yJwfqKWLhxcThDxYFxi9vdAEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAJUDjWFD0LPU5W+1q7ItBlKLbXtVW08sBaVw2RlnsyGy1QMn8VrGu86PlE+bpTLAuRAF7D+nIQ4MZtdDLimpTT71Up/X02xS4awjGOU2uTuzxcHPtdjKcidp0c14UwsxxR9JiFfQzjtAF3oz/U1ViLjEVZayCaCJYXeEKP4nbKTr1nQYXE20LahwD05Xi2hhDeaSQCfsT8HtiGvd2PnSUa44jRceWfeUUGt4z86sZwqLtLrqCtsOYasgZcvkadCLLps5Pa4jbDp89VEP7qvaEfwWiucoegJZdNOA9vMf654SdB3+DWHcv4/3xcF/xbPOR8n+xuqRmTeh8lXjIO4OBxi/o/KiBsgkQS2/3MdEJL23USL8ZGrtkCaU3QMGNdiWpMMvAaZV2WberKaC+e0gcr8bWnDwLp7Dg8EfZ7zatVrpYraYD7I83OFx4tOjMrbkJN2y7kRu0lkfE3qwgv8RFneuAkPfLZ0tyOp/9Xx+7g/IPIBsE+wb3IfUlqRp6pWuRFQUIv8Jtp3tS4uWLbEMNtHzByvJZKykv1I/H92iR4F9gftfLPoeQwcJ9vVneSOAb7swoIrhyAKBEvKrG5ju5/Zv3ogXP/M4TAwCzMjU4L2GrSysFBFChaA5vi58q2CtR2NRRkJ7YCTT5k/9NAxAW9W4JK+yJwfqKWLhxcThDxYFxi9vdAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f8908201000 as it is in the protected range from 0x7f8848200000 to 0x7f8908400000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3038/jwks/c79be7dd-972b-477c-9054-fc003ab3cc19/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3038/jwks/c79be7dd-972b-477c-9054-fc003ab3cc19 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3038.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 28303 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+--- logcat tail ---
+12-24 10:59:46.573 I/Role    (  899): com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-24 10:59:46.573 E/RoleControllerServiceImpl(  899): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-24 10:59:46.573 W/Role    (  899): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-24 10:59:46.607 I/SP      ( 1664): Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 5 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, content_cache:e9a5a2de48a4f8b9a658b411bcfb375d @ {m:b:u:l, bg}, content_cache:fa1da98da1212aad6fb9a8efaff48148 @ {m:b:u:l, bg}, dynamic_art:b1f6f47a53f7820be91b9fe247728980 @ {m:b:u:l, bg}, dynamic_art:305f81355a729e382ea9f374dd286d9f * {m:b:u:l, bg}
+12-24 10:59:46.608 I/SP      ( 1664): Download stopped: dynamic_art:b1f6f47a53f7820be91b9fe247728980, succeeded paused, size: 557904
+12-24 10:59:46.639 I/SP      ( 1664): Skipping download: dynamic_art:305f81355a729e382ea9f374dd286d9f, next retry: 12/24/26 10:59 AM, now: 12/24/26 10:59 AM
+12-24 10:59:46.639 I/SP      ( 1664): Scheduling job with delay of 1s for {m:b:u:l, bg}, 1 candidates
+12-24 10:59:46.643 D/DownloadManager( 2164): onStopJob id=12, reason=higher bias job found
+12-24 10:59:46.648 W/JobScheduler(  549): Job didn't exist in JobStore: 57bfd36 #u0a87/12 DownloadManager:com.android.providers.downloads
+12-24 10:59:46.694 D/DownloadManager( 2164): [5] Starting
+12-24 10:59:46.725 D/TrafficStats( 2164): tagSocket(84) with statsTag=0xffffff01, statsUid=10129
+12-24 10:59:46.753 I/SP      ( 1664): Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 4 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, content_cache:e9a5a2de48a4f8b9a658b411bcfb375d @ {m:b:u:l, bg}, content_cache:fa1da98da1212aad6fb9a8efaff48148 @ {m:b:u:l, bg}, dynamic_art:305f81355a729e382ea9f374dd286d9f * {m:b:u:l, bg}
+12-24 10:59:46.778 D/PhFileGroupPop( 1929): Added file groups tapas_cortex
+12-24 10:59:46.801 D/PhFileGroupPop( 1929): Added file groups tapas_cortex
+12-24 10:59:46.821 W/DownloadManager( 2164): [12] Stop requested with status HTTP_DATA_ERROR: Local halt requested; job probably timed out
+12-24 10:59:46.822 D/DownloadManager( 2164): [12] Finished with status WAITING_TO_RETRY
+12-24 10:59:46.866 I/AiAiEcho( 1791): AppFetcherImpl onPackageChanged com.google.android.googlequicksearchbox.
+12-24 10:59:46.869 I/AiAiEcho( 1791): AppIndexer Package:[com.google.android.googlequicksearchbox] UserProfile:[0] Enabled:[true].
+12-24 10:59:46.869 I/AiAiEcho( 1791): AppFetcherImplV2 updateApps package:[com.google.android.googlequicksearchbox], userId:[0], reason:[package is updated.].
+12-24 10:59:46.905 D/AppWidgetServiceImpl(  549): Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchWidgetProvider} won't be persisted.
+12-24 10:59:46.905 D/AppWidgetServiceImpl(  549): Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.smartspace.widget.SmartspaceWidgetProvider} won't be persisted.
+12-24 10:59:46.905 D/PhFileGroupPop( 1929): Added file groups assistant_appintegration_appactions_config
+12-24 10:59:46.906 D/PhFileGroupPop( 1929): Added file groups fedass_policy_config_group
+12-24 10:59:46.906 D/PhFileGroupPop( 1929): Added file groups tapas_cortex
+12-24 10:59:46.938 I/MicroModelsUtil( 1929): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798109926164]
+12-24 10:59:46.939 I/MicroModelsUtil( 1929): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798109926164]
+12-24 10:59:46.939 I/MicroModelsUtil( 1929): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798109926164]
+12-24 10:59:46.940 I/MicroModelsUtil( 1929): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798109926164]
+12-24 10:59:46.941 I/HotwordModelPopulator( 1929): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-24 10:59:46.942 I/HotwordModelPopulator( 1929): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-24 10:59:46.943 I/HotwordModelPopulator( 1929): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-24 10:59:46.944 I/HotwordModelPopulator( 1929): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-24 10:59:46.945 I/MicroModelsUtil( 1929): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798109926164]
+12-24 10:59:46.945 I/HotwordModelPopulator( 1929): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-24 10:59:46.946 I/MicroModelsUtil( 1929): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798109926164]
+12-24 10:59:46.946 I/HotwordModelPopulator( 1929): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-24 10:59:46.946 I/MicroModelsUtil( 1929): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798109926164]
+12-24 10:59:46.946 I/HotwordModelPopulator( 1929): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-24 10:59:46.946 I/MicroModelsUtil( 1929): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798109926164]
+12-24 10:59:46.946 I/HotwordModelPopulator( 1929): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-24 10:59:46.946 I/MicroModelsUtil( 1929): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798109926164]
+12-24 10:59:46.947 I/HotwordModelPopulator( 1929): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-24 10:59:46.950 D/DownloadManager( 2164): [5] Finished with status SUCCESS
+12-24 10:59:46.955 I/SP      ( 1664): Download stopped: emoji:60932fe37d5f6d7a3e60488d8a1755c4, succeeded, size: 89667
+12-24 10:59:46.965 I/SP      ( 1664): Skipping download: dynamic_art:305f81355a729e382ea9f374dd286d9f, next retry: 12/24/26 10:59 AM, now: 12/24/26 10:59 AM
+12-24 10:59:46.965 I/SP      ( 1664): Scheduling job with delay of 1s for {m:b:u:l, bg}, 1 candidates
+12-24 10:59:46.969 I/Fitness ( 5470): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 10:59:46.974 I/Fitness ( 5470): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-24 10:59:47.134 D/DownloadManager( 2164): [13] Starting
+12-24 10:59:47.181 I/SP      ( 1664): Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 3 pending: content_cache:e9a5a2de48a4f8b9a658b411bcfb375d @ {m:b:u:l, bg}, content_cache:fa1da98da1212aad6fb9a8efaff48148 @ {m:b:u:l, bg}, dynamic_art:305f81355a729e382ea9f374dd286d9f * {m:b:u:l, bg}
+12-24 10:59:47.193 I/resolv  (  358): GetAddrInfoHandler::run: {103 983143 103 983143 10087 0}
+12-24 10:59:47.203 I/resolv  (  358): res_nmkquery: (QUERY, IN, AAAA)
+12-24 10:59:47.203 I/resolv  (  358): resolv_cache_lookup: FOUND IN CACHE entry=0x7e26724f8650
+12-24 10:59:47.203 I/resolv  (  358): doQuery: rcode=0, ancount=8, return value=257
+12-24 10:59:47.204 I/resolv  (  358): res_nmkquery: (QUERY, IN, A)
+12-24 10:59:47.204 I/resolv  (  358): resolv_cache_lookup: FOUND IN CACHE entry=0x7e26124f2dd0
+12-24 10:59:47.204 I/resolv  (  358): doQuery: rcode=0, ancount=8, return value=161
+12-24 10:59:47.209 D/TrafficStats( 2164): tagSocket(77) with statsTag=0xffffff01, statsUid=10129
+12-24 10:59:47.242 I/A       ( 1929): Scheduled one-off task for batch; batchId=1 taskId=-1000006 corpora=[1004,1008,1014,1015]
+12-24 10:59:47.242 I/A       ( 1929): Pending callbacks: 1
+12-24 10:59:47.283 I/.gms.persistent( 5470): Background young concurrent copying GC freed 165601(9264KB) AllocSpace objects, 0(0B) LOS objects, 33% free, 14MB/22MB, paused 54us,48us total 102.795ms
+12-24 10:59:47.360 I/SP      ( 1664): Download stopped: content_cache:e9a5a2de48a4f8b9a658b411bcfb375d, succeeded, size: 11231
+12-24 10:59:47.608 I/SP      ( 1664): Skipping download: dynamic_art:305f81355a729e382ea9f374dd286d9f, next retry: 12/24/26 10:59 AM, now: 12/24/26 10:59 AM
+12-24 10:59:47.608 I/SP      ( 1664): Scheduling job with delay of 0s for {m:b:u:l, bg}, 1 candidates
+12-24 10:59:47.610 I/putmethod.latin( 1664): ThreadFlipBegin blocked for 16.498ms
+12-24 10:59:47.611 I/SP      ( 1664): <<<<< Stopping job {m:b:u:l, bg}, 1995 ms. elapsed since start
+12-24 10:59:47.817 I/system_server(  549): Background young concurrent copying GC freed 947524(21MB) AllocSpace objects, 20(528KB) LOS objects, 43% free, 28MB/50MB, paused 45us,51us total 136.907ms
+12-24 10:59:48.061 I/.gms.persistent( 5470): Background concurrent copying GC freed 225955(11MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 11MB/22MB, paused 26us,18us total 399.570ms
+12-24 10:59:48.159 I/SP      ( 1664): Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 2 pending: content_cache:fa1da98da1212aad6fb9a8efaff48148 @ {m:b:u:l, bg}, dynamic_art:305f81355a729e382ea9f374dd286d9f * {m:b:u:l, bg}
+12-24 10:59:48.159 W/putmethod.latin( 1664): Long monitor contention with owner sp-control-1 (1939) at void kjl.e(kjr, kfa, kjo, long, java.lang.String)(PG:104) waiters=0 in void kin.d(kdc) for 548ms
+12-24 10:59:48.159 I/SP      ( 1664): Pausing download content_cache:fa1da98da1212aad6fb9a8efaff48148, reason: JOB_STOPPED
+12-24 10:59:48.160 I/SP      ( 1664): Download stopped: content_cache:fa1da98da1212aad6fb9a8efaff48148, succeeded paused, size: 1065
+12-24 10:59:48.170 W/JobScheduler(  549): Job didn't exist in JobStore: 1e9b3cb #u0a147/0 com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
+12-24 10:59:48.173 I/SpBackgroundTask( 1664): SuperpacksBackgroundJobService.onStartJob():23 onStartJob: android.app.job.JobParameters@d962148
+12-24 10:59:48.174 I/SP      ( 1664): ====> Starting job {m:b:u:l, bg}
+12-24 10:59:48.229 I/IPCThreadState( 1791): oneway function results for code 2 on binder at 0x79ecc37c4910 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-24 10:59:48.229 D/OomAdjuster(  549): Not killing cached processes
+12-24 10:59:48.265 I/putmethod.latin( 1664): Background concurrent copying GC freed 180775(7662KB) AllocSpace objects, 10(520KB) LOS objects, 49% free, 11MB/22MB, paused 52us,36us total 978.901ms
+12-24 10:59:48.266 W/SP      ( 1664): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+12-24 10:59:48.266 W/SP      ( 1664): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
