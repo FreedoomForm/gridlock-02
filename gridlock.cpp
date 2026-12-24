@@ -75349,6 +75349,11 @@ struct AndroidWindow {
     const char *progPath = "/sdcard/Android/data/com.gridlock02/files/progress.log";
     prevCrash = readTail(crashPath, 1200);
     prevProg = readTail(progPath, 2400);
+    // readTail keeps the file's trailing newline; strip it before taking
+    // the last line, or lastLine is always "" and a clean exit reads as
+    // an unfinished run (run 51563190732's rotation relaunch hit exactly
+    // that and got stuck on the report screen).
+    while (!prevProg.empty() && (prevProg.back() == '\n' || prevProg.back() == '\r')) prevProg.pop_back();
     std::string lastLine;
     size_t lastNl = prevProg.rfind('\n');
     lastLine = prevProg.substr(lastNl == std::string::npos ? 0 : lastNl + 1);
