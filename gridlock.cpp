@@ -3296,6 +3296,9 @@ struct Renderer {
 #else
     auto ph = [](const char *) {};
 #endif
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "  frame lights=%zu", lights.size());
+#endif
     mat4 P = mPersp(v.fov, (float)W / H, nearZ, farZ);
     vec3 fwd = norm(v.at - v.eye), upv = v.up;
     if (v.roll != 0) upv = qrot(qaxis(fwd, v.roll), upv);

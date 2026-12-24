@@ -205,6 +205,13 @@ jobs:
             done
             echo "taskset $p mask=$MASK"
           done
+          # The google_apis image keeps GMS and friends resident (about a
+          # gigabyte of guest RAM the game never uses); stop them before the
+          # app boots so the game and gfxstream get the memory instead.
+          for pkg in com.google.android.gms com.google.android.gsf com.android.vending; do
+            timeout 15 adb shell am force-stop "$pkg" >/dev/null 2>&1 || true
+          done
+          echo "gms force-stopped"
 
       - name: Install, launch and capture
         run: |
@@ -237,11 +244,22 @@ jobs:
           echo "screencap-180s rc=$?" >> script-result.txt
           # Warm-up renders run at seconds-per-frame under SwiftShader; wait for
           # the game's completion marker in the streamed log (up to 12 more
-          # minutes; no adb in this loop, so a wedged server cannot stretch it).
+          # minutes).  Every 4th pass also samples memory: qemu's host RSS and
+          # the guest's free RAM must be visible across renders - run
+          # 51578041114 slowed 2.4x per render and died after the second one,
+          # with no post-mortem evidence of what grew.  Samples use short
+          # timeouts so a wedged adb cannot stretch the loop.
           for i in $(seq 1 24); do
             if grep -q "initGame done" logcat.txt; then
               echo "initGame done seen at poll $i (~$((180 + i * 30))s after launch)" >> script-result.txt
               break
+            fi
+            if [ $((i % 4)) -eq 0 ]; then
+              { echo "--- mem sample at ~$((180 + i * 30))s ---";
+                echo -n "qemu RSS KB: "; ps -o rss= -p "$(cat /tmp/emulator.pid)" 2>/dev/null | tr -d ' ' || echo gone;
+                free -m | sed -n '1,2p';
+                timeout 10 adb shell "head -3 /proc/meminfo; ps -A -o RSS,NAME 2>/dev/null | grep gridlock || true" 2>&1 | head -8;
+              } >> script-result.txt
             fi
             sleep 30
           done
