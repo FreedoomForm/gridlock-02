@@ -1,0 +1,168 @@
+run 51563190732
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14158 Dec 24 10:40 emulator.log
+-rw-r--r-- 1 runner runner       0 Dec 24 10:40 logcat-crash.txt
+-rw-r--r-- 1 runner runner 7884747 Dec 24 10:40 logcat.txt
+-rw-r--r-- 1 runner runner   54024 Dec 24 10:25 screenshot-10s.png
+-rw-r--r-- 1 runner runner   54024 Dec 24 10:28 screenshot-180s.png
+-rw-r--r-- 1 runner runner   54024 Dec 24 10:26 screenshot-90s.png
+-rw-r--r-- 1 runner runner   54024 Dec 24 10:40 screenshot-final.png
+-rw-r--r-- 1 runner runner   20762 Dec 24 10:40 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAO9kyFDxtcTTBdOCmPo9pjBuCOXPKQMxi2feKpbSXtPAASJw3C6B9DHgRx/1K3WOxhVOscdzGJjs/SPiegCHwUhWTNt3iLsXsVgixbC4L0RC0z7dJ2edjR7AiF1aVD7Rj/jBPAf1y0ovL4RIRfkzW+zw3EUaAHlkghhWOpXTt9dMoU1EawQAoi7ovMXxQl4wfdQ+UhBz3W2+70YFWWjDnmJJ/0yahU1neMQbaf2nB8ndxwIZUJOse/BaXt/1Ae2bBYZOCH8BbAkJgh0Vf15QnovE83RuPYPsFGTQeh0o4k254p0vSXnZD/OVhXf+dolcyvztwOFyfIjbfpD46uQYt87s6crrzhmuatyMsDxjcyh6xmYpahiDPIeFQw34cWCLt0aXd/AMxOwOvxex/kCbyOxctBG8q8suuJMR8gP7oJ3n3/BJ2cBLdD74bA9rjJfsOGZBqZzIxlowCXH7kQsbEboQ46LpM7Njg1tZTTMFg5iEDhVBP6wqtlC0OwEFcIMirWIij0AdLVf2ttJU8t4te03OuUhxSc5VWLHZwcNpgaV6El/ojqhqTtGxU/d87rVNowowK4ULoImlh3eLEm6VKrbUBqukk4nXRqBELEiQFnWUkv+p8hBshtSPteHMYKBeXgAUhldtXHABDhcSeF75UQoRewBv5X//okaOLHg7pSsTv9foJgEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAO9kyFDxtcTTBdOCmPo9pjBuCOXPKQMxi2feKpbSXtPAASJw3C6B9DHgRx/1K3WOxhVOscdzGJjs/SPiegCHwUhWTNt3iLsXsVgixbC4L0RC0z7dJ2edjR7AiF1aVD7Rj/jBPAf1y0ovL4RIRfkzW+zw3EUaAHlkghhWOpXTt9dMoU1EawQAoi7ovMXxQl4wfdQ+UhBz3W2+70YFWWjDnmJJ/0yahU1neMQbaf2nB8ndxwIZUJOse/BaXt/1Ae2bBYZOCH8BbAkJgh0Vf15QnovE83RuPYPsFGTQeh0o4k254p0vSXnZD/OVhXf+dolcyvztwOFyfIjbfpD46uQYt87s6crrzhmuatyMsDxjcyh6xmYpahiDPIeFQw34cWCLt0aXd/AMxOwOvxex/kCbyOxctBG8q8suuJMR8gP7oJ3n3/BJ2cBLdD74bA9rjJfsOGZBqZzIxlowCXH7kQsbEboQ46LpM7Njg1tZTTMFg5iEDhVBP6wqtlC0OwEFcIMirWIij0AdLVf2ttJU8t4te03OuUhxSc5VWLHZwcNpgaV6El/ojqhqTtGxU/d87rVNowowK4ULoImlh3eLEm6VKrbUBqukk4nXRqBELEiQFnWUkv+p8hBshtSPteHMYKBeXgAUhldtXHABDhcSeF75UQoRewBv5X//okaOLHg7pSsTv9foJgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f7a8f401000 as it is in the protected range from 0x7f79cf400000 to 0x7f7a8f600000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3290/jwks/2d18c051-aac0-486b-b8a5-2e725017bb21/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3290/jwks/2d18c051-aac0-486b-b8a5-2e725017bb21 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3290.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 36843 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Wait for emulator (pid 3290) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+--- logcat tail ---
+12-24 10:39:12.909 D/EGL_emulation( 3305): app_time_stats: avg=24.90ms min=20.65ms max=33.25ms count=39
+12-24 10:39:13.925 D/EGL_emulation( 3305): app_time_stats: avg=24.66ms min=21.14ms max=32.29ms count=40
+12-24 10:39:14.933 D/EGL_emulation( 3305): app_time_stats: avg=25.00ms min=20.67ms max=31.84ms count=39
+12-24 10:39:15.127 D/StatusBarIconController(  895): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 10:39:15.148 D/EGL_emulation(  895): app_time_stats: avg=15114.59ms min=15114.59ms max=15114.59ms count=1
+12-24 10:39:15.951 D/EGL_emulation( 3305): app_time_stats: avg=25.42ms min=21.70ms max=31.03ms count=39
+12-24 10:39:16.963 D/EGL_emulation( 3305): app_time_stats: avg=24.89ms min=21.01ms max=32.59ms count=39
+12-24 10:39:17.965 D/EGL_emulation( 3305): app_time_stats: avg=25.45ms min=21.49ms max=34.05ms count=38
+12-24 10:39:18.978 D/EGL_emulation( 3305): app_time_stats: avg=25.08ms min=21.21ms max=31.56ms count=39
+12-24 10:39:19.993 D/EGL_emulation( 3305): app_time_stats: avg=24.64ms min=20.38ms max=31.96ms count=40
+12-24 10:39:21.011 D/EGL_emulation( 3305): app_time_stats: avg=25.47ms min=21.93ms max=32.05ms count=39
+12-24 10:39:22.036 D/EGL_emulation( 3305): app_time_stats: avg=24.98ms min=20.90ms max=30.93ms count=40
+12-24 10:39:23.044 D/EGL_emulation( 3305): app_time_stats: avg=24.90ms min=21.18ms max=29.52ms count=39
+12-24 10:39:24.066 D/EGL_emulation( 3305): app_time_stats: avg=25.16ms min=21.83ms max=32.39ms count=39
+12-24 10:39:25.094 D/EGL_emulation( 3305): app_time_stats: avg=24.95ms min=20.82ms max=31.91ms count=40
+12-24 10:39:25.127 D/StatusBarIconController(  895): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 10:39:26.114 D/EGL_emulation( 3305): app_time_stats: avg=24.92ms min=21.06ms max=34.53ms count=40
+12-24 10:39:27.128 D/EGL_emulation( 3305): app_time_stats: avg=25.64ms min=21.06ms max=33.60ms count=38
+12-24 10:39:27.390 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-24 10:39:28.133 D/EGL_emulation( 3305): app_time_stats: avg=24.89ms min=21.27ms max=30.00ms count=40
+12-24 10:39:29.149 D/EGL_emulation( 3305): app_time_stats: avg=25.21ms min=21.32ms max=32.85ms count=39
+12-24 10:39:30.150 D/EGL_emulation( 3305): app_time_stats: avg=25.22ms min=21.52ms max=33.80ms count=39
+12-24 10:39:31.150 D/EGL_emulation( 3305): app_time_stats: avg=24.93ms min=21.39ms max=31.92ms count=39
+12-24 10:39:32.178 D/EGL_emulation( 3305): app_time_stats: avg=25.61ms min=20.93ms max=34.52ms count=39
+12-24 10:39:33.181 D/EGL_emulation( 3305): app_time_stats: avg=24.41ms min=20.47ms max=32.65ms count=39
+12-24 10:39:34.201 D/EGL_emulation( 3305): app_time_stats: avg=25.22ms min=21.42ms max=33.21ms count=39
+12-24 10:39:35.126 D/StatusBarIconController(  895): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 10:39:35.215 D/EGL_emulation( 3305): app_time_stats: avg=25.62ms min=21.33ms max=33.06ms count=39
+12-24 10:39:36.217 D/EGL_emulation( 3305): app_time_stats: avg=25.10ms min=21.40ms max=32.06ms count=39
+12-24 10:39:37.235 D/EGL_emulation( 3305): app_time_stats: avg=25.06ms min=21.89ms max=30.10ms count=40
+12-24 10:39:38.260 D/EGL_emulation( 3305): app_time_stats: avg=24.85ms min=21.13ms max=34.68ms count=40
+12-24 10:39:39.268 D/EGL_emulation( 3305): app_time_stats: avg=24.97ms min=20.38ms max=32.49ms count=39
+12-24 10:39:40.284 D/EGL_emulation( 3305): app_time_stats: avg=24.76ms min=21.62ms max=29.63ms count=40
+12-24 10:39:41.309 D/EGL_emulation( 3305): app_time_stats: avg=24.22ms min=20.62ms max=31.94ms count=40
+12-24 10:39:42.314 D/EGL_emulation( 3305): app_time_stats: avg=24.90ms min=21.39ms max=33.21ms count=39
+12-24 10:39:43.326 D/EGL_emulation( 3305): app_time_stats: avg=25.24ms min=21.07ms max=33.62ms count=39
+12-24 10:39:44.334 D/EGL_emulation( 3305): app_time_stats: avg=24.66ms min=20.49ms max=31.20ms count=39
+12-24 10:39:45.129 D/StatusBarIconController(  895): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 10:39:45.336 D/EGL_emulation( 3305): app_time_stats: avg=24.86ms min=20.64ms max=33.04ms count=39
+12-24 10:39:46.362 D/EGL_emulation( 3305): app_time_stats: avg=24.80ms min=21.05ms max=35.27ms count=40
+12-24 10:39:47.378 D/EGL_emulation( 3305): app_time_stats: avg=24.75ms min=20.74ms max=30.89ms count=40
+12-24 10:39:48.393 D/EGL_emulation( 3305): app_time_stats: avg=24.87ms min=21.41ms max=34.14ms count=39
+12-24 10:39:49.393 D/EGL_emulation( 3305): app_time_stats: avg=24.80ms min=21.64ms max=31.21ms count=38
+12-24 10:39:50.413 D/EGL_emulation( 3305): app_time_stats: avg=24.70ms min=21.00ms max=31.11ms count=40
+12-24 10:39:51.434 D/EGL_emulation( 3305): app_time_stats: avg=24.72ms min=21.68ms max=34.00ms count=39
+12-24 10:39:52.446 D/EGL_emulation( 3305): app_time_stats: avg=25.17ms min=21.38ms max=31.68ms count=38
+12-24 10:39:53.462 D/EGL_emulation( 3305): app_time_stats: avg=24.73ms min=21.36ms max=36.65ms count=40
+12-24 10:39:54.463 D/EGL_emulation( 3305): app_time_stats: avg=24.83ms min=20.59ms max=31.40ms count=39
+12-24 10:39:55.126 D/StatusBarIconController(  895): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 10:39:55.186 I/GnssLocationProvider(  543): WakeLock acquired by handleDownloadPsdsData()
+12-24 10:39:55.187 E/GnssPsdsDownloader(  543): No Long-Term PSDS servers were specified in the GnssConfiguration
+12-24 10:39:55.477 D/EGL_emulation( 3305): app_time_stats: avg=25.07ms min=20.64ms max=30.22ms count=39
+12-24 10:39:56.483 D/EGL_emulation( 3305): app_time_stats: avg=24.64ms min=21.66ms max=30.07ms count=39
+12-24 10:39:57.510 D/EGL_emulation( 3305): app_time_stats: avg=25.23ms min=20.82ms max=31.39ms count=39
+12-24 10:39:58.532 D/EGL_emulation( 3305): app_time_stats: avg=24.89ms min=21.12ms max=32.47ms count=39
+12-24 10:39:59.543 D/EGL_emulation( 3305): app_time_stats: avg=25.41ms min=20.95ms max=32.30ms count=39
+12-24 10:40:00.002 I/AiAiEcho( 1792): Predicting[0]: 
+12-24 10:40:00.002 I/AiAiEcho( 1792): EchoTargets: 
+12-24 10:40:00.002 I/AiAiEcho( 1792): Filtered by AiAi flag check: 
+12-24 10:40:00.002 I/AiAiEcho( 1792): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 10:40:00.002 I/AiAiEcho( 1792): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 10:40:00.023 W/PageIndicator(  895): Total number of pages invalid: 0. Assuming 1 page.
+12-24 10:40:00.034 I/AiAiEcho( 1792): Predicting[0]: 
+12-24 10:40:00.034 I/AiAiEcho( 1792): EchoTargets: 
+12-24 10:40:00.034 I/AiAiEcho( 1792): Filtered by AiAi flag check: 
+12-24 10:40:00.035 D/EGL_emulation(  895): app_time_stats: avg=44886.19ms min=44886.19ms max=44886.19ms count=1
+12-24 10:40:00.035 I/AiAiEcho( 1792): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 10:40:00.035 I/AiAiEcho( 1792): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 10:40:00.035 W/PageIndicator(  895): Total number of pages invalid: 0. Assuming 1 page.
+12-24 10:40:00.551 D/EGL_emulation( 3305): app_time_stats: avg=24.87ms min=20.70ms max=32.38ms count=39
+12-24 10:40:01.123 D/ActivityManager(  543): sync unfroze 5553 com.google.android.gms for 6
+12-24 10:40:01.127 I/PhenotypeProcessReaper( 5553): Memory state is: 300
+12-24 10:40:01.137 D/ActivityManager(  543): sync unfroze 1634 android.process.acore for 7
+12-24 10:40:01.562 D/EGL_emulation( 3305): app_time_stats: avg=24.88ms min=21.68ms max=31.43ms count=39
+12-24 10:40:02.579 D/EGL_emulation( 3305): app_time_stats: avg=25.92ms min=21.62ms max=33.12ms count=38
+12-24 10:40:03.216 W/BpBinder( 6934): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 10:40:03.216 W/ProcessState( 6934): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 10:40:03.242 I/hwservicemanager(  153): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 10:40:03.242 I/Gralloc4( 6934): mapper 4.x is not supported
+12-24 10:40:03.407 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
