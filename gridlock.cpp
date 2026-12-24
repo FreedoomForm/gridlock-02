@@ -90,6 +90,13 @@ aaudio_result_t AAudioStream_requestStop(AAudioStream *);
 #include <array>
 #include <atomic>
 #include <chrono>
+
+#ifdef __ANDROID__
+// Defined with the Android glue at the bottom of this file; declared here
+// so early init code can leave milestones in progress.log (the on-screen
+// crash report reads that file back on the next launch).
+static void gridlockProgress(const char *msg);
+#endif
 #include <cmath>
 #include <condition_variable>
 #include <cstdarg>
@@ -2339,17 +2346,31 @@ struct Renderer {
   }  // farther away lampGlow in the shaders takes over
 
   void init(const std::function<void(float)> &show) {  // show: told now and then how far it has come, 0 .. 1 of the whole start
+#ifdef __ANDROID__
+// Every mark is written to progress.log right before the next driver
+// compile, so if the phone stalls inside Renderer::init the crash-report
+// screen on the next launch names the exact program (stuck at 35%).
+    auto mark = [](const char *n) { gridlockProgress((std::string("compile ") + n).c_str()); };
+#else
+    auto mark = [](const char *) {};
+#endif
     static const char *fam[FM_N] = {"P_BASE", "P_GROUND", "P_WALL", "P_RICH", "P_CUT", "P_PANE"};
     for (int f = 0; f < FM_N; f++) {
       std::string d = std::string("#define COLOUR\n#define ") + fam[f] + "\n" + (f == FM_CUT ? LEAF_GLSL : "");
+      mark(fam[f]);
       scene[f] = makeProg(fam[f], VS_SCENE, FS_SCENE, d);
       if (f != FM_PANE) low[f] = makeProg(fam[f], VS_SCENE, FS_SCENE, d + "#define LOW\n#define MIRROR\n");
       show(.1f + .05f * (f + 1));
     }
+    mark("depth");
     depth = makeProg("depth", VS_SCENE, "void main(){}", "", false, false);
+    mark("depth cut-out");
     depthCut = makeProg("depth cut-out", VS_SCENE, FS_DEPTH, std::string("#define CUTDEPTH\n") + LEAF_GLSL, false, false);
+    mark("sky");
     sky = makeProg("sky", VS_FULL, FS_SKY);
+    mark("particles");
     part = makeProg("particles", VS_PART, FS_PART, "", true);
+    mark("rain");
     rainP = makeProg("rain", VS_RAIN, FS_RAIN, "", true);
 #ifdef __ANDROID__
     // ES 3.00 has no sampler2DMS (multisample textures are ES 3.1): the depth
@@ -2358,21 +2379,36 @@ struct Renderer {
 #else
     const char *depthDefs = "#define DEPTH_T sampler2DMS\n#define depthSize(t) textureSize(t)\n";
 #endif
+    mark("depth resolve");
     linz = makeProg("depth resolve", VS_FULL, FS_LINZ, depthDefs);
+    mark("reflections");
     ssr = makeProg("reflections", VS_FULL, FS_SSR);
+    mark("reflection mix");
     ssrMix = makeProg("reflection mix", VS_FULL, FS_SSRMIX);
+    mark("air light");
     air = makeProg("air light", VS_FULL, FS_AIR);
+    mark("copy");
     copy = makeProg("copy", VS_FULL, FS_COPY);
+    mark("exposure meter");
     meter = makeProg("exposure meter", VS_FULL, FS_METER);
+    mark("ao");
     ao = makeProg("ao", VS_FULL, FS_AO);
+    mark("blur");
     blur = makeProg("blur", VS_FULL, FS_BLUR);
+    mark("down");
     down = makeProg("down", VS_FULL, FS_DOWN);
+    mark("up");
     up = makeProg("up", VS_FULL, FS_UP);
+    mark("post");
     post = makeProg("post", VS_FULL, FS_POST, depthDefs);
+    mark("ui");
     ui = makeProg("ui", VS_UI, FS_UI, "", false, false);
     glGenVertexArrays(1, &emptyVao);
+    mark("wear texture");
     makeWear();
+    mark("wave texture");
     makeWaves();
+    mark("leaf texture");
     makeLeaves();
     glGenBuffers(1, &ubo);
     glGenBuffers(1, &ivb);
