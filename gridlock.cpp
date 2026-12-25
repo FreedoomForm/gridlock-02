@@ -75311,6 +75311,16 @@ static void gridlockProgress(const char *msg) {
   if (fd >= 0) { (void)!write(fd, msg, std::strlen(msg)); (void)!write(fd, "\n", 1); close(fd); }
 }
 
+// The report screen fits ~9 content lines and renders top-down, so a long
+// trail hid its LAST line - the freeze point - below the cut.  Keep the
+// tail: that is the line that names where the run died.
+static std::string lastLines(const std::string &s, size_t keep) {
+  size_t lines = 0, start = 0;
+  for (size_t i = s.size(); i-- > 0;) {
+    if (s[i] == '\n' && ++lines == keep) { start = i + 1; break; }
+  }
+  return lines < keep ? s : s.substr(start);
+}
 struct AndroidWindow {
   android_app *app = nullptr;
   EGLDisplay dpy = EGL_NO_DISPLAY;
@@ -75457,8 +75467,8 @@ struct AndroidWindow {
     if (!prevValid) return false;
     // Compose the report as plain ASCII lines.
     std::string text = "GRIDLOCK 02 - CRASH REPORT\n\n";
-    if (!prevCrash.empty()) text += "crash.log:\n" + prevCrash + "\n";
-    text += "progress.log:\n" + prevProg;
+    if (!prevCrash.empty()) text += "crash.log:\n" + lastLines(prevCrash, 3) + "\n";
+    text += "progress.log:\n" + lastLines(prevProg, prevCrash.empty() ? 8 : 4);
     return buildTextScreen(text);
   }
   // Renders ASCII text with the CPU rasterizer into a texture and draws it
