@@ -1,0 +1,244 @@
+List of devices attached
+emulator-5554	device
+
+logcat stream pid=3805
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.gridlock02/android.app.NativeActivity }
+--- liveness 5s ---
+alive
+2670
+screencap-10s rc=0
+--- process state (90s) ---
+2670
+screencap-90s rc=124
+--- process state (180s) ---
+adb: no devices/emulators found
+PROCESS NOT RUNNING (180s)
+screencap-180s rc=255
+--- mem sample at ~300s ---
+qemu RSS KB:                total        used        free      shared  buff/cache   available
+Mem:           15983         983       12606          50        2788       14999
+adb: no devices/emulators found
+--- mem sample at ~420s ---
+qemu RSS KB:                total        used        free      shared  buff/cache   available
+Mem:           15983         983       12606          51        2788       14999
+adb: no devices/emulators found
+--- mem sample at ~540s ---
+qemu RSS KB:                total        used        free      shared  buff/cache   available
+Mem:           15983         984       12605          51        2788       14998
+adb: no devices/emulators found
+--- mem sample at ~660s ---
+qemu RSS KB:                total        used        free      shared  buff/cache   available
+Mem:           15983         984       12605          51        2788       14998
+adb: no devices/emulators found
+--- mem sample at ~780s ---
+qemu RSS KB:                total        used        free      shared  buff/cache   available
+Mem:           15983         984       12605          51        2788       14998
+adb: no devices/emulators found
+--- mem sample at ~900s ---
+qemu RSS KB:                total        used        free      shared  buff/cache   available
+Mem:           15983         986       12603          51        2788       14996
+adb: no devices/emulators found
+screencap-final rc=255
+--- app files (run-as) ---
+adb: no devices/emulators found
+--- GRIDLOCK02 log ---
+12-25 21:39:22.329 I/GRIDLOCK02( 2670): reflection mix done
+12-25 21:39:22.329 I/GRIDLOCK02( 2670): compile air light
+12-25 21:39:22.355 I/GRIDLOCK02( 2670): air light done
+12-25 21:39:22.355 I/GRIDLOCK02( 2670): compile copy
+12-25 21:39:22.379 I/GRIDLOCK02( 2670): copy done
+12-25 21:39:22.381 I/GRIDLOCK02( 2670): compile exposure meter
+12-25 21:39:22.412 I/GRIDLOCK02( 2670): exposure meter done
+12-25 21:39:22.413 I/GRIDLOCK02( 2670): compile ao
+12-25 21:39:22.483 I/GRIDLOCK02( 2670): ao done
+12-25 21:39:22.483 I/GRIDLOCK02( 2670): compile blur
+12-25 21:39:22.595 I/GRIDLOCK02( 2670): blur done
+12-25 21:39:22.595 I/GRIDLOCK02( 2670): compile down
+12-25 21:39:22.658 I/GRIDLOCK02( 2670): down done
+12-25 21:39:22.658 I/GRIDLOCK02( 2670): compile up
+12-25 21:39:22.699 I/GRIDLOCK02( 2670): up done
+12-25 21:39:22.699 I/GRIDLOCK02( 2670): compile post
+12-25 21:39:22.911 I/GRIDLOCK02( 2670): post done
+12-25 21:39:22.911 I/GRIDLOCK02( 2670): compile ui
+12-25 21:39:22.922 I/GRIDLOCK02( 2670): ui done
+12-25 21:39:22.922 I/GRIDLOCK02( 2670): compile wear texture
+12-25 21:39:23.059 I/GRIDLOCK02( 2670): wear texture done
+12-25 21:39:23.060 I/GRIDLOCK02( 2670): compile wave texture
+12-25 21:39:23.126 I/GRIDLOCK02( 2670): wave texture done
+12-25 21:39:23.126 I/GRIDLOCK02( 2670): compile leaf texture
+12-25 21:39:23.785 I/GRIDLOCK02( 2670): leaf texture done
+12-25 21:39:24.370 I/GRIDLOCK02( 2670): pumped
+12-25 21:39:24.494 I/GRIDLOCK02( 2670): swapped
+12-25 21:39:24.963 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{e15de7a com.google.android.gm/10145} BLOCKED
+12-25 21:39:26.562 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{82a2717 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-25 21:39:26.562 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{4a5d704 com.android.camera2/10144} BLOCKED
+12-25 21:39:26.563 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{337f4ed com.google.android.devicelockcontroller/10171} BLOCKED
+12-25 21:39:26.563 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{7c1af22 com.google.android.dialer/10130} BLOCKED
+12-25 21:39:26.563 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{7201db3 com.google.android.rkpdapp/10177} BLOCKED
+12-25 21:39:26.563 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{146006b com.google.android.projection.gearhead/10123} BLOCKED
+12-25 21:39:26.563 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{d2b5f70 com.google.android.apps.youtube.music/10156} BLOCKED
+12-25 21:39:26.796 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{b0c27c4 com.google.android.settings.intelligence/10118} BLOCKED
+12-25 21:39:26.797 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{85fc30 com.google.android.settings.intelligence/10118} BLOCKED
+12-25 21:39:28.258 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:34.174 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:36.699 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{1e05833 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-25 21:39:36.699 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{1d747f0 com.google.android.apps.messaging/10131} BLOCKED
+12-25 21:39:36.699 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{434f169 com.google.android.gm/10145} BLOCKED
+12-25 21:39:36.699 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{c4ef7ee com.google.android.settings.intelligence/10118} BLOCKED
+12-25 21:39:36.775 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:37.838 I/com.gridlock02( 2670): Background concurrent copying GC freed 25465(1111KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 2067KB/4135KB, paused 24us,5us total 112.679ms
+12-25 21:39:39.247 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:40.410 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:41.646 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:42.379 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:43.409 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:47.777 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:47.975 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{4044240 com.google.android.youtube/10138} BLOCKED
+12-25 21:39:47.975 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{f7fe579 com.google.android.apps.messaging/10131} BLOCKED
+12-25 21:39:47.975 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{5f5c2be com.google.android.as/10128} BLOCKED
+12-25 21:39:47.975 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{1b594e2 com.google.android.apps.maps/10154} BLOCKED
+12-25 21:39:50.742 I/GRIDLOCK02( 2670): pumped
+12-25 21:39:52.466 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:53.671 I/GRIDLOCK02( 2670): swapped
+12-25 21:39:54.350 I/GRIDLOCK02( 2670): pumped
+12-25 21:39:54.427 I/GRIDLOCK02( 2670): swapped
+12-25 21:39:54.888 I/GRIDLOCK02( 2670): pumped
+12-25 21:39:54.954 I/GRIDLOCK02( 2670): swapped
+12-25 21:39:55.025 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:55.245 I/GRIDLOCK02( 2670): pumped
+12-25 21:39:55.316 I/GRIDLOCK02( 2670): swapped
+12-25 21:39:55.543 I/GRIDLOCK02( 2670): pumped
+12-25 21:39:55.605 I/GRIDLOCK02( 2670): swapped
+12-25 21:39:56.143 I/GRIDLOCK02( 2670): pumped
+12-25 21:39:56.203 I/GRIDLOCK02( 2670): swapped
+12-25 21:39:56.764 I/GRIDLOCK02( 2670): pumped
+12-25 21:39:56.818 I/GRIDLOCK02( 2670): swapped
+12-25 21:39:57.510 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{7284b94 com.google.android.settings.intelligence/10118} BLOCKED
+12-25 21:39:57.761 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:39:57.975 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{6261ad5 com.google.android.apps.messaging/10131} BLOCKED
+12-25 21:39:57.975 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{2482ea com.google.android.gm/10145} BLOCKED
+12-25 21:39:57.976 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{a6b39db com.google.android.contacts/10155} BLOCKED
+12-25 21:39:58.321 I/GRIDLOCK02( 2670): pumped
+12-25 21:39:58.386 I/GRIDLOCK02( 2670): swapped
+12-25 21:40:00.543 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{11215d6 com.google.android.as/10128} BLOCKED
+12-25 21:40:00.630 I/GRIDLOCK02( 2670): pumped
+12-25 21:40:00.681 I/GRIDLOCK02( 2670): swapped
+12-25 21:40:00.982 I/GRIDLOCK02( 2670): pumped
+12-25 21:40:01.061 I/GRIDLOCK02( 2670): swapped
+12-25 21:40:01.210 I/GRIDLOCK02( 2670): pumped
+12-25 21:40:01.281 I/GRIDLOCK02( 2670): swapped
+12-25 21:40:01.721 I/GRIDLOCK02( 2670): game.init ok, warm...
+12-25 21:40:01.728 I/GRIDLOCK02( 2670): warm 8%
+12-25 21:40:01.729 I/GRIDLOCK02( 2670): pumped
+12-25 21:40:01.809 I/GRIDLOCK02( 2670): swapped
+12-25 21:40:01.810 I/GRIDLOCK02( 2670): msFb status=0x8cd5 (8cd5=complete) 514x324
+12-25 21:40:01.924 I/GRIDLOCK02( 2670):   frame lights=1
+12-25 21:40:01.932 I/GRIDLOCK02( 2670):   scene-info defN=0 insts=4 fades=2
+12-25 21:40:01.932 I/GRIDLOCK02( 2670):   phase env 8ms
+12-25 21:40:01.946 I/GRIDLOCK02( 2670):   scene-info mirror=0 lit=1
+12-25 21:40:01.947 I/GRIDLOCK02( 2670):   phase cull 22ms
+12-25 21:40:01.974 I/GRIDLOCK02( 2670):   phase shadow 50ms
+12-25 21:40:01.977 I/GRIDLOCK02( 2670):   phase mirror 53ms
+12-25 21:40:02.236 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{9ba3513 com.google.android.contacts/10155} BLOCKED
+12-25 21:40:10.251 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{d689edb com.google.android.contacts/10155} BLOCKED
+12-25 21:40:19.295 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{a684d9 com.google.android.contacts/10155} BLOCKED
+12-25 21:40:30.211 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{d8af108 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-25 21:40:32.376 I/GRIDLOCK02( 2670):   phase scene 30451ms
+12-25 21:40:32.403 I/GRIDLOCK02( 2670):   phase postz 30479ms
+12-25 21:40:32.607 I/GRIDLOCK02( 2670):   phase meter 30682ms
+12-25 21:40:32.612 I/GRIDLOCK02( 2670):   phase ao 30687ms
+12-25 21:40:32.613 I/GRIDLOCK02( 2670):   phase bloom 30688ms
+12-25 21:40:33.385 I/GRIDLOCK02( 2670):   phase post 31460ms
+12-25 21:40:33.388 I/GRIDLOCK02( 2670): warm k=0 show=80ms rest=31579ms total=31659ms
+12-25 21:40:33.392 I/GRIDLOCK02( 2670): warm 17%
+12-25 21:40:33.392 I/GRIDLOCK02( 2670): pumped
+12-25 21:40:33.461 I/GRIDLOCK02( 2670): swapped
+12-25 21:40:33.470 I/GRIDLOCK02( 2670):   frame lights=1
+12-25 21:40:33.475 I/GRIDLOCK02( 2670):   scene-info defN=0 insts=4 fades=2
+12-25 21:40:33.475 I/GRIDLOCK02( 2670):   phase env 4ms
+12-25 21:40:33.475 I/GRIDLOCK02( 2670):   scene-info mirror=0 lit=1
+12-25 21:40:33.476 I/GRIDLOCK02( 2670):   phase cull 5ms
+12-25 21:40:33.476 I/GRIDLOCK02( 2670):   phase shadow 5ms
+12-25 21:40:33.607 I/GRIDLOCK02( 2670):   phase mirror 136ms
+12-25 21:40:45.108 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:40:51.028 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{c39adbd com.google.android.contacts/10155} BLOCKED
+12-25 21:41:01.048 I/AppsFilter(  546): interaction: PackageSetting{71674da com.gridlock02/10192} -> PackageSetting{f90f38b com.google.android.contacts/10155} BLOCKED
+12-25 21:41:48.894 I/GRIDLOCK02( 2670):   phase scene 75423ms
+12-25 21:41:48.993 I/GRIDLOCK02( 2670):   phase postz 75522ms
+12-25 21:41:49.099 I/GRIDLOCK02( 2670):   phase meter 75628ms
+12-25 21:41:49.101 I/GRIDLOCK02( 2670):   phase ao 75630ms
+12-25 21:41:49.106 I/GRIDLOCK02( 2670):   phase bloom 75635ms
+12-25 21:41:49.159 I/GRIDLOCK02( 2670):   phase post 75688ms
+12-25 21:41:49.159 I/GRIDLOCK02( 2670): warm k=1 show=68ms rest=75698ms total=75766ms
+12-25 21:41:49.159 I/GRIDLOCK02( 2670): warm 25%
+12-25 21:41:49.159 I/GRIDLOCK02( 2670): pumped
+12-25 21:41:49.238 I/GRIDLOCK02( 2670): swapped
+12-25 21:41:49.238 I/GRIDLOCK02( 2670):   frame lights=1
+12-25 21:41:49.239 I/GRIDLOCK02( 2670):   scene-info defN=0 insts=4 fades=2
+12-25 21:41:49.239 I/GRIDLOCK02( 2670):   phase env 0ms
+12-25 21:41:49.240 I/GRIDLOCK02( 2670):   scene-info mirror=0 lit=1
+12-25 21:41:49.240 I/GRIDLOCK02( 2670):   phase cull 1ms
+12-25 21:41:49.250 I/GRIDLOCK02( 2670):   phase shadow 11ms
+12-25 21:41:49.251 I/GRIDLOCK02( 2670):   phase mirror 12ms
+12-25 21:41:50.753 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+12-25 21:42:00.197 D/ActivityTaskManager(  546): Skipping, user setup not complete: Task{13b0eda #7 type=standard A=10192:com.gridlock02}
+--- shader failures ---
+--- boot markers ---
+initGame done: 0
+first frame: 0
+debug screen shown: 0
+crash signal: 0
+--- app milestone lines (tail) ---
+12-25 21:40:01.932 I/GRIDLOCK02( 2670):   scene-info defN=0 insts=4 fades=2
+12-25 21:40:01.932 I/GRIDLOCK02( 2670):   phase env 8ms
+12-25 21:40:01.946 I/GRIDLOCK02( 2670):   scene-info mirror=0 lit=1
+12-25 21:40:01.947 I/GRIDLOCK02( 2670):   phase cull 22ms
+12-25 21:40:01.974 I/GRIDLOCK02( 2670):   phase shadow 50ms
+12-25 21:40:01.977 I/GRIDLOCK02( 2670):   phase mirror 53ms
+12-25 21:40:32.376 I/GRIDLOCK02( 2670):   phase scene 30451ms
+12-25 21:40:32.403 I/GRIDLOCK02( 2670):   phase postz 30479ms
+12-25 21:40:32.607 I/GRIDLOCK02( 2670):   phase meter 30682ms
+12-25 21:40:32.612 I/GRIDLOCK02( 2670):   phase ao 30687ms
+12-25 21:40:32.613 I/GRIDLOCK02( 2670):   phase bloom 30688ms
+12-25 21:40:33.385 I/GRIDLOCK02( 2670):   phase post 31460ms
+12-25 21:40:33.388 I/GRIDLOCK02( 2670): warm k=0 show=80ms rest=31579ms total=31659ms
+12-25 21:40:33.392 I/GRIDLOCK02( 2670): warm 17%
+12-25 21:40:33.392 I/GRIDLOCK02( 2670): pumped
+12-25 21:40:33.461 I/GRIDLOCK02( 2670): swapped
+12-25 21:40:33.470 I/GRIDLOCK02( 2670):   frame lights=1
+12-25 21:40:33.475 I/GRIDLOCK02( 2670):   scene-info defN=0 insts=4 fades=2
+12-25 21:40:33.475 I/GRIDLOCK02( 2670):   phase env 4ms
+12-25 21:40:33.475 I/GRIDLOCK02( 2670):   scene-info mirror=0 lit=1
+12-25 21:40:33.476 I/GRIDLOCK02( 2670):   phase cull 5ms
+12-25 21:40:33.476 I/GRIDLOCK02( 2670):   phase shadow 5ms
+12-25 21:40:33.607 I/GRIDLOCK02( 2670):   phase mirror 136ms
+12-25 21:41:48.894 I/GRIDLOCK02( 2670):   phase scene 75423ms
+12-25 21:41:48.993 I/GRIDLOCK02( 2670):   phase postz 75522ms
+12-25 21:41:49.099 I/GRIDLOCK02( 2670):   phase meter 75628ms
+12-25 21:41:49.101 I/GRIDLOCK02( 2670):   phase ao 75630ms
+12-25 21:41:49.106 I/GRIDLOCK02( 2670):   phase bloom 75635ms
+12-25 21:41:49.159 I/GRIDLOCK02( 2670):   phase post 75688ms
+12-25 21:41:49.159 I/GRIDLOCK02( 2670): warm k=1 show=68ms rest=75698ms total=75766ms
+12-25 21:41:49.159 I/GRIDLOCK02( 2670): warm 25%
+12-25 21:41:49.159 I/GRIDLOCK02( 2670): pumped
+12-25 21:41:49.238 I/GRIDLOCK02( 2670): swapped
+12-25 21:41:49.238 I/GRIDLOCK02( 2670):   frame lights=1
+12-25 21:41:49.239 I/GRIDLOCK02( 2670):   scene-info defN=0 insts=4 fades=2
+12-25 21:41:49.239 I/GRIDLOCK02( 2670):   phase env 0ms
+12-25 21:41:49.240 I/GRIDLOCK02( 2670):   scene-info mirror=0 lit=1
+12-25 21:41:49.240 I/GRIDLOCK02( 2670):   phase cull 1ms
+12-25 21:41:49.250 I/GRIDLOCK02( 2670):   phase shadow 11ms
+12-25 21:41:49.251 I/GRIDLOCK02( 2670):   phase mirror 12ms
+--- host state ---
+               total        used        free      shared  buff/cache   available
+Mem:           15983         989       12598          52        2792       14993
+Swap:           3071           1        3070
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   72G   73G  50% /
+/dev/root       145G   72G   73G  50% /
+qemu pid: 3032
+    PID  NI   RSS STAT     ELAPSED CMD
+--- dmesg tail ---
+dmesg: read kernel buffer failed: Operation not permitted

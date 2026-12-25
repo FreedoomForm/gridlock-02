@@ -1,0 +1,168 @@
+run 51850712602
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14019 Dec 25 21:39 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 25 21:58 logcat-crash.txt
+-rw-r--r-- 1 runner runner 4903045 Dec 25 21:42 logcat.txt
+-rw-r--r-- 1 runner runner   93494 Dec 25 21:39 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 21:44 screenshot-180s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 21:40 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 21:56 screenshot-final.png
+-rw-r--r-- 1 runner runner   17470 Dec 25 22:00 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAH/mcXOBJpyKd/OF6WlbmsjXborZpfjebhq2S6BJfI3I7EHucQ/MYgUU9dlp3/lVRQIgNN3bhrFbEXsRVS2LhGOpaAz9Mu3UNVcOfMCYkUVhi/Oj8zxZy1DkGMWbokdvcUm29TG0ycVHbwIilapsVG/3r8bExsJxRtLcURxOni+45QHFVwG6A2bwLEOjJIAgirFYJPqsKAs8rPjRuPnaVL4LU8fGnC39yq9w7ow5ZcJk1CFmGaAKMEyJCRiO110U/P24biiDYWax0NE1a5ijy2/DpIGk+eVAMxwpyvaPyyt3QNJ2ForMXGch0PNJO/G/A+3UFCc7OWdl4D9X09SNxyqShO7m+Rt21fXHuHe5hxrjORZR1ytc75JHNr9oNACafk1e0v2QAKy4Z4BTP5oosDM071C+iyv7DLlDRP/ReqJgUyRgZ9pYqxEekLzXeVnqXGfEoYHq9NMvJ4hhk5Tw5nixX9NiLJRsDTguxRsVP42fZd2v1xv+1K6sTU2pseziD5qrnNGVmoJsFv7iNB/fGLgMkEW01LcY4kScFv95iMbaxkJQ4x37rzZlCd5Otgt+kNzFxQuyI3LuBRyVTKxakjfP+fzpS6jNb2oNJHNEgBzEVAHN5TcT0bda2YcVCY1w7HPkaTMHdvgXLcXOjAvFYETPLHMp2XP9/whHeyHFQYeb8LkhZQEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAH/mcXOBJpyKd/OF6WlbmsjXborZpfjebhq2S6BJfI3I7EHucQ/MYgUU9dlp3/lVRQIgNN3bhrFbEXsRVS2LhGOpaAz9Mu3UNVcOfMCYkUVhi/Oj8zxZy1DkGMWbokdvcUm29TG0ycVHbwIilapsVG/3r8bExsJxRtLcURxOni+45QHFVwG6A2bwLEOjJIAgirFYJPqsKAs8rPjRuPnaVL4LU8fGnC39yq9w7ow5ZcJk1CFmGaAKMEyJCRiO110U/P24biiDYWax0NE1a5ijy2/DpIGk+eVAMxwpyvaPyyt3QNJ2ForMXGch0PNJO/G/A+3UFCc7OWdl4D9X09SNxyqShO7m+Rt21fXHuHe5hxrjORZR1ytc75JHNr9oNACafk1e0v2QAKy4Z4BTP5oosDM071C+iyv7DLlDRP/ReqJgUyRgZ9pYqxEekLzXeVnqXGfEoYHq9NMvJ4hhk5Tw5nixX9NiLJRsDTguxRsVP42fZd2v1xv+1K6sTU2pseziD5qrnNGVmoJsFv7iNB/fGLgMkEW01LcY4kScFv95iMbaxkJQ4x37rzZlCd5Otgt+kNzFxQuyI3LuBRyVTKxakjfP+fzpS6jNb2oNJHNEgBzEVAHN5TcT0bda2YcVCY1w7HPkaTMHdvgXLcXOjAvFYETPLHMp2XP9/whHeyHFQYeb8LkhZQEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f1793e01000 as it is in the protected range from 0x7f16d3e00000 to 0x7f1794000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3032/jwks/55777737-9e1c-4588-bec6-7169cecccb42/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3032/jwks/55777737-9e1c-4588-bec6-7169cecccb42 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3032.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 25319 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+--- logcat tail ---
+12-25 21:42:26.340 W/YouTubeMusic( 1866): 	at zgl.run(PG:13)
+12-25 21:42:26.340 W/YouTubeMusic( 1866): 	... 5 more
+12-25 21:42:27.993 D/OomAdjuster(  546): Not killing cached processes
+12-25 21:42:29.437 W/YouTubeMusic( 1866): Could not register for notifications with InnerTube: 
+12-25 21:42:29.437 W/YouTubeMusic( 1866): abqx: zvm: Precondition check failed.
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at abqn.apply(Unknown Source:4)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at yyi.r(PG:5)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at yyi.b(PG:2)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at abqp.d(PG:4)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at agsb.c(PG:63)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at agsb.i(PG:4)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at agsb.c(PG:92)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at agsb.j(PG:38)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at agsb.d(PG:3)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at agrz.run(Unknown Source:2)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at smg.run(PG:2)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at java.lang.Thread.run(Thread.java:1012)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at snu.run(PG:5)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): Caused by: zvm: Precondition check failed.
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at abpb.e(PG:5)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at zhp.f(PG:1)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at zhp.e(PG:1)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at zgl.run(PG:19)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at aosb.run(PG:3)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at yxr.run(PG:11)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at java.lang.Thread.run(Thread.java:1012)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): Caused by: efc
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	at zgl.run(PG:13)
+12-25 21:42:29.437 W/YouTubeMusic( 1866): 	... 5 more
+12-25 21:42:29.985 I/.gms.persistent( 5584): Background young concurrent copying GC freed 244668(14MB) AllocSpace objects, 0(0B) LOS objects, 45% free, 17MB/32MB, paused 33us,23us total 346.623ms
+12-25 21:42:32.389 D/BoundBrokerSvc( 5584): onUnbind: Intent { act=com.google.android.gms.clearcut.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+12-25 21:42:32.994 D/OomAdjuster(  546): Not killing cached processes
+12-25 21:42:33.027 I/NewModuleHelper( 5627): Received com.google.android.chimera.container.NEW_MODULE_TIMEOUT with retries remaining: 3
+12-25 21:42:33.632 D/ActivityManager(  546): freezing 1866 com.google.android.apps.youtube.music
+12-25 21:42:33.633 D/ActivityManager(  546): freezing 2975 com.android.chrome
+12-25 21:42:34.574 I/system_server(  546): Background young concurrent copying GC freed 1200359(23MB) AllocSpace objects, 0(0B) LOS objects, 48% free, 25MB/48MB, paused 44us,149us total 622.489ms
+12-25 21:42:34.708 I/ChimeraConfigurator( 5627): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-25 21:42:35.130 W/gle.android.gms( 5627): Cleared Reference was only reachable from finalizer (only reported once)
+12-25 21:42:35.320 I/ChimeraConfigurator( 5627): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-25 21:42:35.353 I/gle.android.gms( 5627): Background young concurrent copying GC freed 197223(9430KB) AllocSpace objects, 52(2368KB) LOS objects, 42% free, 13MB/24MB, paused 41.523ms,26us total 591.571ms
+12-25 21:42:35.417 I/GmsDebugLogger( 5627): [73] 1801
+12-25 21:42:35.452 W/ZappDownloader( 5627): No successful module downloads for requested features [vision.ocr].
+12-25 21:42:35.453 I/GmsDebugLogger( 5627): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 21:42:35.524 W/ChimeraConfigService( 5627): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-25 21:42:35.524 I/GmsDebugLogger( 5627): [83] 1 [vision.ocr]
+12-25 21:42:35.539 W/Vision  ( 5627): Request for optional module download of ocr failed. Request again.
+12-25 21:42:35.540 W/Vision  ( 5627): Would have logged:
+12-25 21:42:35.540 W/Vision  ( 5627): # dsae@37884fe7
+12-25 21:42:35.540 I/Vision  ( 5627): Schedule retrying download ocr at 235102 with backoff 80 seconds
+12-25 21:42:36.177 I/NewModuleHelper( 5627): Sending com.google.android.chimera.IntentOperation.NEW_MODULE Container service: com.google.android.gms.chimera.GmsIntentOperationService Intents: 3,true,false
+12-25 21:42:36.196 I/NewModuleHelper( 5627): Sending com.google.android.chimera.IntentOperation.NEW_MODULE Container service: com.google.android.gms.chimera.PersistentIntentOperationService Intents: 1,true,false
+12-25 21:42:36.274 I/WakefulBroadcastRcvr( 5584): Processing wakeful broadcast: BootOrGmsUpdated
+12-25 21:42:36.556 W/ChimeraUtils( 5584): Module com.google.android.gms.cast missing resource cast_module_display_name(0)
+12-25 21:42:36.559 I/NearbyConnections( 5584): Runtime state initialization complete. Nearby connections setting is disabled [CONTEXT service_id=54 ]
+12-25 21:42:36.583 I/NearbyMediums( 5584): BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore default scan mode. [CONTEXT service_id=54 ]
+12-25 21:42:36.585 I/NearbyMediums( 5584): BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore device name [CONTEXT service_id=54 ]
+12-25 21:42:36.661 I/resolv  (  359): GetAddrInfoHandler::run: {100 786532 100 983140 10127 0}
+12-25 21:42:36.689 I/resolv  (  359): res_nmkquery: (QUERY, IN, A)
+12-25 21:42:36.689 I/resolv  (  359): resolv_cache_lookup: FOUND IN CACHE entry=0x748b4d699370
+12-25 21:42:36.689 I/resolv  (  359): doQuery: rcode=0, ancount=8, return value=164
+12-25 21:42:36.691 I/resolv  (  359): res_nmkquery: (QUERY, IN, AAAA)
+12-25 21:42:36.691 I/resolv  (  359): resolv_cache_lookup: FOUND IN CACHE entry=0x748acd6951d0
+12-25 21:42:36.691 I/resolv  (  359): doQuery: rcode=0, ancount=8, return value=260
+12-25 21:42:36.697 D/TrafficStats( 5627): tagSocket(82) with statsTag=0x30003000, statsUid=-1
+12-25 21:42:36.723 W/ProviderHelper( 5627): Unknown dynamite feature providerinstaller.dynamite
+12-25 21:42:36.723 I/DynamiteModule( 5627): Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-25 21:42:36.723 I/DynamiteModule( 5627): Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-25 21:42:36.726 W/Conscrypt( 5627): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-25 21:42:36.726 W/Conscrypt( 5627): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-25 21:42:36.726 W/Conscrypt( 5627): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 21:42:37.044 I/.gms.persistent( 5584): Background young concurrent copying GC freed 228694(13MB) AllocSpace objects, 0(0B) LOS objects, 41% free, 18MB/32MB, paused 29us,24us total 849.598ms
+12-25 21:42:37.466 W/Conscrypt( 5627): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-25 21:42:37.466 W/Conscrypt( 5627): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-25 21:42:37.466 W/Conscrypt( 5627): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
