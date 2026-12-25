@@ -1,0 +1,168 @@
+run 51793312919
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14173 Dec 25 13:51 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 25 14:07 logcat-crash.txt
+-rw-r--r-- 1 runner runner 3941494 Dec 25 13:51 logcat.txt
+-rw-r--r-- 1 runner runner   25464 Dec 25 13:47 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 13:51 screenshot-180s.png
+-rw-r--r-- 1 runner runner   25917 Dec 25 13:49 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 14:05 screenshot-final.png
+-rw-r--r-- 1 runner runner   15712 Dec 25 14:09 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAEfstgSJAiXqjQCOFoD10qpym+9bN34W3IB7WfUgK0qHYaKEHsYosjwUSwsyab4Epbz6TwmoDXGbFmUZiNUsnOGPF0KJmW9LBoHk7XFmvuctruE0LjH13kgTIZWLVyJ7izh6vsSLObN3kHWSdBznHm1Q0kf/IygjQ5R3ZiPCy/DtPbNDhob5D6RFg0Lk8u+8fY+60tHPNktSN3NigwdtOZUNz+hZBfXtHBSaOJ8oOqcQkXVecg94BwRbOk0nFXkoMjYSza7LlcCh5HCi8KGnjWT4tZLc6ulOYAEFSNAImuMSAnvNhPSjSddpb5ecfa0hTiUQNgi6ss8BzFJxqalCoI8fzr237V7l/ejIMCJynKq5CmCWudhUxtV7hjPtE8K5y0O13uxmY8qDZ8akSlFddbhrfXPo1IpOEaf5/Ogc/eI1PVjylzV3oM0Qos0vuNn+TWALeDELAP2fp/dyFO0+HPtGb/FIpJySKIIua5azMERYMWo7iwlmhTO2aibQklIEFgEeFz/lh+wfKIHBvvIZBpl66wBsmtx9BPwsJqtueLFlh2QZrt/gwCh/Aq5um0M20/HHPiyyGjaAt9jZy63w3K2KwGIiZ2mUDPr0EMhlrfgFcSxuxkFbjf8jkKMHJw/Wyr6sw7TjtcWLrIMqdQJVF13OBZc8Hv7+fsP08PQ24XCMZM1DHAEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAEfstgSJAiXqjQCOFoD10qpym+9bN34W3IB7WfUgK0qHYaKEHsYosjwUSwsyab4Epbz6TwmoDXGbFmUZiNUsnOGPF0KJmW9LBoHk7XFmvuctruE0LjH13kgTIZWLVyJ7izh6vsSLObN3kHWSdBznHm1Q0kf/IygjQ5R3ZiPCy/DtPbNDhob5D6RFg0Lk8u+8fY+60tHPNktSN3NigwdtOZUNz+hZBfXtHBSaOJ8oOqcQkXVecg94BwRbOk0nFXkoMjYSza7LlcCh5HCi8KGnjWT4tZLc6ulOYAEFSNAImuMSAnvNhPSjSddpb5ecfa0hTiUQNgi6ss8BzFJxqalCoI8fzr237V7l/ejIMCJynKq5CmCWudhUxtV7hjPtE8K5y0O13uxmY8qDZ8akSlFddbhrfXPo1IpOEaf5/Ogc/eI1PVjylzV3oM0Qos0vuNn+TWALeDELAP2fp/dyFO0+HPtGb/FIpJySKIIua5azMERYMWo7iwlmhTO2aibQklIEFgEeFz/lh+wfKIHBvvIZBpl66wBsmtx9BPwsJqtueLFlh2QZrt/gwCh/Aq5um0M20/HHPiyyGjaAt9jZy63w3K2KwGIiZ2mUDPr0EMhlrfgFcSxuxkFbjf8jkKMHJw/Wyr6sw7TjtcWLrIMqdQJVF13OBZc8Hv7+fsP08PQ24XCMZM1DHAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fc4d9001000 as it is in the protected range from 0x7fc419000000 to 0x7fc4d9200000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3355/jwks/8897256e-af5f-42d3-8a2d-25a7b75e5bc7/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3355/jwks/8897256e-af5f-42d3-8a2d-25a7b75e5bc7 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3355.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 38538 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+--- logcat tail ---
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.cd.g.a.f.e(PG:2)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at java.lang.Thread.run(Thread.java:1012)
+12-25 13:50:04.198 E/cr_CronetUrlRequestContext( 1934): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-25 13:50:04.200 I/NetworkRecognitionRnr( 1934): Using pair HTTP connection
+12-25 13:50:04.210 I/A       ( 1934): [Upload] Connected
+12-25 13:50:04.214 W/CronetNetworkRqstWrppr( 1934): Upload request without a content type.
+12-25 13:50:04.223 W/A       ( 1934): Failed to sync device settings.
+12-25 13:50:04.223 I/A       ( 1934): Retrying to sync device settings.
+12-25 13:50:04.234 D/nativeloader( 5952): Configuring clns-10 for other apk . target_sdk_version=33, uses_libraries=ALL, library_path=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/x86_64:/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-25 13:50:04.251 I/cr_CronetLibraryLoader( 5952): Cronet version: 113.0.5672.51, arch: x86_64
+12-25 13:50:04.252 W/JobScheduler(  544): Job didn't exist in JobStore: f1d0a7f #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-25 13:50:04.253 W/SearchServiceCore( 1934): Abort, client detached.
+12-25 13:50:04.253 W/SearchServiceCore( 1934): Abort, client detached.
+12-25 13:50:04.253 W/SearchServiceCore( 1934): Abort, client detached.
+12-25 13:50:04.253 W/SearchServiceCore( 1934): Abort, client detached.
+12-25 13:50:04.256 D/ConnectivityService(  544): requestNetwork for uid/pid:10125/5952 activeRequest: null callbackRequest: 150 [NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10125 RequestorUid: 10125 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-25 13:50:04.263 D/WifiNetworkFactory(  544): got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10125 RequestorUid: 10125 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-25 13:50:04.263 D/UntrustedWifiNetworkFactory(  544): got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10125 RequestorUid: 10125 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-25 13:50:04.265 D/ConnectivityService(  544): NetReassign [151 : null → 102] [c 1] [a 3] [i 4]
+12-25 13:50:04.265 D/OemPaidWifiNetworkFactory(  544): got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10125 RequestorUid: 10125 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-25 13:50:04.265 D/MultiInternetWifiNetworkFactory(  544): got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10125 RequestorUid: 10125 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-25 13:50:04.272 D/ConnectivityService(  544): NetReassign [no changes] [c 0] [a 1] [i 0]
+12-25 13:50:04.275 I/Icing   ( 6013): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-25 13:50:04.525 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-25 13:50:04.377 W/earchbox:search( 1934): Long monitor contention with owner Blocking Thread #43 (5680) at void com.google.android.apps.gsa.j.d.d(com.google.android.apps.gsa.j.c)(PG:16) waiters=0 in void com.google.android.apps.gsa.j.d.d(com.google.android.apps.gsa.j.c) for 130ms
+12-25 13:50:04.417 W/Icing   ( 6013): No valid account for uploading user actions
+12-25 13:50:04.433 I/Nearby  ( 5952): [MBleClient] Start ble scanning from NearbyDirect:BluetoothAdapterWrapper, context tag = nearby_messages [CONTEXT service_id=49 ]
+12-25 13:50:04.434 I/Nearby  ( 5952): [MBleClient] M hardware scan: 1 clients, scanMode= LOW_LATENCY, filters size = 5 [CONTEXT service_id=49 ]
+12-25 13:50:04.434 D/BluetoothAdapter( 5952): isLeEnabled(): ON
+12-25 13:50:04.451 D/BtGatt.GattService( 1105): registerScanner() - UUID=cfdf1d17-ce77-49c1-9d4c-d0d745e4531c
+12-25 13:50:04.451 I/bt_stack( 1105): [INFO:le_scanning_manager.cc(155)] RegisterScanner in shim layer
+12-25 13:50:04.453 W/NearbyMessages( 5952): Runnable[subscribe] ran for 00:07.027 [CONTEXT service_id=62 ]
+12-25 13:50:04.454 D/BtGatt.GattService( 1105): onScannerRegistered() - UUID=cfdf1d17-ce77-49c1-9d4c-d0d745e4531c, scannerId=2, status=0
+12-25 13:50:04.481 D/BluetoothLeScanner( 5952): onScannerRegistered() - status=0 scannerId=2 mScannerId=0
+12-25 13:50:04.481 D/BtGatt.GattService( 1105): start scan with filters
+12-25 13:50:04.483 D/BtGatt.GattService( 1105): enforcePrivilegedPermissionIfNeeded([BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=224, mManufacturerData=[0, 0, 0], mManufacturerDataMask=[0, 0, -1], mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000fef3-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000feaa-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000fea0-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=76, mManufacturerData=[2, 21], mManufacturerDataMask=[-1, -1], mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null]])
+12-25 13:50:04.488 D/BtGatt.ScanManager( 1105): startScan()  [ScanClient scanModeApp 2 scanModeUsed 2 [appScanStats com.google.uid.shared:10125]]
+12-25 13:50:04.489 D/ActivityAttributionService( 1105): notifyActivityAttributionInfo UID=1002 packageName=com.google.android.bluetooth deviceAddress=no_active_device_address
+12-25 13:50:04.489 I/bt_btif ( 1105): packages/modules/Bluetooth/system/btif/src/bluetooth.cc:829 get_profile_interface: get_profile_interface: id = activity_attribution
+12-25 13:50:04.489 D/BtGatt.ScanManager( 1105): handling starting scan
+12-25 13:50:04.490 I/bt_stack( 1105): [INFO:le_scanning_manager.cc(268)] ScanFilterEnable in shim layer
+12-25 13:50:04.490 D/BtGatt.GattService( 1105): onScanFilterEnableDisabled() - clientIf=2, status=0, action=1
+12-25 13:50:04.491 D/BtGatt.ScanManager( 1105): callback done for scannerId - 2 status - 0
+12-25 13:50:04.493 I/bt_stack( 1105): [INFO:le_scanning_manager.cc(243)] ScanFilterAdd in shim layer
+12-25 13:50:04.493 D/BtGatt.GattService( 1105): onScanFilterConfig() - clientIf=2, action = 0 status = 0, filterType=0, availableSpace=0
+12-25 13:50:04.493 D/BtGatt.ScanManager( 1105): callback done for scannerId - 2 status - 0
+12-25 13:50:04.494 D/BtGatt.ScanManager( 1105): configureFilterParamter 500 10000 1 0
+12-25 13:50:04.494 I/bt_stack( 1105): [INFO:le_scanning_manager.cc(204)] ScanFilterParamSetup in shim layer
+12-25 13:50:04.494 D/BtGatt.GattService( 1105): onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-25 13:50:04.494 D/BtGatt.ScanManager( 1105): callback done for scannerId - 2 status - 0
+12-25 13:50:04.494 I/bt_stack( 1105): [INFO:le_scanning_manager.cc(243)] ScanFilterAdd in shim layer
+12-25 13:50:04.495 D/BtGatt.GattService( 1105): onScanFilterConfig() - clientIf=2, action = 0 status = 0, filterType=0, availableSpace=0
+12-25 13:50:04.495 D/BtGatt.ScanManager( 1105): callback done for scannerId - 2 status - 0
+12-25 13:50:04.495 D/BtGatt.ScanManager( 1105): configureFilterParamter 500 10000 1 0
+12-25 13:50:04.495 I/bt_stack( 1105): [INFO:le_scanning_manager.cc(204)] ScanFilterParamSetup in shim layer
+12-25 13:50:04.495 D/BtGatt.GattService( 1105): onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-25 13:50:04.495 D/BtGatt.ScanManager( 1105): callback done for scannerId - 2 status - 0
+logcat: Unexpected EOF!
+
+This means that either the device shut down, logd crashed, or this instance of logcat was unable to read log
+messages as quickly as they were being produced.
+
+If you have enabled significant logging, look into using the -G option to increase log buffer sizes.
