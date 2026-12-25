@@ -1,0 +1,168 @@
+run 51765673852
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14019 Dec 25 10:02 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 25 10:22 logcat-crash.txt
+-rw-r--r-- 1 runner runner 4158668 Dec 25 10:07 logcat.txt
+-rw-r--r-- 1 runner runner   24078 Dec 25 10:01 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 10:06 screenshot-180s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 10:03 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 10:20 screenshot-final.png
+-rw-r--r-- 1 runner runner   16405 Dec 25 10:24 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAADHWLYUvPUwqN38ByXvzQUok/ihwKD384b8a7xr/1W6FzKtkhWM9kcsm2ZBquhX9iJNWNKOyQMCB60ISGK9V9QNh0sTdYfHiB7KEkoefB3mFmGsEJ2561xlxacb1/3oSfSVH6h69+lSCE4MBJgKM9wHgc7GhqSlmcs8ugq+4V4kB9qH6PkKfDW9DpAg7QIbJaeAWDD7WoYMGLxyF08w45v1A0us/bhi9XQz5RXOlagGVOFo0g7ApElfGxzPq0myNeheEWM4Xmh3vaI93e7/DHsASD9OokMedOUi6yeVf/IAUrxJIEmapLNYafOmZTgLQWNhgR1ahbAONPv0g79tELY5bQb6xLsFyjjYQOvUFiM+JkhYUONRxFdP7nTB69fn9hmLNPF4HpC1Q+6ykhu65/eLMaXsl/1sbW+BA2J1AhejMFsUvGYjYtinMVPsj/6jnKbvQlFAPrYSGMHx8/ne8JWKvb5MAW72LkyIy+vSVSeqAsf43PhnLBdprYPRp3XJFM91pjy2IcTip2zySpZ8OY78lTwZkJPDPscDJdI66zS3gS2/Smt9Gci2FpwtGZMffWoNjudxSkVhAydpnwJDF6/k6cxVddMZZsOr2nIK7wZ5X767SScEntDodqyAnE+YNwhiHrPyz1GxVzhtJVgQHTBePRQhsF02fnkeLuMKJ0U/MK1sJDgEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAADHWLYUvPUwqN38ByXvzQUok/ihwKD384b8a7xr/1W6FzKtkhWM9kcsm2ZBquhX9iJNWNKOyQMCB60ISGK9V9QNh0sTdYfHiB7KEkoefB3mFmGsEJ2561xlxacb1/3oSfSVH6h69+lSCE4MBJgKM9wHgc7GhqSlmcs8ugq+4V4kB9qH6PkKfDW9DpAg7QIbJaeAWDD7WoYMGLxyF08w45v1A0us/bhi9XQz5RXOlagGVOFo0g7ApElfGxzPq0myNeheEWM4Xmh3vaI93e7/DHsASD9OokMedOUi6yeVf/IAUrxJIEmapLNYafOmZTgLQWNhgR1ahbAONPv0g79tELY5bQb6xLsFyjjYQOvUFiM+JkhYUONRxFdP7nTB69fn9hmLNPF4HpC1Q+6ykhu65/eLMaXsl/1sbW+BA2J1AhejMFsUvGYjYtinMVPsj/6jnKbvQlFAPrYSGMHx8/ne8JWKvb5MAW72LkyIy+vSVSeqAsf43PhnLBdprYPRp3XJFM91pjy2IcTip2zySpZ8OY78lTwZkJPDPscDJdI66zS3gS2/Smt9Gci2FpwtGZMffWoNjudxSkVhAydpnwJDF6/k6cxVddMZZsOr2nIK7wZ5X767SScEntDodqyAnE+YNwhiHrPyz1GxVzhtJVgQHTBePRQhsF02fnkeLuMKJ0U/MK1sJDgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7ff742e01000 as it is in the protected range from 0x7ff682e00000 to 0x7ff743000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3289/jwks/3d94d772-e52d-4641-b235-e28a47ddf8e9/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3289/jwks/3d94d772-e52d-4641-b235-e28a47ddf8e9 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3289.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 39434 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+--- logcat tail ---
+12-25 10:06:10.487 D/nativeloader( 5858):   com_android_neuralnetworks: libneuralnetworks.so
+12-25 10:06:10.488 D/nativeloader( 5858): InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libclang_rt.hwasan-aarch64-android.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 10:06:10.488 D/nativeloader( 5858): Configuring clns-shared-1 for other apk /system/framework/android.hidl.base-V1.0-java.jar. target_sdk_version=34, uses_libraries=, library_path=, permitted_path=/data:/mnt/expand
+12-25 10:06:10.491 D/nativeloader( 5858): InitExtendedPublicLibraries: 
+12-25 10:06:10.494 I/nativeloader( 5858): InitVendorPublicLibraries skipped: No such file or directory
+12-25 10:06:10.494 D/nativeloader( 5858): InitProductPublicLibraries: 
+12-25 10:06:10.494 D/ApplicationLoaders( 5858): Created zygote-cached class loader: /system/framework/android.hidl.base-V1.0-java.jar
+12-25 10:06:10.495 D/nativeloader( 5858): Configuring clns-shared-2 for other apk /system/framework/android.hidl.manager-V1.0-java.jar. target_sdk_version=34, uses_libraries=, library_path=, permitted_path=/data:/mnt/expand
+12-25 10:06:10.498 D/ApplicationLoaders( 5858): Created zygote-cached class loader: /system/framework/android.hidl.manager-V1.0-java.jar
+12-25 10:06:10.499 D/nativeloader( 5858): Configuring clns-shared-3 for other apk /system/framework/android.test.base.jar. target_sdk_version=34, uses_libraries=, library_path=, permitted_path=/data:/mnt/expand
+12-25 10:06:10.499 D/ApplicationLoaders( 5858): Created zygote-cached class loader: /system/framework/android.test.base.jar
+12-25 10:06:10.501 D/nativeloader( 5858): Configuring clns-shared-4 for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=34, uses_libraries=, library_path=, permitted_path=/data:/mnt/expand
+12-25 10:06:10.502 D/ApplicationLoaders( 5858): Created zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-25 10:06:10.502 D/nativeloader( 5858): Configuring clns-shared-5 for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=34, uses_libraries=, library_path=, permitted_path=/data:/mnt/expand
+12-25 10:06:10.503 D/ApplicationLoaders( 5858): Created zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-25 10:06:10.503 V/Zygote64Timing( 5858): CacheNonBootClasspathClassLoaders took to complete: 19ms
+12-25 10:06:10.503 I/Zygote  ( 5858): Preloading resources...
+12-25 10:06:10.514 W/Resources( 5858): Preloaded drawable resource #0x1080290 (android:drawable/dialog_background_material) that varies with configuration!!
+12-25 10:06:10.539 I/Zygote  ( 5858): ...preloaded 64 resources in 36ms.
+12-25 10:06:10.543 I/Zygote  ( 5858): ...preloaded 41 resources in 4ms.
+12-25 10:06:10.544 V/Zygote64Timing( 5858): PreloadResources took to complete: 41ms
+12-25 10:06:10.560 I/Zygote  ( 5858): Preloading shared libraries...
+12-25 10:06:10.563 E/zygote64( 5858): Unable to find pattern file or unable to map it for am
+12-25 10:06:10.564 I/Zygote  ( 5858): Called ZygoteHooks.endPreload()
+12-25 10:06:10.565 I/Zygote  ( 5858): Installed AndroidKeyStoreProvider in 0ms.
+12-25 10:06:10.566 I/Zygote  ( 5858): Warmed up JCA providers in 2ms.
+12-25 10:06:10.566 D/Zygote  ( 5858): end preload
+12-25 10:06:10.567 V/Zygote64Timing( 5858): ZygotePreload took to complete: 1831ms
+12-25 10:06:10.625 I/zygote64( 5858): Explicit concurrent copying GC freed 45352(2249KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 8481KB/16MB, paused 32us,5us total 57.992ms
+12-25 10:06:10.677 I/zygote64( 5858): Explicit concurrent copying GC freed 7722(296KB) AllocSpace objects, 1(28KB) LOS objects, 49% free, 8188KB/15MB, paused 13us,5us total 46.068ms
+12-25 10:06:10.678 V/Zygote64Timing( 5858): PostZygoteInitGC took to complete: 111ms
+12-25 10:06:10.678 V/Zygote64Timing( 5858): ZygoteInit took to complete: 1942ms
+12-25 10:06:13.245 D/BufferPoolAccessor2.0(  493): evictor expired: 1, evicted: 0
+12-25 10:06:14.245 D/BufferPoolAccessor2.0(  493): evictor expired: 8, evicted: 0
+12-25 10:06:23.927 E/SensorsMultiHal(  378): Dropping 1 events after blockingWrite failed.
+12-25 10:06:28.927 E/SensorsMultiHal(  378): Dropping 1 events after blockingWrite failed.
+12-25 10:06:30.980 E/rcu     (    0): INFO: rcu_preempt detected stalls on CPUs/tasks:
+12-25 10:06:30.982 E/rcu     (    0): Tasks blocked on level-0 rcu_node (CPUs 0-3): P19/1:b..l
+12-25 10:06:30.983 W/        (    0): (detected by 0, t=5252 jiffies, g=36669, q=1027 ncpus=4)
+12-25 10:06:30.986 I/task    (    0): kworker/0:1     state:R  running task     stack:13584 pid:19    ppid:2      flags:0x00004000
+12-25 10:06:30.988 I/Workqueue(    0): mld mld_ifc_work
+12-25 10:06:30.989 I/Call Trace(    0):  
+12-25 10:06:30.989 I/        (    0): <TASK>
+12-25 10:06:30.990 I/        (    0): __schedule+0x536/0x8a0
+12-25 10:06:30.991 I/        (    0): preempt_schedule_irq+0x4d/0x90
+12-25 10:06:30.992 I/        (    0): raw_irqentry_exit_cond_resched+0x2f/0x40
+12-25 10:06:30.993 I/        (    0): irqentry_exit+0x3a/0x50
+12-25 10:06:30.994 I/        (    0): sysvec_reschedule_ipi+0x83/0x130
+12-25 10:06:30.995 I/        (    0): asm_sysvec_reschedule_ipi+0x1b/0x20
+12-25 10:06:30.996 I/RIP     (    0): 0010:selinux_sk_getsecid+0x10/0x30
+12-25 10:06:30.997 I/Code    (    0): cc cc cc cc cc 0f 1f 44 00 00 90 90 90 90 90 90 90 90 90 90 90 b8 7a 69 e0 a6 55 48 89 e5 48 85 ff 74 0b 48 8b 87 80 02 00 00 <8b> 00 eb 05 b8 08 00 00 00 89 06 5d c3 cc cc cc cc cc 66 66 66 66
+12-25 10:06:31.002 I/RSP     (    0): 0018:ffffa370000a3ce8 EFLAGS: 00000286
+12-25 10:06:31.003 I/RAX     (    0): ffff89e300ad58e0 RBX: ffffa370000a3d8c RCX: 1600000000000000
+12-25 10:06:31.005 I/RDX     (    0): 000000000000008f RSI: ffffa370000a3d8c RDI: ffff89e3027763c0
+12-25 10:06:31.006 I/RBP     (    0): ffffa370000a3ce8 R08: ffff89e31d8cd838 R09: 000000000000000f
+12-25 10:06:31.008 I/        (    0): R10: 0000000000000000 R11: ffffffff824cdae0 R12: 000000000000001c
+12-25 10:06:31.009 I/        (    0): R13: ffffffff84622ac0 R14: ffff89e3027763c0 R15: ffffffff839e3470
+12-25 10:06:31.012 I/        (    0): ? __cfi_selinux_sk_getsecid+0x10/0x10
+12-25 10:06:31.013 I/        (    0): security_sk_classify_flow+0x3d/0x60
+12-25 10:06:31.014 I/        (    0): icmpv6_flow_init+0x94/0xa0
+12-25 10:06:31.015 I/        (    0): mld_sendpack+0x1b7/0x3d0
+12-25 10:06:31.015 I/        (    0): mld_ifc_work+0x2a0/0x3d0
+12-25 10:06:31.016 I/        (    0): process_one_work+0x1dc/0x3a0
+12-25 10:06:31.017 I/        (    0): worker_thread+0x24a/0x400
+12-25 10:06:31.018 I/        (    0): kthread+0xf9/0x110
+12-25 10:06:31.019 I/        (    0): ? __cfi_worker_thread+0x10/0x10
+12-25 10:06:31.020 I/        (    0): ? __cfi_kthread+0x10/0x10
+12-25 10:06:31.021 I/        (    0): ret_from_fork+0x22/0x30
+12-25 10:06:31.022 I/        (    0): </TASK>
+12-25 10:06:32.712 E/rcu     (    0): INFO: rcu_preempt detected expedited stalls on CPUs/tasks: { P19 } 5455 jiffies s: 221 root: 0x0/T
+12-25 10:06:32.715 E/rcu     (    0): blocking rcu_node structures (internal RCU debug):
+12-25 10:06:33.928 E/SensorsMultiHal(  378): Dropping 1 events after blockingWrite failed.
+12-25 10:06:38.928 E/SensorsMultiHal(  378): Dropping 1 events after blockingWrite failed.
+12-25 10:06:43.929 E/SensorsMultiHal(  378): Dropping 1 events after blockingWrite failed.
+12-25 10:06:45.334 W/BpBinder( 5930): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-25 10:06:45.335 W/ProcessState( 5930): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-25 10:06:48.935 E/SensorsMultiHal(  378): Dropping 1 events after blockingWrite failed.
+12-25 10:06:53.939 E/SensorsMultiHal(  378): Dropping 1 events after blockingWrite failed.
+12-25 10:06:58.939 E/SensorsMultiHal(  378): Dropping 1 events after blockingWrite failed.
+12-25 10:07:03.939 E/SensorsMultiHal(  378): Dropping 1 events after blockingWrite failed.
