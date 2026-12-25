@@ -1,0 +1,168 @@
+run 51751290684
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14215 Dec 25 08:12 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 25 08:28 logcat-crash.txt
+-rw-r--r-- 1 runner runner 4413579 Dec 25 08:12 logcat.txt
+-rw-r--r-- 1 runner runner   25445 Dec 25 08:09 screenshot-10s.png
+-rw-r--r-- 1 runner runner   49286 Dec 25 08:12 screenshot-180s.png
+-rw-r--r-- 1 runner runner   25917 Dec 25 08:10 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 08:26 screenshot-final.png
+-rw-r--r-- 1 runner runner   15875 Dec 25 08:30 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Sending adb public key [QAAAAOvy97092m077p28cXG6Joa0lBjYL6PdmsoOK5B+Wem5Gble0GxytHHDUHV29b8RI3X/2Rzlpq9nGbawInu4RCcoSp6TM2750XlDJas76NOrO4ywAarz412sQ1XhIJZXB2np2VwU9tzq/Tybs1jNnQQs2Sh2KirezQz48jAj8qapEwYd0oDUHlpn+PfXkDg+uxegO/F3ovbs7dRFHu1RwB2U929dgxlk8EfSF39jajm/KRuyfUVwVCMReb8cDkTc87J68lWGQaASbuSuT+1jguk8l4t9vZO5Z/PurOqlhFrXbf9GdbRAqnVGEFEUcFzr4t04ORvY5Yf+FJYfv94gfxoNjIje6T2U3LlHk2pbTyVl4fXx2s27qllqbcixbfYcz+DMJga70+1hq+sCQgASdxizjQZ8/SKdSedF02YIrJLuFj0Yt7OkIc7O7uD7/5r+Zl+I4NzxVasIuHxP9YszlFxg2VsA2/2SZgxdN+qg6EavLzAkj/cwo6ZwbYEwyl/twqupwfgFTnmiGDoOL8Wvsy+owiHlmxcGvyMKfki8j9BzSoZBh5/5rFOuAyx1xctyQEP8fwdZKXaZRPcFM8gc3QUIg61GL2INLeiGTfuEwsbTE0z721fVRjwEthW7eSArG7G55XSKXhGoXnuk421EarukxUe92eXCvA/Zx18ipsySam+KowEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAOvy97092m077p28cXG6Joa0lBjYL6PdmsoOK5B+Wem5Gble0GxytHHDUHV29b8RI3X/2Rzlpq9nGbawInu4RCcoSp6TM2750XlDJas76NOrO4ywAarz412sQ1XhIJZXB2np2VwU9tzq/Tybs1jNnQQs2Sh2KirezQz48jAj8qapEwYd0oDUHlpn+PfXkDg+uxegO/F3ovbs7dRFHu1RwB2U929dgxlk8EfSF39jajm/KRuyfUVwVCMReb8cDkTc87J68lWGQaASbuSuT+1jguk8l4t9vZO5Z/PurOqlhFrXbf9GdbRAqnVGEFEUcFzr4t04ORvY5Yf+FJYfv94gfxoNjIje6T2U3LlHk2pbTyVl4fXx2s27qllqbcixbfYcz+DMJga70+1hq+sCQgASdxizjQZ8/SKdSedF02YIrJLuFj0Yt7OkIc7O7uD7/5r+Zl+I4NzxVasIuHxP9YszlFxg2VsA2/2SZgxdN+qg6EavLzAkj/cwo6ZwbYEwyl/twqupwfgFTnmiGDoOL8Wvsy+owiHlmxcGvyMKfki8j9BzSoZBh5/5rFOuAyx1xctyQEP8fwdZKXaZRPcFM8gc3QUIg61GL2INLeiGTfuEwsbTE0z721fVRjwEthW7eSArG7G55XSKXhGoXnuk421EarukxUe92eXCvA/Zx18ipsySam+KowEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f36e2201000 as it is in the protected range from 0x7f3622200000 to 0x7f36e2400000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3079/jwks/c6325703-8cce-469e-943c-444807ea8d78/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3079/jwks/c6325703-8cce-469e-943c-444807ea8d78 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3079.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 33801 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+ERROR        | bad color buffer handle 94
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+--- logcat tail ---
+12-25 08:12:57.595 I/AiAiEcho( 1767): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-25 08:12:57.596 I/AiAiEcho( 1767): Predicting[0]: 
+12-25 08:12:57.596 I/AiAiEcho( 1767): EchoTargets: 
+12-25 08:12:57.596 I/AiAiEcho( 1767): Filtered by AiAi flag check: 
+12-25 08:12:57.596 I/AiAiEcho( 1767): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-25 08:12:57.597 I/AiAiEcho( 1767): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-25 08:12:57.634 I/OpenGLRenderer(  894): Davey! duration=1033ms; Flags=0, FrameTimelineVsyncId=7675, IntendedVsync=161481633690, Vsync=161481633690, InputEventId=0, HandleInputStart=161481820772, AnimationStart=161481821413, PerformTraversalsStart=161486140523, DrawStart=161492160766, FrameDeadline=279031628988, FrameInterval=161481816395, FrameStartTime=16666666, SyncQueued=161492226154, SyncStart=278986056644, IssueDrawCommandsStart=279038884507, SwapBuffers=279859440438, FrameCompleted=280008805309, DequeueBufferDuration=2905, QueueBufferDuration=192727, GpuCompleted=280008805309, SwapBuffersCompleted=279990552263, DisplayPresentTime=0, CommandSubmissionCompleted=279859440438, 
+12-25 08:12:57.640 I/GRIDLOCK02( 3185):   phase post 121930ms
+12-25 08:12:57.640 I/GRIDLOCK02( 3185): warm k=1 show=282ms rest=121932ms total=122214ms
+12-25 08:12:57.659 I/AiAiEcho( 1767): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-25 08:12:57.660 W/PageIndicator(  894): Total number of pages invalid: 0. Assuming 1 page.
+12-25 08:12:57.660 W/PageIndicator(  894): Total number of pages invalid: 0. Assuming 1 page.
+12-25 08:12:57.670 I/GRIDLOCK02( 3185): warm 25%
+12-25 08:12:57.670 I/GRIDLOCK02( 3185): pumped
+12-25 08:12:57.695 I/GRIDLOCK02( 3185): built
+12-25 08:12:57.720 I/ConfigUpdateInstallReceiver(  544): Installation successful
+12-25 08:12:57.725 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-25 08:12:57.727 D/EGL_emulation( 3185): app_time_stats: avg=122020.11ms min=122020.11ms max=122020.11ms count=1
+12-25 08:12:57.731 I/GRIDLOCK02( 3185): swapped
+12-25 08:12:57.733 I/GRIDLOCK02( 3185):   frame lights=1
+12-25 08:12:57.735 I/GRIDLOCK02( 3185):   scene-info defN=0 insts=4 fades=2
+12-25 08:12:57.735 I/GRIDLOCK02( 3185):   phase env 2ms
+12-25 08:12:57.736 I/GRIDLOCK02( 3185):   scene-info mirror=0 lit=1
+12-25 08:12:57.740 I/GRIDLOCK02( 3185):   phase cull 6ms
+12-25 08:12:57.740 W/emuglGLESv2_enc( 3185): error cap: 0x864f is invalid
+12-25 08:12:57.740 E/emuglGLESv2_enc( 3185): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glEnable:5076 GL error 0x500 condition [!GLESv2Validation::allowedEnable(ctx->majorVersion(), ctx->minorVersion(), what)]
+12-25 08:12:57.740 D/eglCodecCommon( 3185): checkFramebufferCompleteness: depth attachment not complete: 0x8cd6
+12-25 08:12:57.740 E/emuglGLESv2_enc( 3185): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawElements:1479 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 08:12:57.740 D/eglCodecCommon( 3185): checkFramebufferCompleteness: depth attachment not complete: 0x8cd6
+12-25 08:12:57.740 E/emuglGLESv2_enc( 3185): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawElements:1479 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 08:12:57.740 D/eglCodecCommon( 3185): checkFramebufferCompleteness: depth attachment not complete: 0x8cd6
+12-25 08:12:57.740 E/emuglGLESv2_enc( 3185): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawElementsInstanced:4767 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 08:12:57.740 D/eglCodecCommon( 3185): checkFramebufferCompleteness: depth attachment not complete: 0x8cd6
+12-25 08:12:57.740 E/emuglGLESv2_enc( 3185): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawElements:1479 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 08:12:57.740 D/eglCodecCommon( 3185): checkFramebufferCompleteness: depth attachment not complete: 0x8cd6
+12-25 08:12:57.740 E/emuglGLESv2_enc( 3185): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawElementsInstanced:4767 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 08:12:57.740 D/eglCodecCommon( 3185): checkFramebufferCompleteness: depth attachment not complete: 0x8cd6
+12-25 08:12:57.740 E/emuglGLESv2_enc( 3185): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawElements:1479 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 08:12:57.740 D/eglCodecCommon( 3185): checkFramebufferCompleteness: depth attachment not complete: 0x8cd6
+12-25 08:12:57.740 E/emuglGLESv2_enc( 3185): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawElementsInstanced:4767 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 08:12:57.740 W/emuglGLESv2_enc( 3185): error cap: 0x864f is invalid
+12-25 08:12:57.740 E/emuglGLESv2_enc( 3185): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDisable:5094 GL error 0x500 condition [!GLESv2Validation::allowedEnable(ctx->majorVersion(), ctx->minorVersion(), what)]
+12-25 08:12:57.740 I/GRIDLOCK02( 3185):   phase shadow 7ms
+12-25 08:12:57.745 I/GRIDLOCK02( 3185):   phase mirror 12ms
+12-25 08:12:57.773 I/NamespaceManager( 4464): Package com.android.refreshratecontrol name not found! Using module version.
+12-25 08:12:57.774 I/NamespaceManager( 4464): Package com.google.oslo name not found! Using module version.
+12-25 08:12:57.774 I/NamespaceManager( 4464): Package com.android.media name not found! Using module version.
+12-25 08:12:57.774 I/NamespaceManager( 4464): Package com.android.media.swcodec name not found! Using module version.
+12-25 08:12:57.774 I/NamespaceManager( 4464): Package com.android.neuralnetworks name not found! Using module version.
+12-25 08:12:57.774 I/NamespaceManager( 4464): Package com.android.media name not found! Using module version.
+12-25 08:12:57.778 I/NamespaceManager( 4464): Package 1 name not found! Using module version.
+12-25 08:12:57.778 I/NamespaceManager( 4464): Package rkpd name not found! Using module version.
+12-25 08:12:57.778 I/NamespaceManager( 4464): Package android.companion name not found! Using module version.
+12-25 08:12:57.778 I/NamespaceManager( 4464): Package com.google.android.aicore name not found! Using module version.
+12-25 08:12:57.778 I/NamespaceManager( 4464): Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-25 08:12:57.778 I/NamespaceManager( 4464): Package com.google.android.audioproxy name not found! Using module version.
+12-25 08:12:57.779 I/NamespaceManager( 4464): Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-25 08:12:57.779 I/NamespaceManager( 4464): Package com.google.android.apps.safetycore name not found! Using module version.
+12-25 08:12:57.779 I/NamespaceManager( 4464): Package com.google.android.crashrecovery name not found! Using module version.
+12-25 08:12:57.779 I/NamespaceManager( 4464): Package com.google.android.profiling name not found! Using module version.
+12-25 08:12:57.779 I/NamespaceManager( 4464): Package com.google.android.bt name not found! Using module version.
+12-25 08:12:57.779 I/NamespaceManager( 4464): Package com.google.android.nfcservices name not found! Using module version.
+12-25 08:12:57.779 I/NamespaceManager( 4464): Package com.google.android.webapp name not found! Using module version.
+12-25 08:12:57.779 I/NamespaceManager( 4464): Package com.google.android.telephonycore name not found! Using module version.
+12-25 08:12:57.779 I/NamespaceManager( 4464): Package com.google.android.uprobestats name not found! Using module version.
+12-25 08:12:57.779 I/NamespaceManager( 4464): Package com.google.android.profiling name not found! Using module version.
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): Update for unknown DeviceConfig package com.google.android.gms.auth_cryptauth [CONTEXT service_id=204 ]
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): bwix: No package exists for config package: com.google.android.gms.auth_cryptauth
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 08:12:57.788 W/PhenotypeConfigurationU( 4464): 	at java.lang.Thread.run(Thread.java:1012)
+12-25 08:12:57.800 V/DownloadManager( 2172): Deleting /data/data/com.android.providers.downloads/cache/en.fb.metadata via provider delete
