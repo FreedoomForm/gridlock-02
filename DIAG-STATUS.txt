@@ -1,0 +1,168 @@
+run 51841806168
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14247 Dec 25 20:26 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 25 20:43 logcat-crash.txt
+-rw-r--r-- 1 runner runner 4075138 Dec 25 20:26 logcat.txt
+-rw-r--r-- 1 runner runner   25917 Dec 25 20:24 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 20:29 screenshot-180s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 20:26 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 25 20:41 screenshot-final.png
+-rw-r--r-- 1 runner runner   15753 Dec 25 20:45 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Sending adb public key [QAAAADUPXkHj9PJXXen7kNC/byAgbEwxZes6EPg7ocooiwvhiQWeL4e9bAq+DKlLw/sLNMEfAH3Ogu/d+0Cvo7l1YvPuVX3mz7sYI6/sUfjp+fYAuQS35C7c1izq2vNu2tnZa90F7zZRopICfyG+1UkPLTJtrgGoBLmc+OPnpFaZ7KzLaVqgtKHP9o4A56LcRGAI/VXYD1hLkaKa9drckM5MAw+GbO9mnLyba87zgvWjUqe4ELqSEXGarURdEOcyHCwD2chM/EGMVDzmUI244lDeZ5r/BNL6ZMiq9YIl3xsGA5O4NTuSJtm+PWYtROgvdXe90zQdPW2f8OsrkCiDyUwMlT0o1SiuVlbnj+jQdcQHc9O7HeZxXe12d/4PmH3TrBe07Nvi7GCd0wNTVvBoML56KdnkBenUT49V+RDFLsLW/jGWGmX7jAzwiv2/Ha+WbTOwkmoRYWrKnFCLN4TwXDaKxQBShTt1ZCq/ZIGqs+WUpvj0lp68WKhB+7TIr8CT4wt9+Srs7ZU4CRfoEGEOFuxb6o7mk4lRKT411b6JyoSga+xEr2nabjI36OwqPAqzs7HzGfnNiN4wbAQ4jOzSiT38/uTyL/QVRLeR1VyVKUSVFqZ8yMHZOf6HfWcgUAp3rFiHUgRI6ruE7fUtpcFxVeRsVP8JcVasTMCRCsoQxox/6j3WnMPJhgEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAADUPXkHj9PJXXen7kNC/byAgbEwxZes6EPg7ocooiwvhiQWeL4e9bAq+DKlLw/sLNMEfAH3Ogu/d+0Cvo7l1YvPuVX3mz7sYI6/sUfjp+fYAuQS35C7c1izq2vNu2tnZa90F7zZRopICfyG+1UkPLTJtrgGoBLmc+OPnpFaZ7KzLaVqgtKHP9o4A56LcRGAI/VXYD1hLkaKa9drckM5MAw+GbO9mnLyba87zgvWjUqe4ELqSEXGarURdEOcyHCwD2chM/EGMVDzmUI244lDeZ5r/BNL6ZMiq9YIl3xsGA5O4NTuSJtm+PWYtROgvdXe90zQdPW2f8OsrkCiDyUwMlT0o1SiuVlbnj+jQdcQHc9O7HeZxXe12d/4PmH3TrBe07Nvi7GCd0wNTVvBoML56KdnkBenUT49V+RDFLsLW/jGWGmX7jAzwiv2/Ha+WbTOwkmoRYWrKnFCLN4TwXDaKxQBShTt1ZCq/ZIGqs+WUpvj0lp68WKhB+7TIr8CT4wt9+Srs7ZU4CRfoEGEOFuxb6o7mk4lRKT411b6JyoSga+xEr2nabjI36OwqPAqzs7HzGfnNiN4wbAQ4jOzSiT38/uTyL/QVRLeR1VyVKUSVFqZ8yMHZOf6HfWcgUAp3rFiHUgRI6ruE7fUtpcFxVeRsVP8JcVasTMCRCsoQxox/6j3WnMPJhgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f1ed7001000 as it is in the protected range from 0x7f1e17000000 to 0x7f1ed7200000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3196/jwks/e16f8ae4-d8df-44cb-83a7-cd6151b94edd/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3196/jwks/e16f8ae4-d8df-44cb-83a7-cd6151b94edd for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3196.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+qemu-system-x86_64-headless: warning: I/O thread spun for 1000 iterations
+INFO         | Boot completed in 31362 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+glTexImage2D: got err pre :( 0x506 internal 0x8058 format 0x1908 type 0x1401
+--- logcat tail ---
+12-25 20:26:37.092 I/Choreographer(  901): Skipped 2221 frames!  The application may be doing too much work on its main thread.
+12-25 20:26:37.096 D/StatusBarIconController(  901): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-25 20:26:37.098 D/StatusBarIconController(  901): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-25 20:26:37.102 D/ControlsListingControllerImpl(  901): ServiceConfig reloaded, count: 0
+12-25 20:26:37.109 D/StatusBarIconController(  901): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-25 20:26:37.110 D/StatusBarIconController(  901): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-25 20:26:37.110 D/StatusBarIconController(  901): ignoring old pipeline callback because the new wifi icon is enabled
+12-25 20:26:37.110 D/StatusBarIconController(  901): ignoring old pipeline callback because the new wifi icon is enabled
+12-25 20:26:37.121 I/AiAiEcho( 1740): Predicting[0]: 
+12-25 20:26:37.121 I/AiAiEcho( 1740): EchoTargets: 
+12-25 20:26:37.121 I/AiAiEcho( 1740): Filtered by AiAi flag check: 
+12-25 20:26:37.121 I/AiAiEcho( 1740): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-25 20:26:37.122 I/AiAiEcho( 1740): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-25 20:26:37.123 W/PageIndicator(  901): Total number of pages invalid: 0. Assuming 1 page.
+12-25 20:26:37.291 W/InputManager-JNI(  546): Input channel object '772918 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-25 20:26:37.346 I/GRIDLOCK02( 3427):   phase scene 57432ms
+12-25 20:26:37.346 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.346 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.346 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.346 I/GRIDLOCK02( 3427):   phase postz 57432ms
+12-25 20:26:37.413 W/WindowOnBackDispatcher( 1180): OnBackInvokedCallback is not enabled for the application.
+12-25 20:26:37.413 W/WindowOnBackDispatcher( 1180): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-25 20:26:37.440 I/GRIDLOCK02( 3427):   phase meter 57526ms
+12-25 20:26:37.440 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.440 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.440 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.440 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.440 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.440 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.441 I/GRIDLOCK02( 3427):   phase ao 57527ms
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.441 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.441 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.441 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.441 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.441 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.441 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.441 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.441 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferAttachmentCompleteness: tex not color renderable. format: 0x0 type 0x0 maj min 3 0 floatext 1 hfloatext 1
+12-25 20:26:37.441 D/eglCodecCommon( 3427): checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-25 20:26:37.441 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawArrays:1450 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.443 I/GRIDLOCK02( 3427):   phase bloom 57529ms
+12-25 20:26:37.444 I/OpenGLRenderer(  901): Davey! duration=56323ms; Flags=0, FrameTimelineVsyncId=7579, IntendedVsync=108225941628, Vsync=108225941628, InputEventId=0, HandleInputStart=108226110107, AnimationStart=108226110947, PerformTraversalsStart=108226111117, DrawStart=108226473502, FrameDeadline=108242608294, FrameInterval=108226105660, FrameStartTime=16666666, SyncQueued=108226565500, SyncStart=108226585456, IssueDrawCommandsStart=108226624151, SwapBuffers=164526963522, FrameCompleted=164549522831, DequeueBufferDuration=5923, QueueBufferDuration=180530, GpuCompleted=164549522831, SwapBuffersCompleted=164536248562, DisplayPresentTime=0, CommandSubmissionCompleted=164526963522, 
+12-25 20:26:37.485 I/GRIDLOCK02( 3427):   phase post 57571ms
+12-25 20:26:37.486 I/GRIDLOCK02( 3427): warm k=1 show=160ms rest=57576ms total=57736ms
+12-25 20:26:37.491 I/GRIDLOCK02( 3427): warm 25%
+12-25 20:26:37.491 I/GRIDLOCK02( 3427): pumped
+12-25 20:26:37.509 I/GRIDLOCK02( 3427): built
+12-25 20:26:37.531 D/EGL_emulation( 3427): app_time_stats: avg=57621.39ms min=57621.39ms max=57621.39ms count=1
+12-25 20:26:37.531 I/GRIDLOCK02( 3427): swapped
+12-25 20:26:37.540 I/GRIDLOCK02( 3427):   frame lights=1
+12-25 20:26:37.540 I/GRIDLOCK02( 3427):   scene-info defN=0 insts=4 fades=2
+12-25 20:26:37.546 I/GRIDLOCK02( 3427):   phase env 6ms
+12-25 20:26:37.547 I/GRIDLOCK02( 3427):   scene-info mirror=0 lit=1
+12-25 20:26:37.551 I/hwservicemanager(  153): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-25 20:26:37.551 I/Gralloc4( 6345): mapper 4.x is not supported
+12-25 20:26:37.551 I/GRIDLOCK02( 3427):   phase cull 11ms
+12-25 20:26:37.552 W/emuglGLESv2_enc( 3427): error cap: 0x864f is invalid
+12-25 20:26:37.552 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glEnable:5076 GL error 0x500 condition [!GLESv2Validation::allowedEnable(ctx->majorVersion(), ctx->minorVersion(), what)]
+12-25 20:26:37.552 D/eglCodecCommon( 3427): checkFramebufferCompleteness: depth attachment not complete: 0x8cd6
+12-25 20:26:37.552 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawElements:1479 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.552 D/eglCodecCommon( 3427): checkFramebufferCompleteness: depth attachment not complete: 0x8cd6
+12-25 20:26:37.552 E/emuglGLESv2_enc( 3427): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDrawElements:1479 GL error 0x506 condition [ctx->m_state->checkFramebufferCompleteness(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE]
+12-25 20:26:37.802 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
