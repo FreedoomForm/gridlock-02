@@ -98,6 +98,10 @@ aaudio_result_t AAudioStream_requestStop(AAudioStream *);
 // so early init code can leave milestones in progress.log (the on-screen
 // crash report reads that file back on the next launch).
 static void gridlockProgress(const char *msg);
+// Where progress.log and crash.log live.  android_main points this at the
+// app's internalDataPath before the first call; the default keeps old
+// builds' path for anything that runs even earlier.
+static std::string gridlockLogDir = "/sdcard/Android/data/com.gridlock02/files";
 #endif
 #include <cmath>
 #include <condition_variable>
@@ -74273,6 +74277,9 @@ struct Game {
   void init(const std::function<void(float)> &show = [](float) {}) {
     ink.init();
     R.makeNoise();
+#ifdef __ANDROID__
+    gridlockProgress("noise ok");  // next line is the first loading draw
+#endif
     show(.1f);
     R.init(show);
     ui.init();
@@ -75276,7 +75283,8 @@ std::string gridlock_android_files_dir() { return g_android_files_dir; }
 #include <csignal>
 #include <cstring>
 static void gridlockCrashHandler(int sig, siginfo_t *info, void *) {
-  const char *path = "/sdcard/Android/data/com.gridlock02/files/crash.log";
+  std::string pathS = gridlockLogDir + "/crash.log";
+  const char *path = pathS.c_str();
   int fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0644);
   if (fd >= 0) {
     char buf[256];
@@ -75297,9 +75305,8 @@ static void gridlockInstallCrashHandler() {
 }
 static void gridlockProgress(const char *msg) {
   __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "%s", msg);
-  const char *path = "/sdcard/Android/data/com.gridlock02/files/progress.log";
-  mkdir("/sdcard/Android/data/com.gridlock02", 0777);  // the Java side creates these lazily;
-  mkdir("/sdcard/Android/data/com.gridlock02/files", 0777);  // native code runs way before it
+  std::string pathS = gridlockLogDir + "/progress.log";
+  const char *path = pathS.c_str();
   int fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0644);
   if (fd >= 0) { (void)!write(fd, msg, std::strlen(msg)); (void)!write(fd, "\n", 1); close(fd); }
 }
@@ -75389,17 +75396,21 @@ struct AndroidWindow {
   void loading(float k) {
     if (surf == EGL_NO_SURFACE) return;
     pumpBootEvents();  // may rebuild the surface (resume) or set windowLost
+    gridlockProgress("pumped");
     if (windowLost || paused) return;
     if (bootMode) {
       char buf[48];
       std::snprintf(buf, sizeof buf, "LOADING %d%%", (int)(k * 100));
       buildTextScreen(std::string("GRIDLOCK 02\n\n") + buf);
+      gridlockProgress("built");
       drawDebug();
       eglSwapBuffers(dpy, surf);
+      gridlockProgress("swapped");
       return;
     }
     front.loading(k, 0, pw, ph);
     eglSwapBuffers(dpy, surf);
+    gridlockProgress("swapped");
   }
   static std::string readTail(const char *path, size_t maxBytes) {
     FILE *f = fopen(path, "rb");
@@ -75418,8 +75429,10 @@ struct AndroidWindow {
   // reads the previous run's logs, decides whether it ended badly, then
   // truncates both files so this run starts with a clean progress trail.
   void capturePreviousRun() {
-    const char *crashPath = "/sdcard/Android/data/com.gridlock02/files/crash.log";
-    const char *progPath = "/sdcard/Android/data/com.gridlock02/files/progress.log";
+    std::string crashPathS = gridlockLogDir + "/crash.log";
+    std::string progPathS = gridlockLogDir + "/progress.log";
+    const char *crashPath = crashPathS.c_str();
+    const char *progPath = progPathS.c_str();
     prevCrash = readTail(crashPath, 1200);
     prevProg = readTail(progPath, 2400);
     // readTail keeps the file's trailing newline; strip it before taking
@@ -75546,8 +75559,8 @@ struct AndroidWindow {
     glBindVertexArray(0);
   }
   void clearDebugLogs() {
-    remove("/sdcard/Android/data/com.gridlock02/files/crash.log");
-    remove("/sdcard/Android/data/com.gridlock02/files/progress.log");
+    remove((gridlockLogDir + "/crash.log").c_str());
+    remove((gridlockLogDir + "/progress.log").c_str());
     if (debugTex) { glDeleteTextures(1, &debugTex); debugTex = 0; }
     if (debugProg) { glDeleteProgram(debugProg); debugProg = 0; }
     if (debugVao) { glDeleteVertexArrays(1, &debugVao); debugVao = 0; }
@@ -75658,12 +75671,16 @@ struct AndroidWindow {
   // hang frozen in every crash report.  Only main-loop commands are
   // handled; input stays queued (a touch must not reach a half-built game).
   void pumpBootEvents() {
+    int pumped = 0;
     for (;;) {
       int fd = -1, events = 0;
       android_poll_source *source = nullptr;
       int id = ALooper_pollOnce(0, &fd, &events, (void **)&source);
       if (id < 0) return;  // nothing pending
-      if (!source || !source->process) continue;
+      // The glue always hands back a non-null source (cmdPollSource /
+      // inputPollSource); anything else would re-poll a ready fd forever,
+      // and a flood of commands must not spin here either.
+      if (!source || !source->process || ++pumped > 64) return;
       if (source->id != 1) return;  // LOOPER_ID_MAIN = 1; leave input queued
       source->process(app, source);
     }
@@ -75808,12 +75825,21 @@ struct AndroidWindow {
 static AndroidWindow androidWindow;
 
 extern "C" void android_main(android_app *app) {
+  // Private app storage first: /sdcard/Android/data is served by FUSE and a
+  // FUSE stall froze progress.log mid-write (the report cut at
+  // "game.init...", right before the next milestone would land).
+  // internalDataPath is the same directory getFilesDir() returns - plain
+  // app storage, no FUSE.
+  if (app->activity->internalDataPath && *app->activity->internalDataPath)
+    gridlockLogDir = app->activity->internalDataPath;
   gridlockInstallCrashHandler();
   androidWindow.capturePreviousRun();  // before any progress.log write
   // Hold the screen on: a loader that outlives the screen timeout kept
   // swapping into a queue nothing drained - the hang behind every
   // "LOADING NN%" report.  A game keeps the display on anyway.
-  ANativeActivity_setWindowFlags(app->activity, 0x00000080 /* AWINDOW_FLAG_KEEP_SCREEN_ON */, 0);
+  // mask must equal flags: Window.setFlags(flags, 0) changes nothing.
+  ANativeActivity_setWindowFlags(app->activity, 0x00000080 /* AWINDOW_FLAG_KEEP_SCREEN_ON */,
+                                 0x00000080 /* mask = flags: add the flag */);
   gridlockProgress("android_main entered");
   androidWindow.run(app);
   gridlockProgress("android_main exited");
