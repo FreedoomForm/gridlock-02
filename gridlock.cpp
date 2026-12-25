@@ -75343,7 +75343,6 @@ struct AndroidWindow {
   // hunting for a hidden folder. Built only from the CPU rasterizer + one
   // trivial shader, so it works even if the game code itself is broken.
   bool debugMode = false;
-  bool bootMode = false;
   bool es3Ok = false;  // false only when falling back to ES 2.0 for diagnostics
   GLuint debugTex = 0, debugProg = 0, debugVao = 0;
   // Snapshot of the PREVIOUS run's logs, taken in capturePreviousRun()
@@ -75414,16 +75413,10 @@ struct AndroidWindow {
     pumpBootEvents();  // may rebuild the surface (resume) or set windowLost
     gridlockProgress("pumped");
     if (windowLost || paused) return;
-    if (bootMode) {
-      char buf[48];
-      std::snprintf(buf, sizeof buf, "LOADING %d%%", (int)(k * 100));
-      buildTextScreen(std::string("GRIDLOCK 02\n\n") + buf);
-      gridlockProgress("built");
-      drawDebug();
-      eglSwapBuffers(dpy, surf);
-      gridlockProgress("swapped");
-      return;
-    }
+    // The ink-based loading screen - prettier, and cheaper per callback
+    // (a small vertex buffer and one cached atlas, no 1 MB texture upload).
+    // The boot text screen only shows before ink exists (the pre-init frame).
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
     front.loading(k, 0, pw, ph);
     eglSwapBuffers(dpy, surf);
     gridlockProgress("swapped");
@@ -75460,8 +75453,10 @@ struct AndroidWindow {
     size_t lastNl = prevProg.rfind('\n');
     lastLine = prevProg.substr(lastNl == std::string::npos ? 0 : lastNl + 1);
     while (!lastLine.empty() && (lastLine.back() == '\n' || lastLine.back() == '\r')) lastLine.pop_back();
-    // Fresh install (both empty) or a clean exit -> no report.
-    prevValid = !prevCrash.empty() || (!prevProg.empty() && lastLine != "android_main exited");
+    // Only an actual crash earns the report screen: a clean exit, a
+    // force-quit or a run that died without a crash trail must not re-show
+    // one on the next launch.
+    prevValid = !prevCrash.empty();
     remove(crashPath);
     int fd = open(progPath, O_WRONLY | O_CREAT | O_TRUNC, 0644);
     if (fd >= 0) close(fd);
@@ -75667,8 +75662,22 @@ struct AndroidWindow {
     float x = AMotionEvent_getX(ev, idx), y = AMotionEvent_getY(ev, idx);
     if (game.mode == Game::TITLE || game.mode == Game::PAUSE) {
       front.point(x / pw, y / ph);
-      if (type == AMOTION_EVENT_ACTION_DOWN) front.press = true;
-      if (type == AMOTION_EVENT_ACTION_UP) { front.click = front.press; front.press = false; }
+      // A tap registers as a click on release, even if the matching press
+      // never arrived (an event dropped while the renderer was busy) - a
+      // missed DOWN must not turn a menu tap into a no-op.
+      if (type == AMOTION_EVENT_ACTION_DOWN || type == AMOTION_EVENT_ACTION_POINTER_DOWN) front.press = true;
+      if (type == AMOTION_EVENT_ACTION_UP || type == AMOTION_EVENT_ACTION_POINTER_UP) {
+        front.click = true;
+        front.press = false;
+      }
+      if (type == AMOTION_EVENT_ACTION_CANCEL) front.press = false;
+      if (type != AMOTION_EVENT_ACTION_MOVE) {
+        __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "menu tap %s x=%.0f y=%.0f",
+                            type == AMOTION_EVENT_ACTION_UP || type == AMOTION_EVENT_ACTION_POINTER_UP
+                                ? "up"
+                                : type == AMOTION_EVENT_ACTION_CANCEL ? "cancel" : "down",
+                            x, y);
+      }
       return;
     }
     int act = type == AMOTION_EVENT_ACTION_DOWN || type == AMOTION_EVENT_ACTION_POINTER_DOWN ? 0
@@ -75717,13 +75726,11 @@ struct AndroidWindow {
           }
           else {
             initDone = true;
-            bootMode = true;
             buildTextScreen("GRIDLOCK 02\n\nLOADING...");
             drawDebug();
             eglSwapBuffers(dpy, surf);
             gridlockProgress("makeSurface ok, initGame...");
             initGame();
-            bootMode = false;
             gridlockProgress("initGame done");
           }
         }
@@ -75784,7 +75791,7 @@ struct AndroidWindow {
     surf = EGL_NO_SURFACE;
     ctx = EGL_NO_CONTEXT;
     ready = paused = initDone = false;
-    debugMode = bootMode = false;
+    debugMode = false;
     es3Ok = false;
     debugTex = debugProg = debugVao = 0;
     pw = ph = 1;
@@ -75818,13 +75825,11 @@ struct AndroidWindow {
           }
           else {
             initDone = true;
-            bootMode = true;
             buildTextScreen("GRIDLOCK 02\n\nLOADING...");
             drawDebug();
             eglSwapBuffers(dpy, surf);
             gridlockProgress("makeSurface ok (retry), initGame...");
             initGame();
-            bootMode = false;
             gridlockProgress("initGame done");
           }
         }
