@@ -140,7 +140,7 @@ static inline void enableDepthClamp() {
   if (glHasExt("GL_EXT_depth_clamp")) glEnable(GL_DEPTH_CLAMP);
 }
 static inline void disableDepthClamp() {
-  if (glHasExt("GL_EXT_depth_clamp")) disableDepthClamp();
+  if (glHasExt("GL_EXT_depth_clamp")) glDisable(GL_DEPTH_CLAMP);
 }
 #else
 static inline void setAniso(GLenum target, float v) {
