@@ -1489,7 +1489,7 @@ static GLuint compileStage(GLenum t, const char *name, const char *src, bool com
 #ifdef __ANDROID__
     __android_log_print(ANDROID_LOG_ERROR, "GRIDLOCK02", "shader %s failed: %s", name, log);
     {  // keep a copy the user can find without adb
-      const std::string d = gridlock_android_files_dir();
+      const std::string d = gridlockLogDir;  // private storage; g_android_files_dir stays empty (it gates saves)
       if (!d.empty()) {
         FILE *f = fopen((d + "/shader_error.log").c_str(), "a");
         if (f) { fprintf(f, "shader %s failed:\n%s\n\n", name, log); fclose(f); }
@@ -1520,7 +1520,7 @@ static Prog makeProg(const char *name, const char *vs, const char *fs, const std
     glGetProgramInfoLog(p.id, sizeof log, nullptr, log);
 #ifdef __ANDROID__
     __android_log_print(ANDROID_LOG_ERROR, "GRIDLOCK02", "link %s failed: %s", name, log);
-    { const std::string d = gridlock_android_files_dir();
+    { const std::string d = gridlockLogDir;  // private storage, see compileStage
       if (!d.empty()) { FILE *f = fopen((d + "/shader_error.log").c_str(), "a");
         if (f) { fprintf(f, "link %s failed:\n%s\n\n", name, log); fclose(f); } } }
     p.id = 0;
@@ -69986,7 +69986,13 @@ struct Ink {
   }
   void init() {
     bake();
+#ifdef __ANDROID__
+    gridlockProgress("bake done");
+#endif
     prog = makeProg("ink", VS_INK, FS_INK, "", false, false);
+#ifdef __ANDROID__
+    gridlockProgress("ink prog done");
+#endif
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
     glBindVertexArray(vao);
