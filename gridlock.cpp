@@ -70402,7 +70402,7 @@ static const KeySheet &keySheet(int g) {
       {"REPLAY",
        IC_TAPE,
        {{"REPLAY", "New angles"}, {"BACK", "Back"}, {"MUS", "Music on / off"}},
-       {{"TAPE", {{"REPLAY", "New camera angles"}, {"BACK", "Back to the game"}, {"MUS", "Music on / off"}}}}};
+       {{"TAPE", {{"REPLAY", "New camera angles"}, {"BACK", "Back to the game"}, {"MUS", "Music on / off"}}}}}};
   return S[g];
 }
 
