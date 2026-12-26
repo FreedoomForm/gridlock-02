@@ -75652,14 +75652,16 @@ struct AndroidWindow {
     }
     const int32_t action = AMotionEvent_getAction(ev);
     const int32_t type = action & AMOTION_EVENT_ACTION_MASK;
-    const int32_t idx = (action & AMOTION_EVENT_ACTION_POINTER_INDEX_MASK) >> AMOTION_EVENT_ACTION_POINTER_INDEX_SHIFT;
-    const size_t n = AMotionEvent_getPointerCount(ev);
+    const int32_t actionIdx = (action & AMOTION_EVENT_ACTION_POINTER_INDEX_MASK) >> AMOTION_EVENT_ACTION_POINTER_INDEX_SHIFT;
+    const size_t n = (size_t)AMotionEvent_getPointerCount(ev);
     if (n == 0) return;
-    int id = idx;
-    if (type == AMOTION_EVENT_ACTION_DOWN || type == AMOTION_EVENT_ACTION_POINTER_DOWN) {
-      if (id < 0) id = AMotionEvent_getPointerId(ev, 0);
-    }
-    float x = AMotionEvent_getX(ev, idx), y = AMotionEvent_getY(ev, idx);
+    // For POINTER_DOWN/POINTER_UP the index carried in the action bits is
+    // the data slot of that pointer; every other action names the primary
+    // pointer.  A bad index must never reach the coordinate accessors.
+    int pidx = (type == AMOTION_EVENT_ACTION_POINTER_DOWN || type == AMOTION_EVENT_ACTION_POINTER_UP) ? actionIdx : 0;
+    if (pidx < 0 || pidx >= (int)n) pidx = 0;
+    const int id = AMotionEvent_getPointerId(ev, pidx);
+    float x = AMotionEvent_getX(ev, pidx), y = AMotionEvent_getY(ev, pidx);
     if (game.mode == Game::TITLE || game.mode == Game::PAUSE) {
       front.point(x / pw, y / ph);
       // A tap registers as a click on release, even if the matching press
@@ -75687,7 +75689,13 @@ struct AndroidWindow {
     touchUI.event(act, id, x / pw * ink.W, y / ph * ink.H);
   }
   void onInput(AInputEvent *ev) {
-    if (AInputEvent_getType(ev) == AINPUT_SOURCE_TOUCHSCREEN) onMotion(ev);
+    // AInputEvent_getType returns the event kind (AINPUT_EVENT_TYPE_MOTION
+    // for touch); the screen is detected through AInputEvent_getSource.
+    // Comparing the type against AINPUT_SOURCE_TOUCHSCREEN never matched,
+    // so every touch was dropped silently.
+    if (AInputEvent_getType(ev) == AINPUT_EVENT_TYPE_MOTION &&
+        AInputEvent_getSource(ev) == AINPUT_SOURCE_TOUCHSCREEN)
+      onMotion(ev);
   }
   // Drain lifecycle commands that queued up while initGame() blocked the
   // glue thread.  Without this a TERM_WINDOW (user switched away, display
@@ -75726,9 +75734,6 @@ struct AndroidWindow {
           }
           else {
             initDone = true;
-            buildTextScreen("GRIDLOCK 02\n\nLOADING...");
-            drawDebug();
-            eglSwapBuffers(dpy, surf);
             gridlockProgress("makeSurface ok, initGame...");
             initGame();
             gridlockProgress("initGame done");
@@ -75825,9 +75830,6 @@ struct AndroidWindow {
           }
           else {
             initDone = true;
-            buildTextScreen("GRIDLOCK 02\n\nLOADING...");
-            drawDebug();
-            eglSwapBuffers(dpy, surf);
             gridlockProgress("makeSurface ok (retry), initGame...");
             initGame();
             gridlockProgress("initGame done");
