@@ -2311,6 +2311,7 @@ struct Renderer {
   vec3 lastEye{1e9f, 0, 0};
   float lastHour = -9, lastT = 0;
   GLuint partVao = 0, partVb = 0, uiVao = 0, uiVb = 0;
+  bool hdrMips = true;  // mipmaps on the hdr target are allowed only where the driver supports them
   vec3 sun{0, 1, 0}, sunCol, shSun{0, 0, 0};
   float exposure = .94f, scale = 1;
   std::vector<Puddle> pud;
@@ -2477,7 +2478,7 @@ struct Renderer {
       glGenTextures(1, &t);
       glBindTexture(GL_TEXTURE_2D_ARRAY, t);
       #ifdef __ANDROID__
-      glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT24, SM, SM, n, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT_24_8, nullptr);
+      glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT24, SM, SM, n, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, nullptr);
 #else
       glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT32F, SM, SM, n, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
 #endif
@@ -2862,6 +2863,21 @@ struct Renderer {
     glBindFramebuffer(GL_FRAMEBUFFER, t.fb);
     t.tex = makeTex(w, h, fmt, GL_RGBA, GL_FLOAT, nullptr);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, t.tex, 0);
+    // Some ES 3.0 drivers do not render 16F colour attachments (they need an
+    // EXT_color_buffer_float / half_float extension). Rather than leaving an
+    // incomplete framebuffer - which draws nothing at all - fall back to the
+    // one format every ES 3.0 device renders: RGBA8. The post passes just
+    // sample the texture, so they still run; the image loses its float range.
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+      glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, 0, 0);
+      glDeleteTextures(1, &t.tex);
+      t.tex = makeTex(w, h, GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+      glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, t.tex, 0);
+#ifdef __ANDROID__
+      __android_log_print(ANDROID_LOG_WARNING, "GRIDLOCK02",
+                          "makeTarget fell back to RGBA8 (requested fmt=0x%x)", (unsigned)fmt);
+#endif
+    }
     if (dep) {
       t.depth = makeTex(w, h, GL_DEPTH_COMPONENT32F, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr, false);
       glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, t.depth, 0);
@@ -2895,6 +2911,10 @@ struct Renderer {
     // plus an ordinary depth texture the post passes sample directly.
     glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA16F, w, h);
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, msCol);
+    // 16F colour needs an extension some devices lack; fall back to an RGBA8
+    // colour renderbuffer rather than leave the main screen incomplete.
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+      glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, w, h);
     msDep = makeTex(w, h, GL_DEPTH_COMPONENT32F, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr, false);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, msDep, 0);
     __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "msFb status=0x%x (8cd5=complete) %dx%d",
@@ -2912,9 +2932,21 @@ struct Renderer {
     for (auto &b : bloom) freeTarget(b);
     int hw = std::max(1, w / 2), hh = std::max(1, h / 2);
     hdr = makeTarget(w, h, GL_RGBA16F, false);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 5);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-    glGenerateMipmap(GL_TEXTURE_2D);
+    // Mipmaps on float colour attachments need EXT_texture_filter_minmax;
+    // on Android without it, keep LINEAR and skip the generation.
+#ifdef __ANDROID__
+    hdrMips = glHasExt("GL_EXT_texture_filter_minmax");
+#else
+    hdrMips = true;
+#endif
+    if (hdrMips) {
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 5);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+      glGenerateMipmap(GL_TEXTURE_2D);
+    } else {
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    }
     airT = makeTarget(std::max(1, w / 2), std::max(1, h / 2), GL_R11F_G11F_B10F, false);
     if (!eyeT.fb) eyeT = makeTarget(1, 1, GL_RGBA16F, false), lastHour = -9;
     refl = makeTarget(hw, hh, GL_RGBA16F, true);
@@ -3493,7 +3525,7 @@ struct Renderer {
     glDepthFunc(GL_LEQUAL);
     glEnable(GL_POLYGON_OFFSET_FILL);
     glPolygonOffset(1.6f, 2.f);
-    glEnable(GL_DEPTH_CLAMP);
+    enableDepthClamp();
     glViewport(0, 0, SM, SM);
     tex(TU_SHADOW, GL_TEXTURE_2D_ARRAY, 0);
     if (lit)
@@ -3527,7 +3559,7 @@ struct Renderer {
       cast(fr.rainM, true, nullptr, .6f);
     }  // what shelters the ground from the rain
     glDisable(GL_POLYGON_OFFSET_FILL);
-    glDisable(GL_DEPTH_CLAMP);
+    disableDepthClamp();
     tex(TU_SHADOW, GL_TEXTURE_2D_ARRAY, smTex);
     tex(TU_E, GL_TEXTURE_2D, roofTex);
     ph("shadow");
@@ -3707,7 +3739,8 @@ struct Renderer {
     };
     if (raining || ((river || fr.envA.x > .05f) && !lite)) {  // wet streets, open water and, after dark, polished asphalt mirror what is on the screen
       tex(TU_A, GL_TEXTURE_2D, hdr.tex);
-      glGenerateMipmap(GL_TEXTURE_2D);
+      // Only generate mipmaps where the driver supports them (see resize()).
+      if (hdrMips) glGenerateMipmap(GL_TEXTURE_2D);
       full(ssrT);
       common(ssr, v.eye, (float)ssrT.w, (float)ssrT.h);
       ssr.m("uVP", VP);
@@ -73220,18 +73253,22 @@ struct TouchUI {
     btns.clear();
     auto add = [&](const char *label, Key k, float x, float y, float r = 34) { btns.push_back({label, k, x, y, r, false, -1}); };
     const float W = ink.W;
-    add("II", K_PAUSE, W - 46, 118, 26);
-    add("CAM", K_CAM, W - 46, 182, 26);
+    // A compact cluster of small circles along the right edge, below the
+    // weapon/HUD corner; the help sheet and music live in the pause menu
+    // now, so the screen carries fewer buttons.
+    add("II", K_PAUSE, W - 40, 282, 20);
+    add("CAM", K_CAM, W - 40, 322, 20);
     if (tapeMode) {
       for (auto &b : btns)
         for (auto &k : keep)
           if (k.key == b.key) { b.down = k.down; b.ptr = k.ptr; }
       return;
     }
-    add("MAP", K_METHOD, W - 46, 246, 26);
-    add("REPLAY", K_REPLAY, W - 46, 312, 26);
-    add("?", K_HELP, W - 46, 376, 26);
-    add("MUS", K_MUSIC, W - 46, 436, 26);
+    add("MAP", K_METHOD, W - 40, 352, 20);
+    add("REPLAY", K_REPLAY, W - 40, 392, 20);
+    // The mic lives in the bottom-left corner: a plain tap, as in the
+    // reference layout.
+    add("MUTE", K_MUSIC, 44, ink.H - 46, 26);
     if (hero.mode == PM_FOOT) {
       add("AIM", K_AIM, W - 495, 430, 32);
       add("FIRE", K_FIRE, W - 495, 563, 36);
@@ -73401,6 +73438,18 @@ struct TouchUI {
       }
       return;
     }
+    // ---- the top-left status pill: clock and weather, as in the reference
+    // layout. The mic lives on the bottom-left corner as a tap.
+    ink.shade(12, 9, 196, 44, 18, 7, Ink::C(0x141319, .55f));
+    int m = (int)(fmodf(gEnv.hour + 24, 24.f) * 60), hh = m / 60 % 12;
+    std::string clk = fmt("%d:%02d", hh ? hh : 12, m % 60);
+    ink.text(FN_DIN, 18, 28, 26, Ink::C(Ink::PAPER, .95f), clk, -1);
+    if (gEnv.rain > .1f)
+      ink.icon(IC_RAIN, 158, 30, 17, Ink::C(0x9fc3ff, .95f));
+    else if (gEnv.night() > .5f)
+      ink.icon(IC_MOON, 158, 30, 17, Ink::C(0xf0e6c8, .88f));
+    else
+      ink.icon(IC_SUN, 158, 30, 17, Ink::C(0xfbb51c, .95f));
     auto stick = [&](vec2 base, vec2 knob, float r, bool active) {
       ink.disc(base.x, base.y, r, Ink::C(0x15141b, active ? .58f : .42f), 2, Ink::C(Ink::PAPER, .82f));
       ink.ring(base.x, base.y, r * .9f, 1.6f, Ink::C(Ink::PAPER, .35f));
@@ -73409,7 +73458,10 @@ struct TouchUI {
     };
     if (e == DUAL || e == STICK_PAD || e == AUTO) {
       stick(leftBase, leftPtr >= 0 ? leftKnob : leftBase, 110, leftPtr >= 0);
-      if (e == DUAL) stick(rightBase, lookPtr >= 0 ? rightKnob : rightBase, 100, lookPtr >= 0);
+      if (e == DUAL) {
+        const vec2 rbase{W - 200, 480};
+        stick(rbase, lookPtr >= 0 && lookIsStick ? rightKnob : rbase, 100, lookPtr >= 0);
+      }
     } else if (e == DRAG && leftPtr >= 0) {
       stick(leftBase, leftKnob, 110, true);
     }
