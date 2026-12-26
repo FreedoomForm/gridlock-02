@@ -2371,21 +2371,38 @@ struct Renderer {
       done(fam[f]);
       show(.1f + .05f * (f + 1));
     }
+    // The bar used to freeze at 40% for the whole rest of the renderer init
+    // (two dozen shader compiles and the big textures) - a phone dies of
+    // boredom on a static bar. Tick the bar through .40 -> .54 steadily.
+    std::chrono::steady_clock::time_point step_t = std::chrono::steady_clock::now();
+    auto step = [&](float k) {
+      auto nowT = std::chrono::steady_clock::now();
+      if (std::chrono::duration_cast<std::chrono::milliseconds>(nowT - step_t).count() >= 120) {
+        step_t = nowT;
+        show(k);
+      }
+    };
+    step(.405f);
     mark("depth");
     depth = makeProg("depth", VS_SCENE, "void main(){}", "", false, false);
     done("depth");
+    step(.415f);
     mark("depth cut-out");
     depthCut = makeProg("depth cut-out", VS_SCENE, FS_DEPTH, std::string("#define CUTDEPTH\n") + LEAF_GLSL, false, false);
     done("depth cut-out");
+    step(.425f);
     mark("sky");
     sky = makeProg("sky", VS_FULL, FS_SKY);
     done("sky");
+    step(.435f);
     mark("particles");
     part = makeProg("particles", VS_PART, FS_PART, "", true);
     done("particles");
+    step(.445f);
     mark("rain");
     rainP = makeProg("rain", VS_RAIN, FS_RAIN, "", true);
     done("rain");
+    step(.455f);
 #ifdef __ANDROID__
     // ES 3.00 has no sampler2DMS (multisample textures are ES 3.1): the depth
     // resolve and post passes sample the ordinary single-sample depth texture.
@@ -2396,49 +2413,64 @@ struct Renderer {
     mark("depth resolve");
     linz = makeProg("depth resolve", VS_FULL, FS_LINZ, depthDefs);
     done("depth resolve");
+    step(.462f);
     mark("reflections");
     ssr = makeProg("reflections", VS_FULL, FS_SSR);
     done("reflections");
+    step(.468f);
     mark("reflection mix");
     ssrMix = makeProg("reflection mix", VS_FULL, FS_SSRMIX);
     done("reflection mix");
+    step(.475f);
     mark("air light");
     air = makeProg("air light", VS_FULL, FS_AIR);
     done("air light");
+    step(.481f);
     mark("copy");
     copy = makeProg("copy", VS_FULL, FS_COPY);
     done("copy");
+    step(.488f);
     mark("exposure meter");
     meter = makeProg("exposure meter", VS_FULL, FS_METER);
     done("exposure meter");
+    step(.494f);
     mark("ao");
     ao = makeProg("ao", VS_FULL, FS_AO);
     done("ao");
+    step(.500f);
     mark("blur");
     blur = makeProg("blur", VS_FULL, FS_BLUR);
     done("blur");
+    step(.506f);
     mark("down");
     down = makeProg("down", VS_FULL, FS_DOWN);
     done("down");
+    step(.511f);
     mark("up");
     up = makeProg("up", VS_FULL, FS_UP);
     done("up");
+    step(.516f);
     mark("post");
     post = makeProg("post", VS_FULL, FS_POST, depthDefs);
     done("post");
+    step(.521f);
     mark("ui");
     ui = makeProg("ui", VS_UI, FS_UI, "", false, false);
     done("ui");
+    step(.525f);
     glGenVertexArrays(1, &emptyVao);
     mark("wear texture");
     makeWear();
     done("wear texture");
+    step(.528f);
     mark("wave texture");
     makeWaves();
     done("wave texture");
+    step(.531f);
     mark("leaf texture");
     makeLeaves();
     done("leaf texture");
+    step(.534f);
     glGenBuffers(1, &ubo);
     glGenBuffers(1, &ivb);
     auto depthArray = [&](GLuint &t, GLuint *fb, int n, bool cmp) {
@@ -2501,6 +2533,7 @@ struct Renderer {
     glVertexAttribPointer(1, 2, GL_FLOAT, 0, 32, (void *)8);
     glEnableVertexAttribArray(2);
     glVertexAttribPointer(2, 4, GL_FLOAT, 0, 32, (void *)16);
+    step(.54f);
   }
   void makeNoise() {  // R,G: tiling fbm   B: fine grain   A: fbm for cracks
     const int N = 512;
@@ -74332,12 +74365,13 @@ struct Game {
     W.stream({-33, 0, -1}, {0, 0, 0}, true);
     show(.75f);
     cars.init();
-    show(.85f);
+    show(.83f);
     bikeArt.init();
     helmetArt.init();
-    show(.9f);
+    show(.88f);
     life.init();
     traffic.init();
+    show(.90f);
     police.init();
     missions.init();
     show(.95f);
@@ -74370,7 +74404,7 @@ struct Game {
 #ifdef __ANDROID__
       auto wt0 = std::chrono::steady_clock::now();
 #endif
-      show((k + 1.f) / (2 * FM_N));
+      show((k + 1.f) / iters);
 #ifdef __ANDROID__
       auto wt1 = std::chrono::steady_clock::now();
 #endif
