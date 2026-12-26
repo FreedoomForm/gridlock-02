@@ -68,9 +68,14 @@ theorem newLineCount_le (s : List Char) : newLineCount s ≤ s.length := by
   induction s with
   | nil => decide
   | cons c cs ih =>
+    have hlen : (c :: cs).length = cs.length + 1 := rfl
+    rw [hlen]
     simp only [newLineCount]
-    have h : (if c = '\n' then 1 else 0) ≤ 1 := by simp
-    omega
+    by_cases h : c == '\n' = true
+    · simp only [h]
+      omega
+    · simp only [h]
+      omega
 
 /-- structural recursion on the Nat fuel; decrements z by 3 while the loop
     condition still holds, matching the C++ logo auto-fit loop
