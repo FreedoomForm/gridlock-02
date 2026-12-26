@@ -9,6 +9,8 @@
 #include <vector>
 #include <iostream>
 #include <cassert>
+#include <fstream>
+#include <sstream>
 
 static int gFailures = 0;
 static int gChecks = 0;
@@ -189,6 +191,30 @@ static void testRoadStrip() {
 }
 
 
+
+// ---- faithful-source meta-check -----------------------------------------------------------
+// Confirms that the ports above (and lean4/GridlockLogic.lean) still match the
+// real game source: the exact source strings we mirrored must literally appear
+// in gridlock.cpp, so drift between the ports and the game cannot hide silently.
+static void testFaithfulSource() {
+  std::ifstream in("gridlock.cpp");
+  if (!in.is_open()) {
+    std::cout << "SKIP: faithful-source check (run from repo root for gridlock.cpp)\n";
+    return;
+  }
+  std::stringstream ss; ss << in.rdbuf();
+  const std::string src = ss.str();
+  check(src.find("k < .55f") != std::string::npos, "faithful: loading band 0.55 present");
+  check(src.find("k < .76f") != std::string::npos, "faithful: loading band 0.76 present");
+  check(src.find("k < .92f") != std::string::npos, "faithful: loading band 0.92 present");
+  check(src.find("MIXING PAINT") != std::string::npos, "faithful: MIXING PAINT present");
+  check(src.find("POURING ASPHALT") != std::string::npos, "faithful: POURING ASPHALT present");
+  check(src.find("WAXING CARS") != std::string::npos, "faithful: WAXING CARS present");
+  check(src.find("WAKING EVERYBODY UP") != std::string::npos, "faithful: wake-up band present");
+  check(src.find("while (z > 20.f && need(z) > room) z -= 3.f") != std::string::npos,
+        "faithful: logo auto-fit (floor 20, step 3) present");
+}
+
 int main() {
   testLastLines();
   testStatus();
@@ -197,6 +223,7 @@ int main() {
   testMapping();
   testStrip();
   testRoadStrip();
+  testFaithfulSource();
   std::cout << "checks: " << gChecks << "  failures: " << gFailures << "\n";
   return gFailures ? 1 : 0;
 }
