@@ -38,10 +38,15 @@ theorem stage_mid (k : Nat) (h0 : 550 ≤ k) (h1 : k < 760) : stagePerMille k = 
   simp [stagePerMille, h0, h1]
 
 theorem stage_mid2 (k : Nat) (h0 : 760 ≤ k) (h1 : k < 920) : stagePerMille k = 2 := by
-  simp [stagePerMille, h0, h1]
+  have h5 : ¬ k < 550 := by omega
+  have h7 : ¬ k < 760 := by omega
+  simp [stagePerMille, h5, h7, h1]
 
 theorem stage_high (k : Nat) (h : 920 ≤ k) : stagePerMille k = 3 := by
-  simp [stagePerMille, h]
+  have h5 : ¬ k < 550 := by omega
+  have h7 : ¬ k < 760 := by omega
+  have h9 : ¬ k < 920 := by omega
+  simp [stagePerMille, h5, h7, h9]
 
 /-- the loading stage is always defined (total) and in bounds -/
 theorem stage_le (k : Nat) : stagePerMille k ≤ 3 := by
@@ -57,14 +62,18 @@ theorem stage_le (k : Nat) : stagePerMille k ≤ 3 := by
 
 def newLineCount : List Char → Nat
   | [] => 0
-  | c :: cs => (if c == '\n' then 1 else 0) + newLineCount cs
+  | c :: cs => (if c = '\n' then 1 else 0) + newLineCount cs
 
 theorem newLineCount_le (s : List Char) : newLineCount s ≤ s.length := by
   induction s with
   | nil => decide
   | cons c cs ih =>
-    simp [newLineCount]
-    omega
+    simp only [newLineCount, List.length_cons]
+    by_cases h : c = '\n'
+    · simp [h]
+      omega
+    · simp [h]
+      omega
 
 /-- structural recursion on the Nat fuel; decrements z by 3 while the loop
     condition still holds, matching the C++ logo auto-fit loop
@@ -76,15 +85,14 @@ def fitAux (z room : Int) : Nat → Int
 /-- the fit loop never increases the size it is editing, for any fuel -/
 theorem fitAux_le (z room : Int) (t : Nat) : fitAux z room t ≤ z := by
   induction t generalizing z room with
-  | zero => rfl
+  | zero => simp [fitAux]
   | succ t ih =>
+    unfold fitAux
     by_cases h : 20 < z ∧ 6 * z > room
-    · unfold fitAux
-      simp only [h, if_true]
+    · simp only [h]
       have := ih (z - 3) room
       omega
-    · unfold fitAux
-      simp only [h, if_neg]
-      exact le_refl z
+    · simp only [h]
+      simp
 
 end Gridlock

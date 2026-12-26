@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   lean:
@@ -35,20 +35,58 @@ jobs:
           curl -fL -o /tmp/lean.tar.zst \
             https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
           echo "downloaded $(stat -c%s /tmp/lean.tar.zst) bytes"
+          ls -lh /tmp/lean.tar.zst
 
       - name: Extract Lean
         run: |
           set -e
           mkdir -p /opt/lean
           tar -xf /tmp/lean.tar.zst -C /opt/lean
-          echo "lean binary:"; find /opt/lean -maxdepth 5 -name lean -type f | head -5
+          echo "extracted into /opt/lean:"
+          ls -la /opt/lean | head -20
+          echo "lean binary candidates:"
+          find /opt/lean -maxdepth 5 -name 'lean' -type f -print
+          find /opt/lean -maxdepth 5 -name 'lean4' -type f -print | head -5
 
       - name: Verify logic (lean4/GridlockLogic.lean)
+        id: verify
+        continue-on-error: true
         run: |
-          set -e
-          LEAN=$(find /opt/lean -maxdepth 5 -name lean -type f | head -1)
-          echo "using lean: $LEAN"
-          "$LEAN" --version
-          cd lean4
-          "$LEAN" GridlockLogic.lean
-          echo "LEAN VERIFICATION PASSED"
+          set +e
+          LEAN=$(find /opt/lean -maxdepth 5 -name 'lean' -type f 2>/dev/null | head -1)
+          [ -z "$LEAN" ] && LEAN=$(find /opt/lean -maxdepth 5 -name 'lean4' -type f 2>/dev/null | head -1)
+          {
+            echo "LEAN=$LEAN"
+            if [ -z "$LEAN" ]; then echo "NO LEAN BINARY FOUND"; else
+              "$LEAN" --version 2>&1
+              echo "--- running lean ---"
+              cd lean4
+              "$LEAN" GridlockLogic.lean 2>&1
+              echo "lean exit: $?"
+            fi
+          } > /tmp/LEAN-VERIFY.txt 2>&1
+          cat /tmp/LEAN-VERIFY.txt
+          if grep -q "NO LEAN BINARY FOUND" /tmp/LEAN-VERIFY.txt; then exit 1; fi
+          grep -q "lean exit: 0" /tmp/LEAN-VERIFY.txt && exit 0
+          exit 1
+
+      - name: Publish Lean log (always, on failure)
+        if: always() && steps.verify.outcome == 'failure'
+        run: |
+          set +e
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git checkout -b ci-lean-$GITHUB_RUN_ID
+          cp /tmp/LEAN-VERIFY.txt LEAN-VERIFY.txt
+          git add LEAN-VERIFY.txt
+          git commit -m "Lean verify log for run $GITHUB_RUN_ID"
+          git push origin ci-lean-$GITHUB_RUN_ID
+          echo "log published"
+
+      - name: Fail if verification failed
+        if: steps.verify.outcome == 'failure'
+        run: exit 1
+
+      - name: Success marker
+        if: steps.verify.outcome == 'success'
+        run: echo "LEAN VERIFICATION PASSED"
