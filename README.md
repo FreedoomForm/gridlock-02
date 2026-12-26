@@ -38,8 +38,9 @@ Tap **BOARD** to grab your skateboard, push with **STICK**, and **JUMP** to olli
 | SPRINT | Sprint, manual or wheelie |
 | MAP | Open the city map |
 | REPLAY | Replay the last trick, stunt or crash |
-| HELP | Show all controls |
 | II | Pause |
+| CAM | Change the camera |
+| MUTE | Music on / off |
 
 The game is touch-first. The full set of pills lives at the foot and edge of
 the screen, and a mode-specific guide — **STICK / JUMP / RIDE / BOARD / FIRE** on foot, **MANUAL / ACT / BOARD / JUMP** on the board, gas and brakes in the cab — is picked automatically. On a Mac, a keyboard and mouse still work as a fallback (`WASD` or arrow keys to move, mouse to look, the same pills on screen); the build you download on Android runs the on-screen controls instead.
