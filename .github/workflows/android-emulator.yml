@@ -102,9 +102,39 @@ jobs:
 
       - name: Build debug APK
         working-directory: android
+        id: build
+        continue-on-error: true
         run: |
-          gradle --no-daemon --stacktrace assembleDebug
-          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          set +e
+          ec=1
+          for i in 1 2 3; do
+            gradle --no-daemon --stacktrace assembleDebug > /tmp/build.log 2>&1 && { ec=0; break; }
+            echo "gradle attempt $i failed; retrying in 20s"; sleep 20
+          done
+          echo "exit=$ec"
+          tail -80 /tmp/build.log
+          find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \; || true
+          exit $ec
+
+      - name: Publish build log to ci-logs branch (always)
+        if: always()
+        run: |
+          set -x
+          cp /tmp/build.log /tmp/CI-BUILD-LOG.txt 2>/dev/null || echo "no build log"
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          WDIR="$(mktemp -d)"
+          git worktree add --detach "$WDIR" HEAD >/dev/null 2>&1 || { echo "worktree failed"; git worktree remove --force "$WDIR" 2>/dev/null; rm -rf "$WDIR"; exit 0; }
+          cp /tmp/CI-BUILD-LOG.txt "$WDIR/CI-BUILD-LOG.txt" 2>/dev/null || true
+          git -C "$WDIR" add -f CI-BUILD-LOG.txt 2>/dev/null || true
+          git -C "$WDIR" commit -m "Build log for run $GITHUB_RUN_ID" || echo "commit skipped"
+          git -C "$WDIR" push origin HEAD:refs/heads/ci-logs-$GITHUB_RUN_ID || echo "push failed"
+          git worktree remove --force "$WDIR" 2>/dev/null || true
+          rm -rf "$WDIR"
+
+      - name: Fail if build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
 
       - name: Create AVD and run emulator
         run: |
