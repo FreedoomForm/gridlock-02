@@ -1,0 +1,19 @@
+run 51955272758
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+ls: cannot access 'screenshot-10s.png': No such file or directory
+ls: cannot access 'screenshot-90s.png': No such file or directory
+ls: cannot access 'screenshot-180s.png': No such file or directory
+ls: cannot access 'screenshot-final.png': No such file or directory
+ls: cannot access 'logcat.txt': No such file or directory
+ls: cannot access 'logcat-crash.txt': No such file or directory
+ls: cannot access 'script-result.txt': No such file or directory
+ls: cannot access 'emulator.log': No such file or directory
+--- avd.log ---
+cat: /tmp/avd.log: No such file or directory
+--- emulator.log tail ---
+tail: cannot open 'emulator.log' for reading: No such file or directory
+--- logcat tail ---
+tail: cannot open 'logcat.txt' for reading: No such file or directory
