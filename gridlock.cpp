@@ -2874,7 +2874,7 @@ struct Renderer {
       t.tex = makeTex(w, h, GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
       glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, t.tex, 0);
 #ifdef __ANDROID__
-      __android_log_print(ANDROID_LOG_WARNING, "GRIDLOCK02",
+      __android_log_print(ANDROID_LOG_WARN, "GRIDLOCK02",
                           "makeTarget fell back to RGBA8 (requested fmt=0x%x)", (unsigned)fmt);
 #endif
     }
