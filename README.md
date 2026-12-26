@@ -9,6 +9,26 @@ New York City, fall 2002. Skate through Hell’s Kitchen, take a cab through Mid
 
 This is the game from Bijan Bowen’s Claude Opus 5.6 test. The entire game lives in [`gridlock.cpp`](gridlock.cpp). It generates the streets, vehicles, people, sound effects and music at startup.
 
+## Run it on Android
+
+The game ships as a native ARM64 Android app. It needs no extra assets: the
+native code is all in `gridlock.cpp`, built into `libgridlock.so` by the
+`android/` Gradle project (NDK + CMake + OpenGL ES 3.0 + AAudio, touch input
+and on-screen controls).
+
+Prebuilt APK (automatic CI build): see the rolling release
+[android-latest](https://github.com/FreedoomForm/gridlock-02/releases/tag/android-latest)
+— download `gridlock-02-android.apk`, then open it on a phone or tablet
+(Android 8.0+, landscape) and install it.
+
+Build it locally (macOS/Linux):
+
+```sh
+cd android
+gradle assembleDebug
+# APK: app/build/outputs/apk/debug/app-debug.apk
+```
+
 ## Run it on macOS
 
 You’ll need Apple’s Command Line Tools. If you don’t have them, run `xcode-select --install` in Terminal first.
