@@ -1,0 +1,168 @@
+run 51899740763
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   14019 Dec 26 05:09 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 26 05:27 logcat-crash.txt
+-rw-r--r-- 1 runner runner 5259710 Dec 26 05:14 logcat.txt
+-rw-r--r-- 1 runner runner   93283 Dec 26 05:09 screenshot-10s.png
+-rw-r--r-- 1 runner runner   95670 Dec 26 05:13 screenshot-180s.png
+-rw-r--r-- 1 runner runner   95752 Dec 26 05:11 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 26 05:25 screenshot-final.png
+-rw-r--r-- 1 runner runner   16063 Dec 26 05:29 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAJkTVFxXbx43uhh9lNMIpBQSgo2Bblir3DMn+A6tbQSEaYE/MPndrhU9SrNpZ75mViXZmLRb+2eRvygZHqVHhutxpUFpqn8RCQr5FfezMAUw7mSijJXNdfxpKm7eZcI+gEDwwa1vPDW77rFMeCL4LAM8hDyCPgPLe/i6TkjrqeNfBPasG8OSJQVKxakcD83qTiErnlB7UJe/uX3VrlPnqDx31a1aOWRhHrCE4bJyd2xEWpiiO5DB1A4OhYH5ffwo4k5eqlUc5qqHs+9qB8fIYK4B+3UmNVhc9amtWjKrWfh1OCnjqQQ0hTW00CDiLt1+ygmfrxEiOn9gybDlnCjMa7xQFy/SRKZMeLPBbe61J48CgaXTnW+01RgRJtTTPeMe/iwAb2/E3mazI2hGGU1ORWXFX6srLzM2M5d+q0/qLgtFhpOmoTK5vKUP24kgZnklciJLQQuk+9lg/6IawCwgVBNgfThhfRBoJe+MLLUISfeAElozuIR5jSXJ0xDl4W8ugil2xKlKcEeA1HDvs1Ja5DVRuZkKZsr/DwWoDI/7C97uBCfGh85riYi2qskqEYWsRFrdePe1XV7mUjZEu28WxNElSQ4MftYSaFNBtmeKn2+VphXvqPDHU3UvO9wL98DfslMtcd6GDsR3ARhlPSazWO+yNLfMIfEEsFVO5hN1wFGFtxH0LAEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAJkTVFxXbx43uhh9lNMIpBQSgo2Bblir3DMn+A6tbQSEaYE/MPndrhU9SrNpZ75mViXZmLRb+2eRvygZHqVHhutxpUFpqn8RCQr5FfezMAUw7mSijJXNdfxpKm7eZcI+gEDwwa1vPDW77rFMeCL4LAM8hDyCPgPLe/i6TkjrqeNfBPasG8OSJQVKxakcD83qTiErnlB7UJe/uX3VrlPnqDx31a1aOWRhHrCE4bJyd2xEWpiiO5DB1A4OhYH5ffwo4k5eqlUc5qqHs+9qB8fIYK4B+3UmNVhc9amtWjKrWfh1OCnjqQQ0hTW00CDiLt1+ygmfrxEiOn9gybDlnCjMa7xQFy/SRKZMeLPBbe61J48CgaXTnW+01RgRJtTTPeMe/iwAb2/E3mazI2hGGU1ORWXFX6srLzM2M5d+q0/qLgtFhpOmoTK5vKUP24kgZnklciJLQQuk+9lg/6IawCwgVBNgfThhfRBoJe+MLLUISfeAElozuIR5jSXJ0xDl4W8ugil2xKlKcEeA1HDvs1Ja5DVRuZkKZsr/DwWoDI/7C97uBCfGh85riYi2qskqEYWsRFrdePe1XV7mUjZEu28WxNElSQ4MftYSaFNBtmeKn2+VphXvqPDHU3UvO9wL98DfslMtcd6GDsR3ARhlPSazWO+yNLfMIfEEsFVO5hN1wFGFtxH0LAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fd35e601000 as it is in the protected range from 0x7fd29e600000 to 0x7fd35e800000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3079/jwks/769ae3f7-a8cb-4b8f-855d-ca0e77859f9b/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3079/jwks/769ae3f7-a8cb-4b8f-855d-ca0e77859f9b for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3079.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 32217 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+glTexImage2D: got err pre :( 0x506 internal 0x81a6 format 0x1902 type 0x1405
+--- logcat tail ---
+12-26 05:14:06.390 E/GmsClientSupervisor( 1778): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 05:14:06.390 E/GmsClientSupervisor( 1778): 	at android.os.Looper.loop(Looper.java:294)
+12-26 05:14:06.390 E/GmsClientSupervisor( 1778): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-26 05:14:06.390 E/GmsClientSupervisor( 1778): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 05:14:06.390 E/GmsClientSupervisor( 1778): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-26 05:14:06.390 E/GmsClientSupervisor( 1778): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-26 05:14:06.586 W/GmsUrlRequestImpl( 5864): Content-Type header is overwritten.
+12-26 05:14:06.632 I/resolv  (  359): GetAddrInfoHandler::run: {100 786532 100 983140 10124 0}
+12-26 05:14:06.649 I/resolv  (  359): res_nmkquery: (QUERY, IN, AAAA)
+12-26 05:14:06.650 I/resolv  (  359): resolv_cache_lookup: FOUND IN CACHE entry=0x7d0ce2995150
+12-26 05:14:06.650 I/resolv  (  359): doQuery: rcode=0, ancount=8, return value=264
+12-26 05:14:06.673 I/resolv  (  359): res_nmkquery: (QUERY, IN, A)
+12-26 05:14:06.679 I/resolv  (  359): resolv_cache_lookup: FOUND IN CACHE entry=0x7d0cf29943d0
+12-26 05:14:06.679 I/resolv  (  359): doQuery: rcode=0, ancount=8, return value=168
+12-26 05:14:06.682 D/TrafficStats( 5864): tagSocket(163) with statsTag=0x401, statsUid=10124
+12-26 05:14:06.791 W/GLSUser ( 5864): [AppCertManager] Exception while requesting key: 
+12-26 05:14:06.791 W/GLSUser ( 5864): java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at java.lang.Thread.run(Thread.java:1012)
+12-26 05:14:06.791 W/GLSUser ( 5864): Caused by: avvw: Parse Proto Exception.
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	... 6 more
+12-26 05:14:06.791 W/GLSUser ( 5864): Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-26 05:14:06.791 W/GLSUser ( 5864): 	... 9 more
+12-26 05:14:06.791 W/.gms.persistent( 5864): Long monitor contention with owner highpool[9] (6331) at boolean oub.b()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):89) waiters=0 in boolean oub.b() for 54.634s
+12-26 05:14:07.277 E/GmsClientSupervisor( 1778): Timeout waiting for ServiceConnection callback com.google.android.gms.auth.account.data.service.START
+12-26 05:14:07.277 E/GmsClientSupervisor( 1778): java.lang.Exception
+12-26 05:14:07.277 E/GmsClientSupervisor( 1778): 	at com.google.android.gms.common.internal.ai.handleMessage(PG:4)
+12-26 05:14:07.277 E/GmsClientSupervisor( 1778): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-26 05:14:07.277 E/GmsClientSupervisor( 1778): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 05:14:07.277 E/GmsClientSupervisor( 1778): 	at android.os.Looper.loop(Looper.java:294)
+12-26 05:14:07.277 E/GmsClientSupervisor( 1778): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-26 05:14:07.277 E/GmsClientSupervisor( 1778): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 05:14:07.277 E/GmsClientSupervisor( 1778): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-26 05:14:07.277 E/GmsClientSupervisor( 1778): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-26 05:14:07.318 D/OomAdjuster(  545): Not killing cached processes
+12-26 05:14:07.323 W/ProcessStats(  545): Tracking association SourceState{5005cfb com.google.android.gms/10124 BFgs #11045} whose proc state 4 is better than process ProcessState{993d6e4 com.google.android.gms.unstable/10124 pkg=com.google.android.gms} proc state 14 (181 skipped)
+12-26 05:14:07.594 D/BoundBrokerSvc( 5864): onUnbind: Intent { act=com.google.android.gms.presencemanager.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-26 05:14:07.644 D/BoundBrokerSvc( 5864): onUnbind: Intent { act=com.google.android.gms.presencemanager.service.INTERNAL_IDENTITY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-26 05:14:08.209 D/WifiNl80211Manager(  545): Scan result ready event
+12-26 05:14:08.209 D/WifiNative(  545): Scan result ready event
+12-26 05:14:08.209 I/wificond(  493): Unexpected empty scan result!
+12-26 05:14:12.532 I/hbox:interactor( 1778): Background young concurrent copying GC freed 36224(2342KB) AllocSpace objects, 7(140KB) LOS objects, 25% free, 7638KB/10188KB, paused 29us,14us total 232.594ms
+12-26 05:14:13.261 W/JobService( 2744): onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+12-26 05:14:13.276 D/OomAdjuster(  545): Not killing cached processes
+12-26 05:14:13.948 F/BUG     (    0): workqueue lockup - pool cpus=3 node=0 flags=0x0 nice=0 stuck for 71s!
+12-26 05:14:13.954 I/        (    0): Showing busy workqueues and worker pools:
+12-26 05:14:13.957 I/workqueue events(    0): flags=0x0
+12-26 05:14:13.961 I/pwq 6   (    0): cpus=3 node=0 flags=0x0 nice=0 active=3/256 refcnt=4
+12-26 05:14:13.961 I/pending (    0): hwsim_virtio_rx_work [mac80211_hwsim], psi_avgs_work, kfree_rcu_monitor
+12-26 05:14:13.961 I/workqueue mm_percpu_wq(    0): flags=0x8
+12-26 05:14:13.978 I/pwq 6   (    0): cpus=3 node=0 flags=0x0 nice=0 active=1/256 refcnt=2
+12-26 05:14:13.978 I/pending (    0): vmstat_update
+12-26 05:14:13.832 I/GnssLocationProvider(  545): WakeLock acquired by handleDownloadPsdsData()
+12-26 05:14:13.840 E/GnssPsdsDownloader(  545): No Long-Term PSDS servers were specified in the GnssConfiguration
