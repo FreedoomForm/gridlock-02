@@ -120,8 +120,8 @@ jobs:
           find app/build/outputs/apk -name '*.apk' -exec ls -lh {} \; || true
           exit $ec
 
-      - name: Publish build log to ci-logs branch (always)
-        if: always()
+      - name: Publish build log to ci-logs branch (failure only)
+        if: failure()
         run: |
           set -x
           cp /tmp/build.log CI-BUILD-LOG.txt 2>/dev/null || echo "no build log"
