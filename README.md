@@ -26,20 +26,22 @@ The game uses macOS frameworks and needs no extra assets or libraries.
 
 ## First ride
 
-Press **G** to grab your skateboard, **W** to push and **Space** to ollie. Land a trick or wreck a car, then hit **Z** to watch the replay.
+Tap **BOARD** to grab your skateboard, push with **STICK**, and **JUMP** to ollie. Land a trick or wreck a car, then tap **REPLAY** to watch the replay.
 
-| Key | Action |
+| Pill | Action |
 | --- | --- |
-| WASD or arrow keys | Move or steer |
-| Mouse | Look around |
-| F | Get in or out of a vehicle |
-| G | Get on or off the skateboard |
-| Space | Jump, ollie, hop or use the handbrake |
-| Shift | Sprint, manual or wheelie |
-| E | Talk, buy something or answer the phone |
-| M | Open the city map |
-| Z | Replay the last trick, stunt or crash |
-| Tab | Show all controls |
-| Esc | Pause |
+| STICK | Move or steer |
+| JUMP | Jump, ollie, hop or use the handbrake |
+| RIDE | Get in or out of a vehicle |
+| BOARD | Get on or off the skateboard |
+| ACT | Talk, buy something or answer the phone |
+| SPRINT | Sprint, manual or wheelie |
+| MAP | Open the city map |
+| REPLAY | Replay the last trick, stunt or crash |
+| HELP | Show all controls |
+| II | Pause |
+
+The game is touch-first. The full set of pills lives at the foot and edge of
+the screen, and a mode-specific guide — **STICK / JUMP / RIDE / BOARD / FIRE** on foot, **MANUAL / ACT / BOARD / JUMP** on the board, gas and brakes in the cab — is picked automatically. On a Mac, a keyboard and mouse still work as a fallback (`WASD` or arrow keys to move, mouse to look, the same pills on screen); the build you download on Android runs the on-screen controls instead.
 
 Progress is saved in `~/Library/Application Support/GRIDLOCK 02/save.txt`.

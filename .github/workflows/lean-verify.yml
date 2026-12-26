@@ -1,0 +1,54 @@
+name: Lean 4 - Verify game logic
+
+on:
+  push:
+    branches: ['*']
+    paths:
+      - 'lean4/**'
+      - '.github/workflows/lean-verify.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lean4/**'
+      - '.github/workflows/lean-verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install zstd
+        run: |
+          set -e
+          sudo apt-get update -q
+          sudo apt-get install -y -q zstd
+
+      - name: Download Lean 4 toolchain
+        run: |
+          set -e
+          curl -fL -o /tmp/lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+          echo "downloaded $(stat -c%s /tmp/lean.tar.zst) bytes"
+
+      - name: Extract Lean
+        run: |
+          set -e
+          mkdir -p /opt/lean
+          tar -xf /tmp/lean.tar.zst -C /opt/lean
+          echo "lean binary:"; find /opt/lean -maxdepth 5 -name lean -type f | head -5
+
+      - name: Verify logic (lean4/GridlockLogic.lean)
+        run: |
+          set -e
+          LEAN=$(find /opt/lean -maxdepth 5 -name lean -type f | head -1)
+          echo "using lean: $LEAN"
+          "$LEAN" --version
+          cd lean4
+          "$LEAN" GridlockLogic.lean
+          echo "LEAN VERIFICATION PASSED"

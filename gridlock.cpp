@@ -63166,7 +63166,7 @@ struct Moments {
     const Moment *m = best();
     cueT += dt;
     if (m && !m->trick && m->id != seen && m->worth > .42f && t - m->t1 > -60 && t - m->t1 < 400) {
-      if (gDash.tipT <= 0 || gDash.tip.empty()) gDash.hint("Z: Replay: " + m->title, 4);
+      if (gDash.tipT <= 0 || gDash.tip.empty()) gDash.hint("REPLAY: " + m->title, 4);
       seen = m->id;
       cueT = 0;
     }
@@ -66074,7 +66074,7 @@ struct Places {
       if (q.price) {
         if (i == buy && (gDash.tipT <= 0 || gDash.tip.compare(0, 7, "That is")))
           gDash.hint(full(q.kind) ? std::string(label(q.kind)) + (q.kind == PU_FOOD ? ": you are not hungry" : ": you are wearing one")
-                                  : fmt("E: %s, $%ld", label(q.kind), q.price),
+                                  : fmt("Tap to buy %s, $%ld", label(q.kind), q.price),
                      .2f);
         if (i == buy && gKeys.act && !full(q.kind) && spend(q.price)) {
           gKeys.act = false;
@@ -66138,7 +66138,7 @@ struct Places {
         if (hero.heat > 0)
           gDash.hint("Not with the police behind you. Your landlady has rules.", .2f);
         else {
-          gDash.hint("E: go upstairs, sleep six hours", .2f);
+          gDash.hint("Sleep upstairs six hours", .2f);
           if (gKeys.act) {
             gKeys.act = false;
             dip([] {
@@ -66160,7 +66160,7 @@ struct Places {
             if ((q.kind == PR_HOTDOG || q.kind == PR_CART) && !q.broken && near2(q.p, hero.p, 2.3f, 1.5f)) near_ = i;
           }
       if (near_ >= 0) {
-        gDash.hint(full(PU_FOOD) ? "Hot dog: you are not hungry" : "E: hot dog, $3. Breakfast, lunch, first aid.", .2f);
+        gDash.hint(full(PU_FOOD) ? "Hot dog: you are not hungry" : "Tap to buy a hot dog, $3. Breakfast, lunch, first aid.", .2f);
         if (gKeys.act && !full(PU_FOOD) && spend(3)) {
           gKeys.act = false;
           take(PU_FOOD);
@@ -66300,7 +66300,7 @@ struct Places {
       earned += d;
       snd.play(SX_CASH, .7f);
       snd.play(SX_CHEER, .8f);
-      gDash.say(fmt("%s  %d/%d", j.name, jumps, JUMP_N), fmt("%.0f ft, %.1f s in the air. $%s. Z: watch it again", flyD * 3.28f, airT, commas(d).c_str()),
+      gDash.say(fmt("%s  %d/%d", j.name, jumps, JUMP_N), fmt("%.0f ft, %.1f s in the air. $%s. Tap REPLAY to watch it again", flyD * 3.28f, airT, commas(d).c_str()),
                 0xffd84a, 4.5f);
       if (jumps == JUMP_N) pay(15000, "Every jump in two states");
     } else
@@ -67588,8 +67588,8 @@ void Missions::script(float dt) {
           cnt = (int)sk8.recent.size();
           num[0] = (float)sk8.score;
         }
-        task("Show Mina a kickflip: SPACE to jump, then J");
-        if (hero.mode != PM_BOARD) task("Press G to get on the board");
+        task("Show Mina a kickflip: JUMP, then tap STICK for a kickflip");
+        if (hero.mode != PM_BOARD) task("Tap RIDE to get on the board");
         static const char *flips[] = {"flip", "Flip", "hove", "mpossible"};
         bool f = false;
         for (auto &n : sk8.cb.names)
@@ -67600,7 +67600,7 @@ void Missions::script(float dt) {
           phone(C_MINA, "He wrote something down! Now something with metal. The blue rail, right in front of you.");
           snd.play(SX_CHEER, .4f);
         }
-        goal({-23.5f, 1, 1.2f}, "Grind the blue rail: roll alongside, hold and release SPACE", 1.2f);
+        goal({-23.5f, 1, 1.2f}, "Grind the blue rail: roll alongside, hold MANUAL and let go", 1.2f);
         if (sk8.st == SK_GRIND || (hero.mode == PM_BIKE && sk8.st == SK_GRIND)) next();
       } else {
         if (fresh) {
@@ -67637,11 +67637,11 @@ void Missions::script(float dt) {
         if (!goons.empty() && near2(guard, hero.p, 9, 3) && num[6] == 0) {
           num[6] = 1;
           police.rouse(goons[0], "Hey! No ticket, no taxi!");
-          hint_("[J] punch, or hold [SHIFT] and run for the cab", 6);
+          hint_("Tap ACT to punch, or SPRINT for the cab", 6);
         }
         if (Vehicle *c = veh(0)) {
           gDash.goal = c->p;
-          if (near2(c->p, hero.p, 7)) gDash.hint("F: get in", .2f);
+          if (near2(c->p, hero.p, 7)) gDash.hint("Tap RIDE to get in", .2f);
         }
         if (aboard(0)) next();
       } else if (st == 2) {
@@ -67791,7 +67791,7 @@ void Missions::script(float dt) {
         need(0, VK_BMX, DEF[3].at + vec3{2.2f, 0, -2.4f}, PI / 2, rgb(0x1a9a4a));
       } else if (st == 1) {
         need(0, VK_BMX, DEF[3].at + vec3{2.2f, 0, -2.4f}, PI / 2, rgb(0x1a9a4a));
-        if (atWheel(0, "Get on the BMX: press F") || (hero.mode == PM_BIKE && driving(VK_BMX))) {
+        if (atWheel(0, "Get on the BMX") || (hero.mode == PM_BIKE && driving(VK_BMX))) {
           num[0] = DROP_T[0];
           next();
         }
@@ -67862,7 +67862,7 @@ void Missions::script(float dt) {
         if (hero.veh < 0 && race.count <= 0) {
           if ((num[1] += dt) > 14) regate();
           atWheel(0, "Back on the bike!");
-          if (hero.mode != PM_RAGDOLL) gDash.hint("F: pick the bike up", .2f);
+          if (hero.mode != PM_RAGDOLL) gDash.hint("Tap RIDE to pick the bike up", .2f);
         } else
           num[1] = 0;
         bool on = hero.veh >= 0;
@@ -67906,7 +67906,7 @@ void Missions::script(float dt) {
         if (atWheel(0, "Get on the red motorcycle")) {
           goal({-300, 2, 961}, "Full throttle up the ramp and over the gap. Do not steer", 2);
           if (hero.p.x < -300 && hero.p.y > 1.6f) next();
-          if (t > 9 && t < 9.02f) hint_("Line up with the boards and hold W all the way to the top");
+          if (t > 9 && t < 9.02f) hint_("Line up with the boards and push GAS all the way to the top");
         }
       } else if (st == 2) {
         if (fresh) {
@@ -67947,8 +67947,8 @@ void Missions::script(float dt) {
           say(C_VIC, "CUT! PRINT IT! Did we get it? DID WE GET IT? Dex, roll the tape!");
           num[4] = (float)(replay.started);
         }
-        noGoal("Press Z: watch the dailies");
-        gDash.hint("Z: play back the stunt", .2f);
+        noGoal("REPLAY: watch the dailies");
+        gDash.hint("REPLAY: play the stunt back", .2f);
         if ((float)replay.started != num[4] && !replay.on)
           next(5);
         else if (t > 25)
@@ -69192,7 +69192,7 @@ void Missions::offers(float dt) {
     if (!free_ || restT > 0) continue;
     if (near2(spot, hero.p, hero.riding() ? 5.f : 1.7f) && len(hero.v) < (hero.riding() ? 1.5f : 6.f)) {
       if (d.phone && m) {
-        gDash.hint("E: answer the phone", .2f);
+        gDash.hint("Tap the phone to answer it", .2f);
         if (!gKeys.act || hero.veh >= 0) continue;
         gKeys.act = false;
       }
@@ -69224,7 +69224,7 @@ void Missions::idle(float dt) {
       gDash.hint(std::string(name) + ": " + need_, .2f);
       return false;
     }
-    gDash.hint("E: " + what, .2f);
+    gDash.hint("Tap it: " + what, .2f);
     if (!gKeys.act) return false;
     gKeys.act = false;
     return true;
@@ -69271,7 +69271,7 @@ void Missions::idle(float dt) {
     }
   if (c && (c->kind == VK_CAB || c->kind == VK_POLICE) && !c->wrecked && restT <= 0) {
     giftT = giftT < 0 ? 0 : giftT + dt;
-    if (giftT < 7) gDash.hint(c->kind == VK_CAB ? "E: start a taxi shift" : "E: answer police calls", .2f);
+    if (giftT < 7) gDash.hint(c->kind == VK_CAB ? "Tap RIDE to start a taxi shift" : "Tap RIDE to answer the call", .2f);
     if (gKeys.act) {
       gKeys.act = false;
       sideBegin(c->kind == VK_CAB ? TAXI : VIGIL);
@@ -69320,7 +69320,7 @@ void Missions::step(float dt) {
     }
     if (owns.size() > 1 && cur < 0 && hero.mode == PM_FOOT && D < 7 && gift.i >= 0) {
       const size_t next = (pick + 1) % owns.size();
-      gDash.hint(fmt("E: swap it for your %s", VEH[owns[next].first].name), .2f);
+      gDash.hint(fmt("Tap RIDE to swap for your %s", VEH[owns[next].first].name), .2f);
       if (gKeys.act) {
         gKeys.act = false;
         snd.play(SX_DOOR);
@@ -69343,7 +69343,7 @@ void Missions::step(float dt) {
   }
   if (failT > 0 && cur < 0 && !hero.dead && !hero.busted) {
     failT -= dt;
-    gDash.hint(save.m == failed ? "T: try again from the last stop" : "T: try again", .2f);
+    gDash.hint(save.m == failed ? "Tap RETRY to try again from the last stop" : "Tap RETRY to try again", .2f);
     if (gKeys.retry) {
       failT = 0;
       begin(failed, true, true);
@@ -70292,6 +70292,16 @@ struct Ink {
     }
     return x - x0 - s * .22f;
   }
+
+  // A touch control: a rounded dark pill with the control's name on it, drawn like one of the on-screen buttons.
+  float pillW(const std::string &s, float p) const { return width(FN_CAPS, p, s) + p * 1.42f; }
+  float pill(float x, float y, const std::string &s, float p = 13, bool hot = false) {
+    float w = pillW(s, p), h = p * 1.58f;
+    shade(x - 1.5f, y - h * .5f + p * .16f, w + 3, h, h * .30f, 4, C(0, .38f));
+    box(x, y - h * .5f, w, h, h * .30f, C(hot ? 0xfbb51c : 0x181620), {0, 0, 0, -1}, 1.5f, C(0xffffff, .72f));
+    text(FN_CAPS, p, x + w * .5f, y, C(hot ? 0x241a02 : 0xefe9dc), s, 0);
+    return w;
+  }
   void plate(float x, float y, float w, float h, float a = .78f, float r = 7) {
     shade(x - 2, y, w + 4, h + 4, r + 2, 7, C(0, .30f * a));
     box(x, y, w, h, r, C(NIGHT, a), C(0x1a1720, a));
@@ -70312,7 +70322,7 @@ static Ink ink;
 // ---- what every key does, by what the player is doing ----
 enum Guide { GU_FOOT, GU_BOARD, GU_BMX, GU_MOTO, GU_CAR, GU_SWIM, GU_TAPE, GU_N };
 struct KeyRow {
-  const char *k, *d;
+  const char *k, *d;  // k: the on-screen control (a pill label), d: what it does
 };
 struct KeyGroup {
   const char *name;
@@ -70326,119 +70336,73 @@ struct KeySheet {
 };  // brief: the strip at the foot of the screen, most important first
 static const KeySheet &keySheet(int g) {
   static const KeyGroup GAME = {"GAME",
-                                {{"M", "City map"},
-                                 {"TAB", "This list"},
-                                 {"P", "Pause, options"},
-                                 {"Z", "Replay"},
-                                 {"C", "Camera"},
-                                 {"B", "Music on / off"},
-                                 {"CMD F", "Full screen"}}},
+                                {{"II", "Pause, options"},
+                                 {"CAM", "Camera"},
+                                 {"MAP", "City map"},
+                                 {"REPLAY", "Replay the last stunt"}}},
                         DIAL = {"GAME",
-                                {{"M", "City map"},
-                                 {"TAB", "This list"},
-                                 {"P", "Pause, options"},
-                                 {"Z", "Replay"},
-                                 {"C", "Camera"},
-                                 {"B", "Next radio station"},
-                                 {"CMD F", "Full screen"}}};
+                                {{"II", "Pause, options"},
+                                 {"CAM", "Camera"},
+                                 {"MAP", "City map"},
+                                 {"REPLAY", "Replay the last trick"}}};
   static const KeySheet S[GU_N] = {
       {"ON FOOT",
        IC_WALK,
-       {{"W A S D", "Move"}, {"SHIFT", "Sprint"}, {"SPACE", "Jump"}, {"F", "Take a ride"}, {"G", "Skateboard"}, {"J", "Punch"}, {"M", "Map"}},
+       {{"STICK", "Move"}, {"JUMP", "Jump"}, {"RIDE", "Take a ride"}, {"BOARD", "Skateboard"}, {"ACT", "Go in, talk"}, {"FIRE", "Punch, fire"}},
        {{"MOVE",
-         {{"W A S D", "Walk"}, {"SHIFT", "Sprint"}, {"SPACE", "Jump, climb, vault"}, {"X", "Crouch, sneak"}, {"MOUSE", "Look around"}, {"V", "Look back"}}},
-        {"RIDES, SHOPS", {{"F", "Get in, steal it"}, {"G", "Drop the skateboard"}, {"E", "Buy, answer, go in"}}},
+         {{"STICK", "Walk"}, {"SPRINT", "Sprint"}, {"JUMP", "Jump, climb, vault"}, {"LOOK", "Look around"}, {"BACK", "Look back"}}},
+        {"RIDES, SHOPS", {{"RIDE", "Get in, steal it"}, {"BOARD", "Drop the skateboard"}, {"ACT", "Buy, answer, go in"}}},
         {"FIGHT",
-         {{"J", "Punch, swing, fire"},
-          {"K", "Kick"},
-          {"Q", "Aim, tap: next target"},
-          {"1 2 3 4", "Fists, bat, pistol, SMG"},
-          {"CLICK", "Left fires, right aims"}}},
+         {{"FIRE", "Punch, swing, fire"},
+          {"AIM", "Aim"}}},
         GAME}},
       {"SKATEBOARD",
        IC_BOARD,
-       {{"W", "Push"}, {"A D", "Steer"}, {"SPACE", "Ollie"}, {"J K L", "Flips"}, {"N M", "Grabs"}, {"SHIFT", "Manual"}, {"G", "Step off"}},
+       {{"STICK", "Push"}, {"JUMP", "Ollie"}, {"MANUAL", "Manual"}, {"ACT", "Grab bumper"}, {"BOARD", "Step off"}},
        {{"RIDE",
-         {{"W", "Push"},
-          {"S", "Brake"},
-          {"A D", "Steer, spin in the air"},
-          {"SPACE", "Hold, let go to ollie"},
-          {"SHIFT", "Hold: manual, W S balance"},
-          {"A D", "Balance on a rail"},
-          {"E", "Grab a car's bumper"}}},
-        {"FLIPS IN THE AIR",
-         {{"J", "Kickflip"},
-          {"K", "Heelflip"},
-          {"L", "Shove-it"},
-          {"U", "360 flip"},
-          {"I", "Hardflip"},
-          {"O", "Impossible"},
-          {"N", "Hold: indy grab"},
-          {"M", "Hold: method grab"}}},
-        {"BOARD", {{"G", "Step off"}, {"F", "Take a ride"}, {"R", "Back to the block"}}},
+         {{"STICK", "Push, steer"},
+          {"JUMP", "Hold, let go: ollie"},
+          {"MANUAL", "Hold: manual"},
+          {"STICK", "Balance on a rail, spin in the air"},
+          {"ACT", "Grab a car's bumper"}}},
+        {"BOARD", {{"BOARD", "Step off"}, {"RIDE", "Take a ride"}, {"BACK", "Back to the block"}}},
         GAME}},
       {"BMX",
        IC_BMX,
-       {{"W", "Pedal"}, {"A D", "Steer"}, {"SPACE", "Hop"}, {"J K L", "Tricks"}, {"SHIFT", "Manual"}, {"F", "Get off"}, {"M", "Map"}},
+       {{"STICK", "Pedal"}, {"JUMP", "Hop"}, {"MANUAL", "Manual"}, {"EXIT", "Get off"}, {"CAM", "Camera"}},
        {{"RIDE",
-         {{"W", "Pedal"},
-          {"S", "Brake"},
-          {"A D", "Steer, spin in the air"},
-          {"SPACE", "Hold, let go: bunny hop"},
-          {"SHIFT", "Manual, W S balance"},
-          {"SPACE", "Hold at a wall: wall ride"},
-          {"A D", "Balance on a rail"}}},
-        {"IN THE AIR",
-         {{"S", "Backflip"},
-          {"W", "Frontflip"},
-          {"J", "Barspin"},
-          {"K", "Tailwhip"},
-          {"L", "Hold: tabletop"},
-          {"U", "Hold: superman"},
-          {"I", "Hold: can-can"},
-          {"O", "Hold: no-hander"},
-          {"N", "Hold: x-up"},
-          {"M", "Hold: no-footer"}}},
-        {"BIKE", {{"F", "Get off"}, {"H", "Bell"}, {"V", "Look back"}}},
-        GAME}},
+         {{"STICK", "Pedal, steer"},
+          {"JUMP", "Hold, let go: bunny hop"},
+          {"MANUAL", "Hold: manual"},
+          {"JUMP", "Hold at a wall: wall ride"},
+          {"STICK", "Balance on a rail, spin in the air"}}},
+        {"BIKE", {{"EXIT", "Get off"}, {"HORN", "Bell"}, {"BACK", "Look back"}}},
+        DIAL}},
       {"MOTORCYCLE",
        IC_MOTO,
-       {{"W", "Gas"}, {"S", "Brake"}, {"A D", "Lean"}, {"SPACE", "Slide"}, {"SHIFT", "Wheelie"}, {"F", "Get off"}, {"B", "Radio"}, {"M", "Map"}},
+       {{"GAS", "Gas"}, {"BRAKE", "Brake"}, {"STEER", "Lean"}, {"HB", "Slide"}, {"EXIT", "Get off"}, {"HORN", "Horn"}, {"CAM", "Camera"}},
        {{"RIDE",
-         {{"W", "Gas"},
-          {"S", "Brake, reverse"},
-          {"A D", "Lean into the bend"},
-          {"SPACE", "Rear brake: slide"},
-          {"W SPACE", "Standing: burnout"},
-          {"SHIFT", "Wheelie, W S balance"},
-          {"S SHIFT", "Stoppie"}}},
-        {"IN THE AIR",
-         {{"S", "Backflip"},
-          {"W", "Frontflip"},
-          {"J", "Hold: heel clicker"},
-          {"K", "Hold: nac-nac"},
-          {"L", "Hold: whip"},
-          {"U", "Hold: superman"},
-          {"I", "Hold: can-can"},
-          {"O", "Hold: no-hander"},
-          {"N", "Hold: cliffhanger"},
-          {"M", "Hold: lazyboy"}}},
-        {"BIKE", {{"F", "Get off"}, {"H", "Horn"}, {"V", "Look back"}}},
+         {{"GAS", "Gas"},
+          {"BRAKE", "Brake, reverse"},
+          {"STEER", "Lean into the bend"},
+          {"HB", "Rear brake: slide"},
+          {"MANUAL", "Wheelie"}}},
+        {"BIKE", {{"EXIT", "Get off"}, {"HORN", "Horn"}, {"BACK", "Look back"}}},
         DIAL}},
       {"CAR",
        IC_CAR,
-       {{"W", "Gas"}, {"S", "Brake"}, {"A D", "Steer"}, {"SPACE", "Handbrake"}, {"F", "Get out"}, {"B", "Radio"}, {"M", "Map"}, {"H", "Horn"}},
-       {{"DRIVE", {{"W", "Gas"}, {"S", "Brake, reverse"}, {"A D", "Steer"}, {"SPACE", "Handbrake"}, {"V", "Look back"}, {"MOUSE", "Look around"}}},
-        {"CAR", {{"F", "Get out, bail at speed"}, {"H", "Horn, siren in a patrol car"}, {"R", "Back on the wheels"}, {"C", "Chase, far, hood view"}}},
+       {{"GAS", "Gas"}, {"BRAKE", "Brake"}, {"STEER", "Steer"}, {"HB", "Handbrake"}, {"EXIT", "Get out"}, {"HORN", "Horn"}, {"CAM", "Camera"}},
+       {{"DRIVE", {{"GAS", "Gas"}, {"BRAKE", "Brake, reverse"}, {"STEER", "Steer"}, {"HB", "Handbrake"}, {"LOOK", "Look around"}}},
+        {"CAR", {{"EXIT", "Get out, bail at speed"}, {"HORN", "Horn, siren in a patrol car"}, {"BACK", "Back on the wheels"}, {"CAM", "Chase, far, hood view"}}},
         DIAL}},
       {"IN THE WATER",
        IC_SWIM,
-       {{"W A S D", "Swim"}, {"SHIFT", "Faster"}, {"SPACE", "Climb out"}, {"M", "Map"}},
-       {{"SWIM", {{"W A S D", "Swim"}, {"SHIFT", "Faster"}, {"SPACE", "Climb out at the bank"}}}, GAME}},
+       {{"STICK", "Swim"}, {"SPRINT", "Faster"}, {"JUMP", "Climb out"}, {"CAM", "Camera"}},
+       {{"SWIM", {{"STICK", "Swim"}, {"SPRINT", "Faster"}, {"JUMP", "Climb out at the bank"}}}, GAME}},
       {"REPLAY",
        IC_TAPE,
-       {{"Z", "New angles"}, {"SPACE", "Back"}},
-       {{"TAPE", {{"Z C", "New camera angles"}, {"SPACE P", "Back to the game"}, {"B", "Music on / off"}, {"TAB", "This list"}}}}}};
+       {{"REPLAY", "New angles"}, {"BACK", "Back"}, {"MUS", "Music on / off"}},
+       {{"TAPE", {{"REPLAY", "New camera angles"}, {"BACK", "Back to the game"}, {"MUS", "Music on / off"}}}}};
   return S[g];
 }
 
@@ -70451,6 +70415,8 @@ struct Hud {
     float x, y, w, h;
   };
   std::vector<Box> busy, was;  // busy: what the HUD has covered this frame, so that speech keeps clear of it
+  bool sheetOn = false;          // is the help sheet on screen (touch: tap anywhere on it to close)
+  float sheetX = 0, sheetY = 0, sheetW = 0, sheetH = 0;
   static vec4 C(unsigned h, float a = 1) { return Ink::C(h, a); }
   static Fx ol(float w, unsigned c = Ink::NIGHT, float drop = 0) {
     Fx f;
@@ -70542,17 +70508,9 @@ struct Hud {
     float w;
   };
   static bool isKey(const std::string &w, const std::string &before) {
-    static const char *big[] = {"SPACE", "SHIFT", "TAB", "ENTER", "ESC", "WASD", "CTRL"};
-    for (auto k : big)
-      if (w == k) return true;
-    if (w.size() != 1 || !(isupper((unsigned char)w[0]) || isdigit((unsigned char)w[0]))) return false;
-    static const char *cue[] = {"press", "hold", "tap", "hit", "or", "and", "use", "with", "then"};
-    std::string b;
-    for (char c : before)
-      if (isalpha((unsigned char)c)) b += (char)tolower(c);
-    for (auto k : cue)
-      if (b == k) return true;
-    return before.size() == 1 && isKey(before, "press") && !isdigit((unsigned char)w[0]);
+    (void)w;
+    (void)before;
+    return false;  // on-screen buttons are drawn by the caller, never as keyboard keycaps
   }
   static std::vector<std::vector<Tok>> set(float z, const std::string &s, float room) {
     std::vector<std::vector<Tok>> o(1);
@@ -70617,8 +70575,8 @@ struct Hud {
   // ---- the strip of keys, and the whole list ----
   float strip(float cx, float y, float room, const std::vector<KeyRow> &row, float z = 12.5f) {
     const float gap = 15;
-    auto wide = [&](const KeyRow &r) { return ink.keysW(r.k, z) + 6 + ink.width(FN_BODY, z * 1.2f, r.d) + gap; };
-    const KeyRow last{"TAB", "All keys"};
+    auto wide = [&](const KeyRow &r) { return ink.pillW(r.k, z * .74f) + 6 + ink.width(FN_BODY, z * 1.2f, r.d) + gap; };
+    const KeyRow last{"?", "This list"};
     float w = wide(last) - gap;
     std::vector<KeyRow> show;
     for (auto &r : row) {
@@ -70632,7 +70590,7 @@ struct Hud {
     take(cx - w * .5f - 14, y - 15, w + 28, 30);
     float x = cx - w * .5f;
     for (auto &r : show) {
-      x += ink.keys(x, y, r.k, z) + 6;
+      x += ink.pill(x, y, r.k, z * .74f) + 6;
       ink.text(FN_BODY, z * 1.2f, x, y, C(Ink::PAPER), r.d);
       x += ink.width(FN_BODY, z * 1.2f, r.d) + gap;
     }
@@ -70662,11 +70620,11 @@ struct Hud {
       }
       Y += hh;
       float kw = 0;
-      for (auto &r : q.row) kw = std::max(kw, ink.keysW(r.k, z * .74f));
-      kw = std::max(kw, z * 2.6f);
+      for (auto &r : q.row) kw = std::max(kw, ink.pillW(r.k, z * .74f));
+      kw = std::max(kw, z * 2.2f);
       for (auto &r : q.row) {
         if (draw) {
-          ink.keys(X, Y + rh * .42f, r.k, z * .74f);
+          ink.pill(X, Y + rh * .42f, r.k, z * .74f);
           ink.fit(FN_BODY, z, X + kw + 10, Y + rh * .42f, C(Ink::PAPER), r.d, cw - kw - 26);
         }
         Y += rh;
@@ -70676,18 +70634,23 @@ struct Hud {
     }
     return low - y;
   }
-  void sheet(int g, float a) {  // the panel behind TAB
+  void sheet(int g, float a) {  // the panel behind the help overlay
+    sheetOn = false;
     if (a < .01f) return;
     Ink::Dim d(ink, a);
     const float w = std::min(ink.W - 64, 900.f), x = (ink.W - w) * .5f, top = 122 + 10 * (1 - a), h = list(g, 0, 0, w - 56, 400, 16, false) + 74;
+    sheetOn = true;
+    sheetX = x;
+    sheetY = top;
+    sheetW = w;
+    sheetH = h;
     const KeySheet &k = keySheet(g);
     ink.plate(x, top, w, h, .92f, 12);
     ink.checkRow(x + 12, top + 54, w - 24, 3.6f, .85f);
     ink.icon(k.icon, x + 40, top + 29, 32, C(Ink::CAB));
     ink.text(FN_STEN, 30, x + 66, top + 29, C(Ink::PAPER), k.name);
-    float q = x + w - 26 - ink.width(FN_BODY, 15, "Hide");
-    ink.text(FN_BODY, 15, q, top + 29, C(Ink::PAPER, .8f), "Hide");
-    ink.key(q - 8 - ink.keyW("TAB", 12), top + 29, "TAB", 12);
+    float pw = ink.pillW("CLOSE", 13);
+    ink.pill(x + w - 26 - pw, top + 29, "CLOSE", 13);
     list(g, x + 28, top + 72, w - 56, 400, 16);
     take(x, top, w, h);
   }
@@ -70976,7 +70939,7 @@ struct Hud {
   }
 
   // ---- meters around the rider ----
-  void balance(float cx, float cy, float r, float b, bool side, const char *lo, const char *hi) {  // arc over the head for grinds, beside the body for manuals
+  void balance(float cx, float cy, float r, float b, bool side) {  // arc over the head for grinds, beside the body for manuals
     const float mid = side ? 0 : -PI / 2, span = side ? -.80f : .92f;
     auto ang = [&](float q) { return mid + q * span; };
     auto seg = [&](float rad, float th, float p, float q, vec4 c) {
@@ -70993,19 +70956,28 @@ struct Hud {
     seg(r, 27, n - 4.4f / r, n + 4.4f / r, C(Ink::NIGHT));
     seg(r, 23, n - 2.2f / r, n + 2.2f / r, C(0xffffff));
     for (int k = 0; k < 2; k++) {
-      float g = ang(k ? 1.25f : -1.25f), w = ink.keyW(k ? hi : lo, 14);
+      float g = ang(k ? 1.25f : -1.25f);
+      float px = cx + cosf(g) * r, py = cy + sinf(g) * r;
+      float rot = side ? (k ? PI : 0) : (k ? -PI / 2 : PI / 2);  // manual: vertical arc, grind: horizontal arc
       bool hot = k ? b < -.28f : b > .28f;
-      Ink::Dim d(ink, hot ? 1.f : .62f);
-      ink.key(cx + cosf(g) * r - w * .5f, cy + sinf(g) * r, k ? hi : lo, 14, hot && fmodf(t, .24f) < .15f ? Ink::CAB : Ink::PAPER);
-    }  // the key that saves you lights up
+      Ink::Dim d(ink, hot ? 1.f : .66f);
+      if (hot && fmodf(t, .24f) < .15f) {
+        ink.disc(px, py, 20, C(Ink::CAB, .9f));
+        ink.icon(IC_CHEV, px, py, 26, C(Ink::NIGHT), Fx(), rot);
+      } else {
+        ink.disc(px, py, 20, C(Ink::NIGHT, .85f), 2, C(Ink::PAPER, .8f));
+        ink.icon(IC_CHEV, px, py, 26, C(Ink::PAPER), Fx(), rot);
+      }
+    }  // the side that saves you lights up
+    if (!side) ink.text(FN_CAPS, 10, cx, cy - r - 22, C(Ink::PAPER, .75f), "BALANCE", 0);
   }
   void around(const Skater &k, const Snap &s) {
     float px, py, hx, hy;
     if (project(s.pos + vec3{0, .95f, 0}, px, py) && project(s.pos + vec3{0, 2.25f, 0}, hx, hy)) {
       float r = clampf(py - hy, 78, 140);
       px = clampf(px, ink.W * .28f, ink.W * .72f);
-      if (k.st == SK_GRIND || k.tow >= 0) balance(px, std::max(py, r + 40), r, k.bal, false, "A", "D");
-      if (k.manual) balance(px, py, r * .95f, k.mBal, true, "S", "W");
+      if (k.st == SK_GRIND || k.tow >= 0) balance(px, std::max(py, r + 40), r, k.bal, false);
+      if (k.manual) balance(px, py, r * .95f, k.mBal, true);
     }
     if (s.mode == PM_BOARD && k.charging && k.st != SK_AIR && project(s.boardP, px, py)) {
       float q = k.crouch, w = 84;
@@ -71425,7 +71397,7 @@ struct Hud {
   int hint = 0;
   unsigned did = 0;
   std::string coach(const Skater &k, const Snap &s, float dt, bool &done) {
-    static const char *H1[] = {"Press W to push", "Hold SPACE to crouch, let go to ollie", "Press J in the air for a kickflip",
+    static const char *H1[] = {"Push with the stick to roll", "Hold JUMP to crouch, let go to ollie", "Tap the stick in the air for a flip",
                                "Land an ollie on a rail or ledge to grind it"};
     const int N = 4;
     if (len(s.vel) > 3) did |= 1;
@@ -71462,16 +71434,16 @@ struct Hud {
     int told;
     float at;
   };
-  Lesson book[L_N] = {{"Swim to a bank or a wall, press SPACE to climb out", false, 0, -999},
-                      {"Hurt? Eat a hot dog from a cart", false, 0, -999},
+  Lesson book[L_N] = {{"Swim to a bank or a wall, tap JUMP to climb out", false, 0, -999},
+                      {"Hurt? Grab a hot dog from a cart", false, 0, -999},
                       {"A spray shop takes the stars off. Look for the blue can on the map", false, 0, -999},
-                      {"Hold Q to aim, press J to fire. [1] to [4] change weapons", false, 0, -999},
-                      {"Press SPACE at a wall or a fence to climb it", false, 0, -999},
-                      {"Press F next to any car to take it", false, 0, -999},
-                      {"Press B for the next radio station", false, 0, -999},
-                      {"In the air: [S] [W] flip the bike, [J] [K] [L] are tricks", false, 0, -999},
-                      {"Hold SHIFT when you land: a manual keeps the combo going", false, 0, -999},
-                      {"Press M for the city map: jobs, shops, your own pin", false, 0, -999}};
+                      {"Tap AIM, then FIRE. The gun button changes the weapon", false, 0, -999},
+                      {"Tap JUMP at a wall or a fence to climb it", false, 0, -999},
+                      {"Tap RIDE next to any car to take it", false, 0, -999},
+                      {"Tap MUS when you are in the cab: the next station", false, 0, -999},
+                      {"In the air: the stick flips the bike, the buttons fire tricks", false, 0, -999},
+                      {"Hold MANUAL when you land: a manual keeps the combo going", false, 0, -999},
+                      {"Tap MAP for the city: jobs, shops, your own pin", false, 0, -999}};
   int lesson = -1;
   float lessonT = 0, quiet = 0, wallT = 0;
   std::string heard;
@@ -71607,7 +71579,7 @@ struct Hud {
         float x = ink.W - 40 - ink.width(FN_BODY, 17, m);
         Ink::Dim d(ink, sat(sceneA * 2 - 1));
         ink.text(FN_BODY, 17, x, H - b * .5f, C(Ink::PAPER), m);
-        ink.key(x - 7 - ink.keyW("SPACE", 13), H - b * .5f, "SPACE", 13);
+        ink.pill(x - 7 - ink.pillW("TAP", 13), H - b * .5f, "TAP", 13);
         return;
       }
     }
@@ -71647,17 +71619,18 @@ struct Hud {
         promptOf = k.last.t1;
         prompts++;
       }
-      if (gDash.tipT > 0 && !gDash.tip.compare(0, 3, "Z: ")) hushed = k.last.t1;
+      if (gDash.tipT > 0 && !gDash.tip.compare(0, 8, "REPLAY: ")) hushed = k.last.t1;
       bool show = k.last.valid && hushed != k.last.t1 && age > .15f && age < (prompts > 6 && k.last.pts < 500 ? 0.f : 9.f) &&
                   (k.st == SK_GROUND || k.st == SK_BAIL) && !over && !wait;
       promptT = damp(promptT, show ? 1.f : 0.f, 10, dt);
       if (promptT > .02f) {
         const char *m = k.last.bail ? "Watch the slam" : "Watch it again";
-        float x = 28 - 40 * (1 - promptT), w = 58 + ink.width(FN_BODY, 18, m);
+        float x = 28 - 40 * (1 - promptT), w = 22 + ink.pillW("REPLAY", 11) + 8 + ink.width(FN_BODY, 18, m) + 22;
         Ink::Dim d(ink, promptT);
         ink.plate(x, y, w, 34, .80f, 8);
-        ink.key(x + 12, y + 17, "Z", 15, fmodf(t, 1.f) < .5f ? Ink::PAPER : Ink::CAB);
-        ink.text(FN_BODY, 18, x + 46, y + 17.5f, C(0xffffff), m);
+        float pl = x + 12;
+        ink.pill(pl, y + 17, "REPLAY", 11, fmodf(t, 1.f) < .5f);
+        ink.text(FN_BODY, 18, pl + ink.pillW("REPLAY", 11) + 10, y + 17.5f, C(0xffffff), m);
         take(x, y, w, 34);
         y += 43;
       }
@@ -71674,9 +71647,9 @@ struct Hud {
       std::vector<KeyRow> row = keySheet(g).brief;
       if (g == GU_FOOT && hero.weapon)
         for (size_t i = 0; i < row.size(); i++)
-          if (!strcmp(row[i].d, "Punch")) {
+          if (!strcmp(row[i].k, "FIRE")) {
             row[i].d = gun() ? "Fire" : "Swing";
-            if (gun()) row.insert(row.begin() + (long)i + 1, {"Q", "Aim"});
+            if (gun()) row.insert(row.begin() + (long)i + 1, {"AIM", "Aim"});
             break;
           }
       if (g == GU_CAR && s.veh >= 0 && cars.v[s.veh].kind == VK_POLICE)
@@ -71698,10 +71671,11 @@ struct Hud {
       if (rideA > .02f) {
         Ink::Dim d(ink, rideA);
         std::string m = std::string(stealing ? "Steal the " : "Take the ") + rideName;
-        float w = ink.width(FN_BODY, 19, m) + 58;
+        float w = 22 + ink.pillW("RIDE", 12) + 8 + ink.width(FN_BODY, 19, m) + 22;
         ink.plate(X - w * .5f, yb - 36, w, 34, .82f, 8);
-        ink.key(X - w * .5f + 12, yb - 19, "F", 15.5f, Ink::CAB);
-        ink.text(FN_BODY, 19, X - w * .5f + 46, yb - 18.5f, C(0xffffff), m);
+        float pl = X - w * .5f + 12;
+        ink.pill(pl, yb - 19, "RIDE", 12, true);
+        ink.text(FN_BODY, 19, pl + ink.pillW("RIDE", 12) + 10, yb - 18.5f, C(0xffffff), m);
         take(X - w * .5f, yb - 36, w, 34);
         yb -= 42 * rideA;
       }
@@ -71779,11 +71753,11 @@ struct Hud {
     std::string pts = !r.tag.empty() ? r.tag : r.rec.bail ? "SLAM" : r.rec.pts > 0 ? commas(r.rec.pts) + " PTS" : "REPLAY";
     ink.text(FN_STEN, 24, x, my, C(r.rec.bail ? 0xff6a4c : Ink::CAB), pts);
     float q = W_ - x;
-    for (auto &e : {KeyRow{"Z", "New angles"}, KeyRow{"SPACE", go_}}) {
+    for (auto &e : {KeyRow{"REPLAY", "New angles"}, KeyRow{"BACK", go_}}) {
       q -= ink.width(FN_BODY, 17, e.d);
       ink.text(FN_BODY, 17, q, my, C(Ink::PAPER), e.d);
-      q -= 7 + ink.keyW(e.k, 13);
-      ink.key(q, my, e.k, 13);
+      q -= 7 + ink.pillW(e.k, 13);
+      ink.pill(q, my, e.k, 13);
       q -= 20;
     }
     float x0 = x + ink.width(FN_STEN, 24, pts) + 24, x1 = q - 4, z = 29, fw = ink.width(FN_MARK, z, r.rec.title), side = std::max(x0, W_ - x1);
@@ -72701,9 +72675,9 @@ struct Chart {
       const char *k, *d;
     };
     for (auto &e :
-         {K{"W A S D", "Move"}, K{"Q E", "Zoom"}, K{"ENTER", gDash.pinOn && len(eye.to({gDash.pin.x, gDash.pin.z}) - cur) < 16 ? "Remove pin" : "Set a pin"},
-          K{"R", "Find me"}, K{"M", "Back"}}) {
-      x += ink.keys(x, y, e.k, 13) + 8;
+         {K{"DRAG", "Pan"}, K{"TAP", gDash.pinOn && len(eye.to({gDash.pin.x, gDash.pin.z}) - cur) < 16 ? "Remove pin" : "Set a pin"},
+          K{"PINCH", "Zoom"}}) {
+      x += ink.pill(x, y, e.k, 12) + 8;
       ink.text(FN_BODY, 16, x, y, Ink::C(Ink::PAPER), e.d);
       x += ink.width(FN_BODY, 16, e.d) + 24;
     }
@@ -73193,6 +73167,7 @@ struct TouchUI {
   };
   std::vector<Btn> btns;
   int leftPtr = -1, lookPtr = -1, steerPtr = -1, gasPtr = -1, brakePtr = -1;
+  bool tapeMode = false;  // showing the replay: only II and CAM, nothing else
   vec2 leftBase{130, 540}, leftKnob{130, 540}, rightBase{0, 0}, rightKnob{0, 0};
   vec2 leftAxis{0, 0}, lookAxis{0, 0};
   float lookDx = 0, lookDy = 0;  // accumulated drag deltas, canvas px
@@ -73212,25 +73187,39 @@ struct TouchUI {
     btns.clear();
     auto add = [&](const char *label, Key k, float x, float y, float r = 34) { btns.push_back({label, k, x, y, r, false, -1}); };
     const float W = ink.W;
-    add("II", K_PAUSE, W - 46, 46, 30);
+    add("II", K_PAUSE, W - 46, 118, 26);
+    add("CAM", K_CAM, W - 46, 182, 26);
+    if (tapeMode) {
+      for (auto &b : btns)
+        for (auto &k : keep)
+          if (k.key == b.key) { b.down = k.down; b.ptr = k.ptr; }
+      return;
+    }
+    add("MAP", K_METHOD, W - 46, 246, 26);
+    add("REPLAY", K_REPLAY, W - 46, 312, 26);
+    add("?", K_HELP, W - 46, 376, 26);
+    add("MUS", K_MUSIC, W - 46, 436, 26);
     if (hero.mode == PM_FOOT) {
-      add("F", K_ENTER, W - 130, 470, 40);
-      add("G", K_BOARD, W - 250, 470, 40);
-      add("E", K_ACT, W - 190, 600, 38);
-      add("FIRE", K_FIRE, W - 130, 600, 42);
-      add("AIM", K_AIM, W - 250, 600, 38);
-      add("CAM", K_CAM, W - 340, 540, 32);
+      add("AIM", K_AIM, W - 495, 430, 32);
+      add("FIRE", K_FIRE, W - 495, 563, 36);
+      add("RIDE", K_ENTER, W - 375, 430, 36);
+      add("BOARD", K_BOARD, W - 375, 563, 36);
+      add("SPRINT", K_MANUAL, W - 262, 430, 36);
+      add("ACT", K_ACT, W - 262, 563, 36);
+      add("JUMP", K_OLLIE, W - 132, 500, 50);
     } else if (hero.mode == PM_BOARD) {
-      add("JUMP", K_OLLIE, W - 130, 560, 44);
-      add("E", K_ACT, W - 250, 560, 40);
-      add("SHIFT", K_MANUAL, W - 190, 460, 38);
-      add("CAM", K_CAM, W - 340, 540, 32);
+      add("MANUAL", K_MANUAL, W - 262, 428, 37);
+      add("ACT", K_ACT, W - 262, 560, 37);
+      add("BOARD", K_BOARD, W - 132, 428, 35);
+      add("JUMP", K_OLLIE, W - 132, 560, 50);
+    } else if (hero.mode == PM_SWIM) {
+      add("SPRINT", K_MANUAL, W - 265, 430, 36);
+      add("JUMP", K_OLLIE, W - 150, 515, 50);
     } else if (hero.riding()) {
-      add("HORN", K_HORN, W - 190, 470, 38);
-      add("CAM", K_CAM, W - 340, 540, 32);
-      add("EXIT", K_ENTER, W - 250, 600, 40);
-      add("HB", K_OLLIE, W - 130, 600, 42);
-      add("R", K_RESET, W - 340, 430, 30);
+      add("HORN", K_HORN, W - 390, 420, 36);
+      add("R", K_RESET, W - 262, 420, 34);
+      add("EXIT", K_ENTER, W - 390, 545, 36);
+      add("HB", K_OLLIE, W - 262, 545, 38);
     }
     if (eff() == BUTTONS) {
       // D-pad replaces the left stick.
@@ -73246,6 +73235,26 @@ struct TouchUI {
   // One touch event. action: 0 down, 1 up, 2 move, 3 cancel. (x, y) in canvas px.
   void event(int action, int id, float x, float y) {
     if (id >= 0 && id < 8) { prevPos[id] = lastPos[id]; lastPos[id] = {x, y}; }
+    // Tap the help sheet to shut it: swallow the touch so it never reaches a stick or a button.
+    if (action == 0 && hud.help && hud.sheetOn && x >= hud.sheetX && x <= hud.sheetX + hud.sheetW && y >= hud.sheetY && y <= hud.sheetY + hud.sheetH) {
+      hud.help = false;
+      return;
+    }
+    if (tapeMode) {
+      if (action == 0) {
+        for (auto &b : btns)
+          if (len(vec2{x - b.x, y - b.y}) <= b.r + 8) {
+            b.down = true;
+            b.ptr = id;
+            presses.push_back(b.key);
+            return;
+          }
+      } else if (action == 1) {
+        for (auto &b : btns)
+          if (b.ptr == id) b.down = false, b.ptr = -1;
+      }
+      return;
+    }
     if (action == 0) {
       for (auto &b : btns)
         if (len(vec2{x - b.x, y - b.y}) <= b.r + 8) {
@@ -73327,6 +73336,7 @@ struct TouchUI {
     // Buttons hold down until released (event() clears b.down on any release;
     // pump re-asserts the current set each frame).
     for (auto &b : btns) in.down[b.key] = b.down;
+    if (tapeMode) return;
     const int e = eff();
     if (e == PEDALS) {
       in.down[K_UP] = gas;
@@ -73351,9 +73361,18 @@ struct TouchUI {
   void draw() {
     const int e = eff();
     const float W = ink.W;
+    if (tapeMode) {
+      for (auto &b : btns) {
+        ink.disc(b.x, b.y, b.r, Ink::C(0x15141b, .72f), 2, Ink::C(Ink::PAPER, .72f));
+        ink.text(FN_CAPS, std::min(17.f, b.r * .46f), b.x, b.y, Ink::C(Ink::PAPER, .95f), b.label, 0);
+      }
+      return;
+    }
     auto stick = [&](vec2 base, vec2 knob, float r, bool active) {
-      ink.disc(base.x, base.y, r, Ink::C(0x14131a, active ? .6f : .45f), 2, Ink::C(Ink::PAPER, .8f));
-      ink.disc(knob.x, knob.y, r * .45f, Ink::C(Ink::CAB, .85f));
+      ink.disc(base.x, base.y, r, Ink::C(0x15141b, active ? .58f : .42f), 2, Ink::C(Ink::PAPER, .82f));
+      ink.ring(base.x, base.y, r * .9f, 1.6f, Ink::C(Ink::PAPER, .35f));
+      ink.disc(knob.x, knob.y, r * .46f, Ink::C(0x241f1a, .88f));
+      ink.disc(knob.x - r * .12f, knob.y - r * .13f, r * .30f, Ink::C(Ink::CAB, .55f));
     };
     if (e == DUAL || e == STICK_PAD || e == AUTO) {
       stick(leftBase, leftPtr >= 0 ? leftKnob : leftBase, 110, leftPtr >= 0);
@@ -73362,17 +73381,21 @@ struct TouchUI {
       stick(leftBase, leftKnob, 110, true);
     }
     if (e == PEDALS) {
-      ink.box(60, 630, 380, 20, 10, Ink::C(0x14131a, .6f), {0, 0, 0, -1}, 2, Ink::C(Ink::PAPER, .8f));
-      ink.disc(60 + 190 + steer * 170, 640, 34, Ink::C(Ink::CAB, .9f));
-      ink.text(FN_CAPS, 20, 250, 612, Ink::C(Ink::PAPER, .9f), "STEER", 0);
-      ink.box(W - 320, 590, 120, 110, 12, Ink::C(gas ? 0x5bd07a : 0x24222a, .7f));
-      ink.text(FN_CAPS, 22, W - 260, 645, Ink::C(Ink::PAPER, .95f), "GAS", 0);
-      ink.box(W - 180, 590, 120, 110, 12, Ink::C(brake ? 0xe5361f : 0x24222a, .7f));
-      ink.text(FN_CAPS, 22, W - 120, 645, Ink::C(Ink::PAPER, .95f), "BRAKE", 0);
+      ink.box(60, 628, 380, 24, 12, Ink::C(0x15141b, .60f), {0, 0, 0, -1}, 2, Ink::C(Ink::PAPER, .8f));
+      ink.disc(60 + 190 + steer * 170, 640, 36, Ink::C(0x241f1a, .92f), 2, Ink::C(Ink::PAPER, .9f));
+      ink.disc(60 + 190 + steer * 170, 640, 13, Ink::C(Ink::CAB, .95f));
+      ink.text(FN_CAPS, 20, 250, 606, Ink::C(Ink::PAPER, .9f), "STEER", 0);
+      ink.box(W - 320, 585, 128, 112, 14, Ink::C(gas ? 0x2f9e4e : 0x181620, .75f), {0, 0, 0, -1}, 2.2f, Ink::C(gas ? 0x8df09d : Ink::PAPER, .9f));
+      ink.text(FN_CAPS, 22, W - 256, 641, Ink::C(Ink::PAPER, .95f), "GAS", 0);
+      ink.box(W - 178, 585, 128, 112, 14, Ink::C(brake ? 0xe5361f : 0x181620, .75f), {0, 0, 0, -1}, 2.2f, Ink::C(brake ? 0xff9d88 : Ink::PAPER, .9f));
+      ink.text(FN_CAPS, 22, W - 114, 641, Ink::C(Ink::PAPER, .95f), "BRAKE", 0);
     }
     for (auto &b : btns) {
-      ink.disc(b.x, b.y, b.r, Ink::C(b.down ? 0xfbb51c : 0x14131a, .6f), 2, Ink::C(Ink::PAPER, .85f));
-      ink.text(FN_CAPS, std::min(22.f, b.r * .7f), b.x, b.y, Ink::C(b.down ? Ink::NIGHT : Ink::PAPER, .95f), b.label, 0);
+      const float rr = b.down ? b.r * .90f : b.r;
+      ink.disc(b.x - 2, b.y + 4, b.r, Ink::C(0, .34f));
+      ink.disc(b.x, b.y, b.r, Ink::C(b.down ? 0xfbb51c : 0x15141b, b.down ? .94f : .72f), 2, Ink::C(b.down ? 0xfbb51c : Ink::PAPER, b.down ? .9f : .72f));
+      ink.disc(b.x, b.y, rr * .68f, Ink::C(b.down ? 0xffd86a : 0x232027, b.down ? .9f : .6f));
+      ink.text(FN_CAPS, std::min(19.f, b.r * .46f), b.x, b.y, Ink::C(b.down ? Ink::NIGHT : Ink::PAPER, .95f), b.label, 0);
     }
   }
 };
@@ -73704,12 +73727,18 @@ struct Front {
   static void foot(const std::vector<KeyRow> &r) {
     float x = 60, y = ink.H - 36;
     for (auto &e : r) {
-      x += ink.keys(x, y, e.k, 13) + 8;
+      x += ink.pill(x, y, e.k, 13) + 8;
       ink.text(FN_BODY, 16, x, y, C(Ink::PAPER), e.d, -1, Hud::ol(1.6f));
       x += ink.width(FN_BODY, 16, e.d) + 22;
     }
   }
-  void logo(float x, float y, float z, float in) {  // the name of the game
+  void logo(float x, float y, float z, float in) {  // the name of the game; sized so the whole mark fits the picture
+    const float room = ink.W - x - 34.f;  // right edge, minus a breath of air
+    auto need = [&](float zz) {
+      float w = ink.width(FN_STEN, zz, "GRIDLOCK");
+      return w + zz * 2.02f + ink.width(FN_MARK, zz * .90f, "'02");  // text + spray room + the '02 mark
+    };
+    while (z > 20.f && need(z) > room) z -= 3.f;
     Ink::Turn r(ink, x, y, -.045f);
     const float w = ink.width(FN_STEN, z, "GRIDLOCK"), a = sat(in * 2);
     ink.spray(x + w + z * .72f, y - z * .02f, z * 1.30f, C(Ink::STOP, a), .35f);
@@ -73796,7 +73825,7 @@ struct Front {
       column(74, 200, 1);
     }
     if (page == HOME) {
-      foot({{"W S", "Choose"}, {"ENTER", "Select"}, title ? KeyRow{"MOUSE", "Works too"} : KeyRow{"ESC", "Back to the street"}});
+      foot({{"TAP", title ? "Pick a line, then play" : "Resume"}});
       if (W_ < 660) return;
       if (!title)
         summary(W_ - 340, 200, 296);
@@ -73812,15 +73841,12 @@ struct Front {
     if (page == OPTIONS) options(bx, by, bw);
     if (page == STATS) stats(bx, by, bw);
     const float ex = bx + bw - 96;
-    ink.text(FN_BODY, 15, ex + 40, by + 24, C(Ink::PAPER, .8f), "Back");
-    ink.key(ex, by + 24, "ESC", 11.5f);
-    spots.push_back({ex - 8, by + 6, 84, 36, 99});
+    ink.pill(ex - 8, by + 18, "BACK", 12);
+    spots.push_back({ex - 16, by + 6, 84, 36, 99});
     if (page == KEYS)
-      foot({{"A D", "Other vehicles"}, {"ESC", "Back"}});
+      foot({{"TAP", "Pick a heading"}});
     else if (page == OPTIONS)
-      foot({{"W S", "Choose"}, {"A D", "Change"}, {"ESC", "Back"}});
-    else
-      foot({{"ESC", "Back"}});
+      foot({{"TAP", "Flip a switch"}});
   }
   void keys(float x, float y, float w, float h) {
     const KeySheet &k = keySheet(tab);
@@ -73840,10 +73866,10 @@ struct Front {
   }
   void options(float x, float y, float w) {
 #ifdef __ANDROID__
-    static const char *N[OPT_N] = {"Music", "Camera shake", "Invert look", "Mouse speed", "Time of day", "Weather", "Touch controls"};
+    static const char *N[OPT_N] = {"Music", "Camera shake", "Invert look", "Look sensitivity", "Time of day", "Weather", "Touch controls"};
     static const int I[OPT_N] = {IC_RADIO, IC_TAPE, IC_CHEV, IC_ARROW, IC_SUN, IC_RAIN, IC_KEY};
 #else
-    static const char *N[OPT_N] = {"Music", "Camera shake", "Invert look", "Mouse speed", "Time of day", "Weather"};
+    static const char *N[OPT_N] = {"Music", "Camera shake", "Invert look", "Look sensitivity", "Time of day", "Weather"};
     static const int I[OPT_N] = {IC_RADIO, IC_TAPE, IC_CHEV, IC_ARROW, IC_SUN, IC_RAIN};
 #endif
     ink.text(FN_STEN, 25, x + 28, y + 32, C(Ink::CAB), "HOW YOU LIKE IT");
@@ -74005,25 +74031,29 @@ struct Front {
   void loading(float k, GLuint fb, int pw, int ph) {
     Renderer::tex(TU_NOISE, GL_TEXTURE_2D, R.noise);
     ink.begin(fb, pw, ph);
-    const float z = std::min(142.f, ink.W * .105f);
-    ink.box(0, 0, ink.W, ink.H, 0, C(0x14131a), C(0x2a2430));
-    ink.box(0, ink.H - 86, ink.W, 86, 0, C(0x0d0c11));
+    const float W_ = ink.W, H_ = ink.H;
+    const float z = std::min(142.f, W_ * .105f);
+    ink.box(0, 0, W_, H_, 0, C(0x14131a), C(0x2a2430));
+    // a soft glow behind the name, then the name itself; same mark as the title so the hand-over is seamless
+    ink.spray(W_ * .36f, 158, z * 2.2f, C(Ink::CAB, .10f), .18f);
     logo(66, 152, z, 1);
+    // the status line, centered under the name
+    const std::string status = k < .55f   ? "MIXING PAINT"
+                             : k < .76f ? "POURING ASPHALT"
+                             : k < .92f ? "WAXING CARS"
+                                        : "WAKING EVERYBODY UP";
     Hud::Fx f;
     f.track = .06f;
-    ink.text(FN_CAPS, 19, 70, ink.H - 112, C(Ink::PAPER),
-             k < .55f   ? "MIXING PAINT"
-             : k < .76f ? "POURING ASPHALT"
-             : k < .92f ? "WAXING CARS"
-                        : "WAKING EVERYBODY UP",
-             -1, f);
+    ink.text(FN_CAPS, 19, W_ * .5f, 152 + z * .72f + 26, C(Ink::PAPER), status, 0, f);
+    // the road it writes onto, centered at the foot of the picture
     const int n = 24;
-    const float w = (ink.W - 140) / n;
+    const float w = (W_ - 140) / n;
+    ink.box(70, H_ - 46, W_ - 140, 40, 8, C(0x0d0c11), {0, 0, 0, -1}, 1.6f, C(0x26222c));
     for (int i = 0; i < n; i++) {
       const float a = sat(k * n - i);
-      ink.box(70 + i * w, ink.H - 50, w * .56f, 14, 2, C(Ink::CAB, .16f + .84f * a));
+      ink.box(70 + i * w, H_ - 47, w * .56f, 40, 6, C(Ink::CAB, .10f + .90f * a));
     }
-    ink.flush();  // the dashes of a road
+    ink.flush();
   }
 
   // ---- everything flat, once per frame ----
@@ -74048,7 +74078,7 @@ struct Front {
     if (!play && !tape) draw(s, dt);
     ink.flush();
 #ifdef __ANDROID__
-    if (play) {
+    if (play || tape) {
       ink.begin(fb, pw, ph);
       touchUI.draw();
       ink.flush();
@@ -74465,9 +74495,9 @@ struct Game {
       hero.v = sk8.vel;
       hero.yaw = sk8.yaw;
       if (sk8.towCan >= 0)
-        gDash.hint("[E] Grab the bumper", .25f);
+        gDash.hint("Tap RIDE to grab the bumper", .25f);
       else if (sk8.tow >= 0 && sk8.towT < 4)
-        gDash.hint("[A] [D] Swing, [SPACE] jump, [E] let go", .25f);
+        gDash.hint("Stick to swing, JUMP to jump, tap RIDE to let go", .25f);
     }
     vec3 home = hero.p;
     if (mode == TITLE) hero.p = front.focus;  // on the title the city lives where the camera flies
@@ -75783,6 +75813,7 @@ struct AndroidWindow {
     const float dt = pace.step(t);
     touchUI.scheme = front.touch;
     touchUI.screenScale = (float)ph / 720.f;
+    touchUI.tapeMode = (game.mode == Game::REPLAY);
     touchUI.pump(game.in);
     game.frame(dt, 0, pw, ph, scale * R.scale);
     eglSwapBuffers(dpy, surf);
