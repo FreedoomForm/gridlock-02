@@ -1,3 +1,4 @@
+#define _GNU_SOURCE 1  // exposes backtrace()/backtrace_symbols_fd() in execinfo.h
 // ============================================================================
 //  GRIDLOCK '02  -  an open-world driving, stealing and skating game in one C++ file
 //
@@ -34,10 +35,40 @@
 //    replays - pickups - jobs - screens and saved progress - game loop and window
 // ============================================================================
 
-#ifndef __APPLE__
-#error "This build targets macOS (Cocoa + OpenGL + Core Audio through the system frameworks)."
+#if !defined(__APPLE__) && !defined(__ANDROID__)
+#error "This build targets macOS (Cocoa + OpenGL + Core Audio) or Android (NDK + EGL + OpenGL ES 3.0 + AAudio)."
 #endif
 
+#ifdef __ANDROID__
+#include <EGL/egl.h>
+#include <GLES3/gl31.h>  // ES 3.1 header, compile-time only; all calls below are ES 3.0
+#include <aaudio/AAudio.h>
+#include <android/input.h>
+#include <android/log.h>
+#include <android/looper.h>  // ALooper_pollOnce: pumpBootEvents in AndroidWindow
+#include <android_native_app_glue.h>
+#include <android/native_window.h>
+#include <android/native_activity.h>  // ANativeActivity_setWindowFlags: keep the screen on
+#include <dlfcn.h>
+#include <fcntl.h>
+#include <jni.h>
+#include <pwd.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
+#ifndef GL_UNPACK_FLIP_Y_WEBGL
+#define GL_UNPACK_FLIP_Y_WEBGL 0x8063
+#endif
+#include <string>
+std::string gridlock_android_files_dir();  // defined further down
+// The r26.1 AAudio header does not expose these names for __ANDROID_API__ 26,
+// but libaaudio.so exports them.
+extern "C" {
+aaudio_result_t AAudioStreamBuilder_openStream(AAudioStreamBuilder *, AAudioStream **);
+aaudio_result_t AAudioStream_requestStart(AAudioStream *);
+aaudio_result_t AAudioStream_requestStop(AAudioStream *);
+}
+#else
 #define GL_SILENCE_DEPRECATION
 #include <AudioToolbox/AudioToolbox.h>
 #include <CoreFoundation/CoreFoundation.h>
@@ -55,11 +86,23 @@
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#endif
 
 #include <algorithm>
 #include <array>
 #include <atomic>
 #include <chrono>
+
+#ifdef __ANDROID__
+// Defined with the Android glue at the bottom of this file; declared here
+// so early init code can leave milestones in progress.log (the on-screen
+// crash report reads that file back on the next launch).
+static void gridlockProgress(const char *msg);
+// Where progress.log and crash.log live.  android_main points this at the
+// app's internalDataPath before the first call; the default keeps old
+// builds' path for anything that runs even earlier.
+static std::string gridlockLogDir = "/sdcard/Android/data/com.gridlock02/files";
+#endif
 #include <cmath>
 #include <condition_variable>
 #include <cstdarg>
@@ -74,6 +117,38 @@
 #include <string>
 #include <thread>
 #include <vector>
+
+#ifdef __ANDROID__
+// Desktop-only pieces the ES headers do not name. glDrawBuffer was removed
+// in ES 3.0: depth-only passes simply draw into the depth attachment.
+#define GL_DEPTH_CLAMP 0x864F
+#define GL_RGBA16 0x8056
+#define GL_CLIP_DISTANCE0 0x3000
+#define GL_MULTISAMPLE 0x809D
+#define glDrawBuffer(...) ((void)0)
+// Mobile drivers may not offer anisotropic filtering or depth clamping; the
+// desktop build always had them. Both helpers degrade quietly when absent.
+static inline bool glHasExt(const char *name) {
+  static const char *exts = (const char *)glGetString(GL_EXTENSIONS);
+  return exts && strstr(exts, name) != nullptr;
+}
+static inline void setAniso(GLenum target, float v) {
+  if (glHasExt("GL_EXT_texture_filter_anisotropic"))
+    glTexParameterf(target, GL_TEXTURE_MAX_ANISOTROPY_EXT, v);
+}
+static inline void enableDepthClamp() {
+  if (glHasExt("GL_EXT_depth_clamp")) glEnable(GL_DEPTH_CLAMP);
+}
+static inline void disableDepthClamp() {
+  if (glHasExt("GL_EXT_depth_clamp")) glDisable(GL_DEPTH_CLAMP);
+}
+#else
+static inline void setAniso(GLenum target, float v) {
+  glTexParameterf(target, GL_TEXTURE_MAX_ANISOTROPY_EXT, v);
+}
+static inline void enableDepthClamp() { glEnable(GL_DEPTH_CLAMP); }
+static inline void disableDepthClamp() { glDisable(GL_DEPTH_CLAMP); }
+#endif
 
 // ============================================================================
 //  1. CORE MATH
@@ -761,6 +836,7 @@ layout(location=5) in vec4 aI0; layout(location=6) in vec4 aI1; layout(location=
 uniform mat4 uVP; uniform sampler2D uDef; uniform float uGust;
 #ifdef MIRROR
 uniform float uPlane;
+out float vClip;
 #endif
 #ifdef COLOUR
 out vec4 vN; out vec4 vC;
@@ -793,7 +869,7 @@ void main(){ vec3 p=aP,n=aN.xyz,sq=vec3(0.); float amt=0.; int m=int(aM.x*255.+.
   vP=w.xyz; vUV=aUV; vId=m|int(aM.w*255.+.5)<<8|int(aM.z*255.+.5)<<16; if(m==17&&aTint.w>0.&&fract(sin(dot(floor(aTint.rgb*63.),vec3(1.,7.,31.)))*43.7)>.42) vId|=1<<24; if(aDef>.5) vId|=1<<25;      // bit 24: this colour of car paint carries flakes; 25: the body is bent
 #endif
 #ifdef MIRROR
-  gl_ClipDistance[0]=w.y-uPlane-.012;
+  vClip=w.y-uPlane-.012;
 #endif
 }
 )GLSL";
@@ -811,6 +887,9 @@ vec2 leafUV(vec2 uv,float par){ if(par>.75) return uv; vec2 k=floor(uv),f=uv-k; 
 // the GPU than one that knows everything. LOW: the mirror image in puddles.
 static const char *FS_SCENE = R"GLSL(
 in vec3 vP; in vec4 vN; in vec2 vUV; in vec4 vC; flat in int vId;
+#ifdef MIRROR
+in float vClip;
+#endif
 #ifdef P_BASE
 in vec3 vB; in vec3 vK;                           // cars: the point on the undamaged body, and how much the skin there is squeezed
 float fold(float x){ x=abs(fract(x)-.5)*2.; return x*x*1.7+x*.3-1.; }
@@ -996,6 +1075,9 @@ vec3 screenCol(int ch,vec2 u,float a,float seed){
 #endif
 
 void main(){
+#ifdef MIRROR
+  if(vClip>0.) discard;
+#endif
   vec3 Ng=normalize(cross(dFdx(vP),dFdy(vP))); vec3 V=uCam-vP; float dist=length(V); V/=dist; if(dot(Ng,V)<0.) Ng=-Ng;
   vec3 N=normalize(vN.xyz); if(dot(N,Ng)<0.) N=-N;
   int id=vId&255; float par=float((vId>>8)&255)/255.; vec3 alb=vC.rgb; float rough=vC.a, metal=0., em=float((vId>>16)&255)/255.*8.*uGain, alpha=1., spec=.04, clear=0., wrap=0.; vec3 emi=alb*em; vec2 uv=vUV; vec3 wet=vec3(0.),film=vec3(0.);
@@ -1285,7 +1367,7 @@ in vec2 vQ; in vec3 vC; out vec4 o; void main(){ float a=(1.-abs(vQ.x))*smoothst
 )GLSL";
 
 static const char *FS_LINZ = R"GLSL(
-out vec4 o; uniform sampler2DMS uDepth; uniform mat4 uP; void main(){ o=vec4(uP[3][2]/(texelFetch(uDepth,ivec2(gl_FragCoord.xy)*2,0).r*2.-1.+uP[2][2])); }        // half-size view depth
+out vec4 o; uniform DEPTH_T uDepth; uniform mat4 uP; void main(){ o=vec4(uP[3][2]/(texelFetch(uDepth,ivec2(gl_FragCoord.xy)*2,0).r*2.-1.+uP[2][2])); }        // half-size view depth
 )GLSL";
 // Reflections on wet streets and water: follows the mirrored ray through the picture itself, half size. What it cannot find there comes from the sky and the
 // stand-in canyon.
@@ -1343,8 +1425,8 @@ static const char *FS_UP = R"GLSL(
 in vec2 q; out vec4 o; uniform sampler2D uTex; void main(){ vec2 e=1./vec2(textureSize(uTex,0)); vec3 c=texture(uTex,q).rgb*4.; c+=(texture(uTex,q+vec2(e.x,0)).rgb+texture(uTex,q-vec2(e.x,0)).rgb+texture(uTex,q+vec2(0,e.y)).rgb+texture(uTex,q-vec2(0,e.y)).rgb)*2.; c+=texture(uTex,q+e).rgb+texture(uTex,q-e).rgb+texture(uTex,q+vec2(e.x,-e.y)).rgb+texture(uTex,q+vec2(-e.x,e.y)).rgb; o=vec4(c/16.,1.); }
 )GLSL";
 static const char *FS_POST = R"GLSL(
-in vec2 q; out vec4 o; uniform sampler2D uTex,uBloom,uAO,uZ,uMeter; uniform sampler2DMS uDepth; uniform vec3 uSunS; uniform float uVhs,uDof,uFocus,uFade,uSat,uNear,uFar;
-float lin(vec2 u){ ivec2 sz=textureSize(uDepth); float z=texelFetch(uDepth,clamp(ivec2(u*vec2(sz)),ivec2(0),sz-1),0).r*2.-1.; return 2.*uNear*uFar/(uFar+uNear-z*(uFar-uNear)); }
+in vec2 q; out vec4 o; uniform sampler2D uTex,uBloom,uAO,uZ,uMeter; uniform DEPTH_T uDepth; uniform vec3 uSunS; uniform float uVhs,uDof,uFocus,uFade,uSat,uNear,uFar;
+float lin(vec2 u){ ivec2 sz=depthSize(uDepth); float z=texelFetch(uDepth,clamp(ivec2(u*vec2(sz)),ivec2(0),sz-1),0).r*2.-1.; return 2.*uNear*uFar/(uFar+uNear-z*(uFar-uNear)); }
 vec3 scene(vec2 u){ vec3 c=textureLod(uTex,u,0.).rgb; return c*mix(1.,texture(uAO,u).r,.90-.55*smoothstep(.35,1.4,lum(c)*uExp)); }        // occlusion mostly dims ambient light
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
 void main(){ vec2 u=q; float t=uTime;
@@ -1390,16 +1472,34 @@ struct Prog {
 enum Unit { TU_NOISE, TU_ATLAS, TU_REFL, TU_SHADOW, TU_WEAR, TU_LDAT, TU_LIDX, TU_WAVE, TU_WORDS, TU_DEF, TU_A, TU_B, TU_C, TU_D, TU_E, TU_LEAF, TU_METER };
 static GLuint compileStage(GLenum t, const char *name, const char *src, bool common, const std::string &defs) {
   GLuint s = glCreateShader(t);
+  #ifdef __ANDROID__
+  const char *p[5] = {"#version 300 es\n", t == GL_FRAGMENT_SHADER ? "precision highp float;\nprecision highp int;\n" : "", defs.c_str(),
+                      common ? GLSL_COMMON : "", src};
+  glShaderSource(s, 5, p, nullptr);
+#else
   const char *p[4] = {"#version 410 core\n", defs.c_str(), common ? GLSL_COMMON : "", src};
   glShaderSource(s, 4, p, nullptr);
+#endif
   glCompileShader(s);
   GLint ok;
   glGetShaderiv(s, GL_COMPILE_STATUS, &ok);
   if (!ok) {
     char log[4096];
     glGetShaderInfoLog(s, sizeof log, nullptr, log);
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_ERROR, "GRIDLOCK02", "shader %s failed: %s", name, log);
+    {  // keep a copy the user can find without adb
+      const std::string d = gridlockLogDir;  // private storage; g_android_files_dir stays empty (it gates saves)
+      if (!d.empty()) {
+        FILE *f = fopen((d + "/shader_error.log").c_str(), "a");
+        if (f) { fprintf(f, "shader %s failed:\n%s\n\n", name, log); fclose(f); }
+      }
+    }
+    return 0;
+#else
     fprintf(stderr, "shader %s failed:\n%s\n", name, log);
     exit(1);
+#endif
   }
   return s;
 }
@@ -1407,6 +1507,9 @@ static Prog makeProg(const char *name, const char *vs, const char *fs, const std
   Prog p;
   p.id = glCreateProgram();
   GLuint a = compileStage(GL_VERTEX_SHADER, name, vs, vsCommon, defs), b = compileStage(GL_FRAGMENT_SHADER, name, fs, fsCommon, defs);
+#ifdef __ANDROID__
+  if (!a || !b) return p;  // dummy program: draws nothing, app stays alive
+#endif
   glAttachShader(p.id, a);
   glAttachShader(p.id, b);
   glLinkProgram(p.id);
@@ -1415,8 +1518,17 @@ static Prog makeProg(const char *name, const char *vs, const char *fs, const std
   if (!ok) {
     char log[4096];
     glGetProgramInfoLog(p.id, sizeof log, nullptr, log);
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_ERROR, "GRIDLOCK02", "link %s failed: %s", name, log);
+    { const std::string d = gridlockLogDir;  // private storage, see compileStage
+      if (!d.empty()) { FILE *f = fopen((d + "/shader_error.log").c_str(), "a");
+        if (f) { fprintf(f, "link %s failed:\n%s\n\n", name, log); fclose(f); } } }
+    p.id = 0;
+    return p;
+#else
     fprintf(stderr, "link %s failed:\n%s\n", name, log);
     exit(1);
+#endif
   }
   glDeleteShader(a);
   glDeleteShader(b);
@@ -1923,6 +2035,21 @@ struct Target {
   int w = 0, h = 0;
 };
 static GLuint makeTex(int w, int h, GLenum ifmt, GLenum fmt, GLenum type, const void *px, bool lin = true, GLenum wrap = GL_CLAMP_TO_EDGE) {
+#ifdef __ANDROID__
+  if (ifmt == GL_DEPTH_COMPONENT32F || ifmt == GL_DEPTH_COMPONENT24) {  // 32F depth is not renderable in ES 3.0; 24-bit fetches back as normalised depth
+    ifmt = GL_DEPTH_COMPONENT24;
+    type = GL_UNSIGNED_INT;  // DEPTH_COMPONENT24 pairs with UNSIGNED_INT; UNSIGNED_INT_24_8 is only for DEPTH_STENCIL
+  }
+  static std::vector<uint8_t> conv8;  // scratch for 16-bit -> 8-bit noise conversion
+  if (ifmt == GL_RGBA16 && px && fmt == GL_RGBA && type == GL_UNSIGNED_SHORT) {
+    const uint16_t *src = (const uint16_t *)px;
+    conv8.resize((size_t)w * h * 4);
+    for (size_t i = 0; i < conv8.size(); i++) conv8[i] = (uint8_t)(src[i] >> 8);
+    ifmt = GL_RGBA8;
+    type = GL_UNSIGNED_BYTE;
+    px = conv8.data();
+  }
+#endif
   GLuint t;
   glGenTextures(1, &t);
   glBindTexture(GL_TEXTURE_2D, t);
@@ -1936,7 +2063,7 @@ static GLuint makeTex(int w, int h, GLenum ifmt, GLenum fmt, GLenum type, const 
 static void mips() {
   glGenerateMipmap(GL_TEXTURE_2D);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-  glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, 8);
+  setAniso(GL_TEXTURE_2D, 8);
 }
 
 struct View {
@@ -2184,6 +2311,7 @@ struct Renderer {
   vec3 lastEye{1e9f, 0, 0};
   float lastHour = -9, lastT = 0;
   GLuint partVao = 0, partVb = 0, uiVao = 0, uiVb = 0;
+  bool hdrMips = true;  // mipmaps on the hdr target are allowed only where the driver supports them
   vec3 sun{0, 1, 0}, sunCol, shSun{0, 0, 0};
   float exposure = .94f, scale = 1;
   std::vector<Puddle> pud;
@@ -2225,40 +2353,135 @@ struct Renderer {
   }  // farther away lampGlow in the shaders takes over
 
   void init(const std::function<void(float)> &show) {  // show: told now and then how far it has come, 0 .. 1 of the whole start
+#ifdef __ANDROID__
+// Every mark is written to progress.log right before the next driver
+// compile, so if the phone stalls inside Renderer::init the crash-report
+// screen on the next launch names the exact program (stuck at 35%).
+    auto mark = [](const char *n) { gridlockProgress((std::string("compile ") + n).c_str()); };
+    auto done = [](const char *n) { gridlockProgress((std::string(n) + " done").c_str()); };
+#else
+    auto mark = [](const char *) {};
+    auto done = [](const char *) {};
+#endif
     static const char *fam[FM_N] = {"P_BASE", "P_GROUND", "P_WALL", "P_RICH", "P_CUT", "P_PANE"};
     for (int f = 0; f < FM_N; f++) {
       std::string d = std::string("#define COLOUR\n#define ") + fam[f] + "\n" + (f == FM_CUT ? LEAF_GLSL : "");
+      mark(fam[f]);
       scene[f] = makeProg(fam[f], VS_SCENE, FS_SCENE, d);
       if (f != FM_PANE) low[f] = makeProg(fam[f], VS_SCENE, FS_SCENE, d + "#define LOW\n#define MIRROR\n");
+      done(fam[f]);
       show(.1f + .05f * (f + 1));
     }
+    // The bar used to freeze at 40% for the whole rest of the renderer init
+    // (two dozen shader compiles and the big textures) - a phone dies of
+    // boredom on a static bar. Tick the bar through .40 -> .54 steadily.
+    std::chrono::steady_clock::time_point step_t = std::chrono::steady_clock::now();
+    auto step = [&](float k) {
+      auto nowT = std::chrono::steady_clock::now();
+      if (std::chrono::duration_cast<std::chrono::milliseconds>(nowT - step_t).count() >= 120) {
+        step_t = nowT;
+        show(k);
+      }
+    };
+    step(.405f);
+    mark("depth");
     depth = makeProg("depth", VS_SCENE, "void main(){}", "", false, false);
+    done("depth");
+    step(.415f);
+    mark("depth cut-out");
     depthCut = makeProg("depth cut-out", VS_SCENE, FS_DEPTH, std::string("#define CUTDEPTH\n") + LEAF_GLSL, false, false);
+    done("depth cut-out");
+    step(.425f);
+    mark("sky");
     sky = makeProg("sky", VS_FULL, FS_SKY);
+    done("sky");
+    step(.435f);
+    mark("particles");
     part = makeProg("particles", VS_PART, FS_PART, "", true);
+    done("particles");
+    step(.445f);
+    mark("rain");
     rainP = makeProg("rain", VS_RAIN, FS_RAIN, "", true);
-    linz = makeProg("depth resolve", VS_FULL, FS_LINZ);
+    done("rain");
+    step(.455f);
+#ifdef __ANDROID__
+    // ES 3.00 has no sampler2DMS (multisample textures are ES 3.1): the depth
+    // resolve and post passes sample the ordinary single-sample depth texture.
+    const char *depthDefs = "#define DEPTH_T sampler2D\n#define depthSize(t) textureSize(t,0)\n";
+#else
+    const char *depthDefs = "#define DEPTH_T sampler2DMS\n#define depthSize(t) textureSize(t)\n";
+#endif
+    mark("depth resolve");
+    linz = makeProg("depth resolve", VS_FULL, FS_LINZ, depthDefs);
+    done("depth resolve");
+    step(.462f);
+    mark("reflections");
     ssr = makeProg("reflections", VS_FULL, FS_SSR);
+    done("reflections");
+    step(.468f);
+    mark("reflection mix");
     ssrMix = makeProg("reflection mix", VS_FULL, FS_SSRMIX);
+    done("reflection mix");
+    step(.475f);
+    mark("air light");
     air = makeProg("air light", VS_FULL, FS_AIR);
+    done("air light");
+    step(.481f);
+    mark("copy");
     copy = makeProg("copy", VS_FULL, FS_COPY);
+    done("copy");
+    step(.488f);
+    mark("exposure meter");
     meter = makeProg("exposure meter", VS_FULL, FS_METER);
+    done("exposure meter");
+    step(.494f);
+    mark("ao");
     ao = makeProg("ao", VS_FULL, FS_AO);
+    done("ao");
+    step(.500f);
+    mark("blur");
     blur = makeProg("blur", VS_FULL, FS_BLUR);
+    done("blur");
+    step(.506f);
+    mark("down");
     down = makeProg("down", VS_FULL, FS_DOWN);
+    done("down");
+    step(.511f);
+    mark("up");
     up = makeProg("up", VS_FULL, FS_UP);
-    post = makeProg("post", VS_FULL, FS_POST);
+    done("up");
+    step(.516f);
+    mark("post");
+    post = makeProg("post", VS_FULL, FS_POST, depthDefs);
+    done("post");
+    step(.521f);
+    mark("ui");
     ui = makeProg("ui", VS_UI, FS_UI, "", false, false);
+    done("ui");
+    step(.525f);
     glGenVertexArrays(1, &emptyVao);
+    mark("wear texture");
     makeWear();
+    done("wear texture");
+    step(.528f);
+    mark("wave texture");
     makeWaves();
+    done("wave texture");
+    step(.531f);
+    mark("leaf texture");
     makeLeaves();
+    done("leaf texture");
+    step(.534f);
     glGenBuffers(1, &ubo);
     glGenBuffers(1, &ivb);
     auto depthArray = [&](GLuint &t, GLuint *fb, int n, bool cmp) {
       glGenTextures(1, &t);
       glBindTexture(GL_TEXTURE_2D_ARRAY, t);
+      #ifdef __ANDROID__
+      glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT24, SM, SM, n, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, nullptr);
+#else
       glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT32F, SM, SM, n, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
+#endif
       GLenum f = cmp ? GL_LINEAR : GL_NEAREST;
       glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, f);
       glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, f);
@@ -2311,6 +2534,7 @@ struct Renderer {
     glVertexAttribPointer(1, 2, GL_FLOAT, 0, 32, (void *)8);
     glEnableVertexAttribArray(2);
     glVertexAttribPointer(2, 4, GL_FLOAT, 0, 32, (void *)16);
+    step(.54f);
   }
   void makeNoise() {  // R,G: tiling fbm   B: fine grain   A: fbm for cracks
     const int N = 512;
@@ -2481,7 +2705,7 @@ struct Renderer {
     for (int l = 0, n = N; n; l++, n /= 2) glTexImage3D(GL_TEXTURE_2D_ARRAY, l, GL_RGBA8, n, n, K, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
     glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
     glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameterf(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    setAniso(GL_TEXTURE_2D_ARRAY, 4);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
     for (int k = 0; k < K; k++) {
       Rng r(77 + k);
@@ -2639,6 +2863,21 @@ struct Renderer {
     glBindFramebuffer(GL_FRAMEBUFFER, t.fb);
     t.tex = makeTex(w, h, fmt, GL_RGBA, GL_FLOAT, nullptr);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, t.tex, 0);
+    // Some ES 3.0 drivers do not render 16F colour attachments (they need an
+    // EXT_color_buffer_float / half_float extension). Rather than leaving an
+    // incomplete framebuffer - which draws nothing at all - fall back to the
+    // one format every ES 3.0 device renders: RGBA8. The post passes just
+    // sample the texture, so they still run; the image loses its float range.
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+      glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, 0, 0);
+      glDeleteTextures(1, &t.tex);
+      t.tex = makeTex(w, h, GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+      glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, t.tex, 0);
+#ifdef __ANDROID__
+      __android_log_print(ANDROID_LOG_WARN, "GRIDLOCK02",
+                          "makeTarget fell back to RGBA8 (requested fmt=0x%x)", (unsigned)fmt);
+#endif
+    }
     if (dep) {
       t.depth = makeTex(w, h, GL_DEPTH_COMPONENT32F, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr, false);
       glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, t.depth, 0);
@@ -2666,6 +2905,21 @@ struct Renderer {
     glBindFramebuffer(GL_FRAMEBUFFER, msFb);
     glGenRenderbuffers(1, &msCol);
     glBindRenderbuffer(GL_RENDERBUFFER, msCol);
+#ifdef __ANDROID__
+    // ES 3.0 has no multisample textures (they arrived in ES 3.1) and no sample
+    // masks, so the main target is single-sample: float colour renderbuffer
+    // plus an ordinary depth texture the post passes sample directly.
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA16F, w, h);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, msCol);
+    // 16F colour needs an extension some devices lack; fall back to an RGBA8
+    // colour renderbuffer rather than leave the main screen incomplete.
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+      glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, w, h);
+    msDep = makeTex(w, h, GL_DEPTH_COMPONENT32F, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr, false);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, msDep, 0);
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "msFb status=0x%x (8cd5=complete) %dx%d",
+                        glCheckFramebufferStatus(GL_FRAMEBUFFER), w, h);
+#else
     glRenderbufferStorageMultisample(GL_RENDERBUFFER, 4, GL_RGBA16F, w, h);
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, msCol);
     glGenTextures(1, &msDep);
@@ -2673,13 +2927,26 @@ struct Renderer {
     glTexImage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_DEPTH_COMPONENT32F, w, h, GL_TRUE);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D_MULTISAMPLE, msDep,
                            0);  // a texture, so the post passes can read depth without a resolve
+#endif
     for (Target *t : {&hdr, &refl, &zT, &ssrT, &aoT, &aoB, &airT}) freeTarget(*t);
     for (auto &b : bloom) freeTarget(b);
     int hw = std::max(1, w / 2), hh = std::max(1, h / 2);
     hdr = makeTarget(w, h, GL_RGBA16F, false);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 5);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-    glGenerateMipmap(GL_TEXTURE_2D);
+    // Mipmaps on float colour attachments need EXT_texture_filter_minmax;
+    // on Android without it, keep LINEAR and skip the generation.
+#ifdef __ANDROID__
+    hdrMips = glHasExt("GL_EXT_texture_filter_minmax");
+#else
+    hdrMips = true;
+#endif
+    if (hdrMips) {
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 5);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+      glGenerateMipmap(GL_TEXTURE_2D);
+    } else {
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    }
     airT = makeTarget(std::max(1, w / 2), std::max(1, h / 2), GL_R11F_G11F_B10F, false);
     if (!eyeT.fb) eyeT = makeTarget(1, 1, GL_RGBA16F, false), lastHour = -9;
     refl = makeTarget(hw, hh, GL_RGBA16F, true);
@@ -3068,6 +3335,30 @@ struct Renderer {
   float budget = 13.5f;
   bool dozing = false;  // dozing: only a few pictures a second are made and the chip runs at its slowest, which says nothing about what it can do
   int tqTurn = 0;       // only one picture in four is timed: asking costs a break in the GPU's work
+#ifdef __ANDROID__
+  // ES 3.0 has no GL_TIME_ELAPSED: time one frame in four on the wall clock
+  // (glFinish included) so gpuMs - and with it pace()'s adaptive resolution -
+  // works here too.  Without this the controller never runs, every frame
+  // renders at full size, and under SwiftShader the host stays pegged until
+  // the guest's system_server watchdog reboots the emulator.
+  double clkT = 0;
+  static double wclock() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+  void clockStart() {
+    if (tqTurn = (tqTurn + 1) & 3, tqTurn) return;
+    glFinish();
+    clkT = wclock();
+  }
+  void clockStop() {
+    if (tqTurn) return;
+    glFinish();
+    float ms = (float)((wclock() - clkT) * 1000.0);
+    clkT = 0;
+    if (ms > .05f && ms < 60000.f) {  // SwiftShader frames take seconds; the desktop's 400ms cap would reject them all
+      gpuMs = gpuMs == 0 ? ms : lerp(gpuMs, ms, .2f);
+      pace();
+    }
+  }
+#else
   void clockStart() {
     if (tqTurn = (tqTurn + 1) & 3; tqTurn) return;
     if (!tq[0]) glGenQueries(4, tq);
@@ -3092,6 +3383,7 @@ struct Renderer {
     tqOn[tqAt] = true;
     tqAt = (tqAt + 1) & 3;
   }
+#endif
   bool lite =
       false;  // the last resort for slow graphics: coarser meshes sooner, no mirrored scene, no beams of light, no reflections of the screen on dry ground
   void pace() {
@@ -3122,6 +3414,21 @@ struct Renderer {
 
   void render(const View &v, vec3 focus, GLuint outFb, int outW, int outH) {
     clockStart();
+#ifdef __ANDROID__
+    // Per-phase wall-clock marks (cumulative from entry): which part of the
+    // frame actually costs what under SwiftShader.
+    auto pt0 = std::chrono::steady_clock::now();
+    auto ph = [&](const char *n) {
+      glFinish();
+      __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "  phase %s %lldms", n,
+                          (long long)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - pt0).count());
+    };
+#else
+    auto ph = [](const char *) {};
+#endif
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "  frame lights=%zu", lights.size());
+#endif
     mat4 P = mPersp(v.fov, (float)W / H, nearZ, farZ);
     vec3 fwd = norm(v.at - v.eye), upv = v.up;
     if (v.roll != 0) upv = qrot(qaxis(fwd, v.roll), upv);
@@ -3132,6 +3439,11 @@ struct Renderer {
     gridLights(v.eye);
     lights.clear();
     sortInsts();
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "  scene-info defN=%d insts=%zu fades=%zu",
+                          defN, insts.size(), fades.size());
+#endif
+    ph("env");
     // which shadow maps need work: the sun moves in steps of a thirtieth of a degree, the big maps take turns
     static const float R[CASC] = {12, 48, 175, 760}, SNAP[CASC] = {0, 8, 24, 110};
     static const int WAIT[CASC] = {0, 0, 14, 45};
@@ -3202,6 +3514,10 @@ struct Renderer {
     tex(TU_LIDX, GL_TEXTURE_2D, lIdx);
     tex(TU_REFL, GL_TEXTURE_2D, noise);
 
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "  scene-info mirror=%d lit=%d", (int)mirror, (int)lit);
+#endif
+    ph("cull");
     glEnable(GL_DEPTH_TEST);
     glDepthMask(GL_TRUE);
     glDisable(GL_BLEND);
@@ -3209,7 +3525,7 @@ struct Renderer {
     glDepthFunc(GL_LEQUAL);
     glEnable(GL_POLYGON_OFFSET_FILL);
     glPolygonOffset(1.6f, 2.f);
-    glEnable(GL_DEPTH_CLAMP);
+    enableDepthClamp();
     glViewport(0, 0, SM, SM);
     tex(TU_SHADOW, GL_TEXTURE_2D_ARRAY, 0);
     if (lit)
@@ -3243,9 +3559,10 @@ struct Renderer {
       cast(fr.rainM, true, nullptr, .6f);
     }  // what shelters the ground from the rain
     glDisable(GL_POLYGON_OFFSET_FILL);
-    glDisable(GL_DEPTH_CLAMP);
+    disableDepthClamp();
     tex(TU_SHADOW, GL_TEXTURE_2D_ARRAY, smTex);
     tex(TU_E, GL_TEXTURE_2D, roofTex);
+    ph("shadow");
 
     if (!parts.empty()) {
       glBindBuffer(GL_ARRAY_BUFFER, partVb);
@@ -3297,11 +3614,15 @@ struct Renderer {
       glScissor(rc[0], rc[1], rc[2], rc[3]);
       glClearColor(0, 0, 0, 0);
       glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
+#ifndef __ANDROID__
       glEnable(GL_CLIP_DISTANCE0);
+#endif
       see(Cull(RVP, true), all, rcam, px * 3, 0, 260);
       float w = (float)refl.w, h = (float)refl.h;
       opaque(low, RVP, rcam, w, h, inMirror);
+#ifndef __ANDROID__
       glDisable(GL_CLIP_DISTANCE0);
+#endif
       drawSky(RVP, rcam, w, h);
       glEnable(GL_BLEND);
       glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
@@ -3312,36 +3633,53 @@ struct Renderer {
       glDisable(GL_SCISSOR_TEST);
       tex(TU_REFL, GL_TEXTURE_2D, refl.tex);
     }
+    ph("mirror");
     // main view
     const float fw = (float)W, fh = (float)H;
     glBindFramebuffer(GL_FRAMEBUFFER, msFb);
     glViewport(0, 0, W, H);
     glClearColor(0, 0, 0, 0);
     glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
-    glEnable(GL_MULTISAMPLE);
+#ifndef __ANDROID__
+    glEnable(GL_MULTISAMPLE);  // not an ES enum (the headers never define it)
+#endif
     see(view, all, v.eye, px, 0, 1e9f, &veil);
     opaque(scene, VP, v.eye, fw, fh, inMain);
     if (!fades.empty()) {
-      static const GLbitfield some[] = {0, 1, 9, 11, 15};
-      glEnable(GL_SAMPLE_MASK);
+#ifndef __ANDROID__  // glSampleMaski/GL_SAMPLE_MASK are ES 3.1; the swap
+      static const GLbitfield some[] = {0, 1, 9, 11, 15};  // dissolve degrades
+      glEnable(GL_SAMPLE_MASK);                            // to plain draws
+#endif
       for (auto &q : fades) {
+#ifndef __ANDROID__
         const GLbitfield b = some[(int)(q.k * 4 + .5f)];
         glSampleMaski(0, q.rest ? 15 & ~b : b);
+#endif
         see(view, {q.m}, v.eye, px, 0, 1e9f, &veil);
         opaque(scene, VP, v.eye, fw, fh, {});
       }
+#ifndef __ANDROID__
       glDisable(GL_SAMPLE_MASK);
+#endif
     }
     auto thinly = [&](const std::function<void(const std::vector<Batch> &)> &draw) {
-      static const GLbitfield some[] = {11, 9, 1};
+#ifndef __ANDROID__  // per-sample thin-geometry splits need ES 3.1 masks;
+      static const GLbitfield some[] = {11, 9, 1};  // Android draws all groups
+#endif                                              // with depth testing instead
       if (!any) return;
+#ifndef __ANDROID__
       glEnable(GL_SAMPLE_MASK);
+#endif
       for (int k = 0; k < 3; k++)
         if (!inThin[k].empty()) {
+#ifndef __ANDROID__
           glSampleMaski(0, some[k]);
+#endif
           draw(inThin[k]);
         }
+#ifndef __ANDROID__
       glDisable(GL_SAMPLE_MASK);
+#endif
     };
     thinly([&](const std::vector<Batch> &b) {
       see(view, {}, v.eye, px);
@@ -3379,9 +3717,14 @@ struct Renderer {
     if (cw > 0 && sunCol.x > .3f) ss = {c.x / cw * .5f + .5f, c.y / cw * .5f + .5f, sat(dot(fwd, sun) * 2.f - .4f) * sat(sunCol.x)};
     glDisable(GL_DEPTH_TEST);
     auto tri = [] { glDrawArrays(GL_TRIANGLES, 0, 3); };
+    ph("scene");
     full(zT);
     linz.use();
+#ifdef __ANDROID__
+    tex(TU_C, GL_TEXTURE_2D, msDep);
+#else
     tex(TU_C, GL_TEXTURE_2D_MULTISAMPLE, msDep);
+#endif
     linz.m("uP", P);
     tri();
     tex(TU_B, GL_TEXTURE_2D, zT.tex);
@@ -3396,7 +3739,8 @@ struct Renderer {
     };
     if (raining || ((river || fr.envA.x > .05f) && !lite)) {  // wet streets, open water and, after dark, polished asphalt mirror what is on the screen
       tex(TU_A, GL_TEXTURE_2D, hdr.tex);
-      glGenerateMipmap(GL_TEXTURE_2D);
+      // Only generate mipmaps where the driver supports them (see resize()).
+      if (hdrMips) glGenerateMipmap(GL_TEXTURE_2D);
       full(ssrT);
       common(ssr, v.eye, (float)ssrT.w, (float)ssrT.h);
       ssr.m("uVP", VP);
@@ -3435,6 +3779,7 @@ struct Renderer {
       lastEye = v.eye;
       lastHour = gEnv.hour;
       lastT = gTime;
+      ph("postz");
       full(eyeT);
       common(meter, v.eye, 1, 1);
       meter.f("uRate", cut ? 1.f : 1 - expf(-1.4f * dt));
@@ -3447,6 +3792,7 @@ struct Renderer {
       glDisable(GL_BLEND);
       tex(TU_METER, GL_TEXTURE_2D, eyeT.tex);
     }
+    ph("meter");
     full(aoT);
     common(ao, v.eye, (float)aoT.w, (float)aoT.h);
     ao.m("uP", P);
@@ -3456,6 +3802,7 @@ struct Renderer {
     tex(TU_A, GL_TEXTURE_2D, aoT.tex);
     blur.v3("uSunS", ss);
     tri();
+    ph("ao");
     down.use();
     for (int i = 0; i < BL; i++) {
       full(bloom[i]);
@@ -3472,6 +3819,7 @@ struct Renderer {
       tri();
     }
     glDisable(GL_BLEND);
+    ph("bloom");
     glBindFramebuffer(GL_FRAMEBUFFER, outFb);
     glViewport(0, 0, outW, outH);
     glBindVertexArray(emptyVao);
@@ -3488,6 +3836,7 @@ struct Renderer {
     post.f("uNear", nearZ);
     post.f("uFar", farZ);
     tri();
+    ph("post");
     clockStop();
   }
   vec3 roofAt{1e9f, 0, 0};
@@ -3499,6 +3848,10 @@ static Renderer R;
 //     Core Graphics paints every shop sign, poster and tag into one atlas at
 //     start-up, and bakes the HUD typefaces.
 // ============================================================================
+
+#ifdef __ANDROID__
+#include "android_text.h"  // CGContext/CGRect shim + stroke font (replaces CoreGraphics/CoreText)
+#endif
 
 static const char *F_COND = "HelveticaNeue-CondensedBlack", *F_HELV = "Helvetica-Bold", *F_MARK = "MarkerFelt-Wide", *F_IMPACT = "Impact",
                   *F_FUTURA = "Futura-CondensedExtraBold", *F_COPPER = "Copperplate-Bold", *F_BRUSH = "BrushScriptMT", *F_ROCK = "Rockwell-Bold",
@@ -3547,6 +3900,34 @@ struct Paint {  // thin drawing helper around a CGContext, y up, pixels
     CGContextFillPath(g);
   }
   // Centred text, shrunk to fit maxW. align: -1 left, 0 centre, 1 right. outline > 0 draws a stroke behind the fill.
+#ifdef __ANDROID__
+  void text(const char *str, const char * /*font*/, float size, float x, float y, unsigned c, float maxW = 1e9f, int align = 0, unsigned oc = 0,
+            float outline = 0, float rot = 0) {
+    // The stroke font is 6 units wide and 6 units tall; size is the cap height in px.
+    float scale = size / 6.f;
+    float W = 0;
+    for (const char *q = str; *q; q++) W += strokeFontAdv((unsigned char)*q) * scale;
+    if (W > maxW) scale *= maxW / W, W = maxW;
+    CGContextSaveGState(g);
+    CGContextTranslateCTM(g, x, y);
+    CGContextRotateCTM(g, rot);
+    float ox = align < 0 ? 0 : align > 0 ? -W : -W * .5f;
+    // Two passes: outline strokes (thicker) behind the fill strokes.
+    for (int pass = 0; pass < 2; pass++) {
+      if (pass == 0 && outline <= 0) continue;
+      vec3 col3 = rgb(pass ? c : oc);
+      CGContextSetRGBStrokeColor(g, col3.x, col3.y, col3.z, 1);
+      float pen = ox;
+      for (const char *q = str; *q; q++) {
+        int ch = (unsigned char)*q;
+        if (ch >= 32 && ch < 127) drawStrokeGlyph(g, ch, pen, -3.f * scale, scale, pass ? 1.05f * scale : std::max(1.f, outline));
+        pen += strokeFontAdv(ch) * scale;
+      }
+    }
+    CGContextRestoreGState(g);
+  }
+#else
+  // align: -1 left, 0 centre, 1 right. outline > 0 draws a stroke behind the fill.
   void text(const char *s, const char *font, float size, float x, float y, unsigned c, float maxW = 1e9f, int align = 0, unsigned oc = 0, float outline = 0,
             float rot = 0) {
     CFStringRef fs = CFStringCreateWithCString(nullptr, font, kCFStringEncodingUTF8), str = CFStringCreateWithCString(nullptr, s, kCFStringEncodingUTF8);
@@ -3588,6 +3969,7 @@ struct Paint {  // thin drawing helper around a CGContext, y up, pixels
     CFRelease(fs);
     CFRelease(str);
   }
+#endif
 };
 
 struct Atlas {  // pages of a texture array. A UV's page is the whole part of its u, so any mesh can use any page
@@ -3597,7 +3979,11 @@ struct Atlas {  // pages of a texture array. A UV's page is the whole part of it
   std::vector<CGContextRef> ctx;
   int cx = 4, cy = 4, rowH = 0;
   void turn() {
+#ifdef __ANDROID__
+    page.push_back(new uint8_t[BYTES]());  // zeroed; mmap is not available on Android
+#else
     page.push_back((uint8_t *)mmap(nullptr, BYTES, PROT_READ | PROT_WRITE, MAP_ANON | MAP_PRIVATE, -1, 0));
+#endif
     CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
     ctx.push_back(CGBitmapContextCreate(page.back(), N, N, 8, N * 4, cs, kCGImageAlphaPremultipliedLast));
     CGColorSpaceRelease(cs);
@@ -3644,14 +4030,18 @@ struct Atlas {  // pages of a texture array. A UV's page is the whole part of it
       glTexSubImage3D(GL_TEXTURE_2D_ARRAY, 0, 0, 0, (GLint)k, N, N, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
       glFinish();
       CGContextRelease(ctx[k]);
+#ifdef __ANDROID__
+      delete[] px;
+#else
       munmap(px, BYTES);
+#endif
     }  // from the system and back to it: freed the usual way these pages would stay with the program
     glGenerateMipmap(GL_TEXTURE_2D_ARRAY);
     glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
     glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    glTexParameterf(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAX_ANISOTROPY_EXT, 16);
+    setAniso(GL_TEXTURE_2D_ARRAY, 16);
     page.clear();
     ctx.clear();
     page.shrink_to_fit();
@@ -3680,8 +4070,38 @@ struct UI {
     CGContextRef g = CGBitmapContextCreate(px.data(), N, N, 8, N, cs, kCGImageAlphaNone);
     CGColorSpaceRelease(cs);
     CGContextSetGrayFillColor(g, 1, 1);
-    const char *names[] = {F_COND, F_MARK, F_VCR};
     int cx = 4, cy = 4, row = 0;
+#ifdef __ANDROID__
+    // One stroke font stands in for all three faces; the HUD does not tell.
+    const float scale = BAKE / 6.f;
+    for (int f = 0; f < T_COUNT; f++) {
+      cap[f] = .72f;
+      for (int c = 32; c < 127; c++) {
+        float minx, miny, maxx, maxy;
+        strokeFontBounds(c, minx, miny, maxx, maxy);
+        int w = (int)ceil((maxx - minx) * scale) + 6, h = (int)ceil((maxy - miny) * scale) + 6;
+        if (cx + w + 4 > N) {
+          cx = 4;
+          cy += row + 4;
+          row = 0;
+        }
+        CGContextSetRGBStrokeColor(g, 1, 1, 1, 1);
+        drawStrokeGlyph(g, c, cx + 3 - minx * scale, cy + 3 - miny * scale, scale, 1.05f * scale);
+        gl[f][c - 32] = {(float)cx / N,
+                         (float)(N - cy - h) / N,
+                         (float)(cx + w) / N,
+                         (float)(N - cy) / N,
+                         w / BAKE,
+                         h / BAKE,
+                         (float)(minx * scale - 3) / BAKE,
+                         (float)(miny * scale - 3) / BAKE,
+                         (float)(strokeFontAdv(c) * scale) / BAKE};
+        cx += w + 4;
+        row = std::max(row, h);
+      }
+    }
+#else
+    const char *names[] = {F_COND, F_MARK, F_VCR};
     for (int f = 0; f < T_COUNT; f++) {
       CFStringRef s = CFStringCreateWithCString(nullptr, names[f], kCFStringEncodingUTF8);
       CTFontRef ft = CTFontCreateWithName(s, BAKE, nullptr);
@@ -3717,6 +4137,7 @@ struct UI {
       }
       CFRelease(ft);
     }
+#endif
     words();
     CGContextRelease(g);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
@@ -42324,7 +42745,13 @@ struct Mixer {
   Radio radio;
   std::atomic<bool> music{true};
   std::atomic<int> station{0};
+#ifndef __ANDROID__
   AudioUnit unit = nullptr;
+#else
+  AAudioStream *aaudio = nullptr;
+  std::atomic<bool> aaudioUp{false};
+  std::vector<float> aL, aR;  // de-interleaved render buffers for the AAudio callback
+#endif
   std::vector<Wave> bank[SX_N];
   std::atomic<bool> up[SX_N] = {}, songUp{false}, talkUp{false};
   Wave song, babble[4];
@@ -43353,9 +43780,68 @@ struct Audio : Mixer {
     crew.clear();
   }
   void render(float *L, float *Rr, int n) {
+#if defined(__APPLE__)
     while (!unit && !settled()) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+#elif defined(__ANDROID__)
+    while (!aaudioUp.load() && !settled()) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+#endif
     Mixer::render(L, Rr, n);
   }  // offline: waits for the sounds to be made
+#ifdef __ANDROID__
+  static int aaudioCb(AAudioStream *stream, void *userData, void *audioData, int numFrames) {
+    Audio *self = (Audio *)userData;
+    float *out = (float *)audioData;
+    if (numFrames <= 0 || !out) return 0;
+    if ((int)self->aL.size() < numFrames) {
+      self->aL.resize(numFrames);
+      self->aR.resize(numFrames);
+    }
+    self->Mixer::render(self->aL.data(), self->aR.data(), numFrames);
+    for (int i = 0; i < numFrames; i++) {
+      out[i * 2] = self->aL[i];
+      out[i * 2 + 1] = self->aR[i];
+    }
+    (void)stream;
+    return 0;
+  }
+  static void aaudioErrorCb(AAudioStream *, void *, int) {}
+  void start() {
+    prepare();
+    radio.start((double)(time(nullptr) % 90000));
+    if (aaudio) return;
+    AAudioStreamBuilder *builder = nullptr;
+    if (AAudio_createStreamBuilder(&builder) != AAUDIO_OK || !builder) return;
+    AAudioStreamBuilder_setFormat(builder, AAUDIO_FORMAT_PCM_FLOAT);
+    AAudioStreamBuilder_setChannelCount(builder, 2);
+    AAudioStreamBuilder_setSampleRate(builder, (int)SR);
+    AAudioStreamBuilder_setDataCallback(builder, aaudioCb, this);
+    AAudioStreamBuilder_setErrorCallback(builder, aaudioErrorCb, nullptr);
+    AAudioStream *stream = nullptr;
+    if (AAudioStreamBuilder_openStream(builder, &stream) == AAUDIO_OK && stream) {
+      aaudio = stream;
+      aaudioUp.store(true);
+      if (AAudioStream_requestStart(stream) != AAUDIO_OK) {
+        AAudioStream_close(stream);
+        aaudio = nullptr;
+        aaudioUp.store(false);
+      }
+    } else {
+      aaudioUp.store(false);
+    }
+    AAudioStreamBuilder_delete(builder);
+  }
+  void stop() {
+    if (aaudio) {
+      AAudioStream_requestStop(aaudio);
+      AAudioStream_close(aaudio);
+      aaudio = nullptr;
+      aaudioUp.store(false);
+    }
+    job = SX_N + 3;
+    join();
+    radio.stop();
+  }
+#else
   static OSStatus cb(void *self, AudioUnitRenderActionFlags *, const AudioTimeStamp *, UInt32, UInt32 n, AudioBufferList *io) {
     if (io->mNumberBuffers < 2) {
       for (UInt32 i = 0; i < io->mNumberBuffers; i++) memset(io->mBuffers[i].mData, 0, io->mBuffers[i].mDataByteSize);
@@ -43398,6 +43884,7 @@ struct Audio : Mixer {
     join();
     radio.stop();
   }
+#endif
   ~Audio() { stop(); }
 };
 static Audio snd;
@@ -62745,7 +63232,7 @@ struct Moments {
     const Moment *m = best();
     cueT += dt;
     if (m && !m->trick && m->id != seen && m->worth > .42f && t - m->t1 > -60 && t - m->t1 < 400) {
-      if (gDash.tipT <= 0 || gDash.tip.empty()) gDash.hint("Z: Replay: " + m->title, 4);
+      if (gDash.tipT <= 0 || gDash.tip.empty()) gDash.hint("REPLAY: " + m->title, 4);
       seen = m->id;
       cueT = 0;
     }
@@ -65653,7 +66140,7 @@ struct Places {
       if (q.price) {
         if (i == buy && (gDash.tipT <= 0 || gDash.tip.compare(0, 7, "That is")))
           gDash.hint(full(q.kind) ? std::string(label(q.kind)) + (q.kind == PU_FOOD ? ": you are not hungry" : ": you are wearing one")
-                                  : fmt("E: %s, $%ld", label(q.kind), q.price),
+                                  : fmt("Tap to buy %s, $%ld", label(q.kind), q.price),
                      .2f);
         if (i == buy && gKeys.act && !full(q.kind) && spend(q.price)) {
           gKeys.act = false;
@@ -65717,7 +66204,7 @@ struct Places {
         if (hero.heat > 0)
           gDash.hint("Not with the police behind you. Your landlady has rules.", .2f);
         else {
-          gDash.hint("E: go upstairs, sleep six hours", .2f);
+          gDash.hint("Sleep upstairs six hours", .2f);
           if (gKeys.act) {
             gKeys.act = false;
             dip([] {
@@ -65739,7 +66226,7 @@ struct Places {
             if ((q.kind == PR_HOTDOG || q.kind == PR_CART) && !q.broken && near2(q.p, hero.p, 2.3f, 1.5f)) near_ = i;
           }
       if (near_ >= 0) {
-        gDash.hint(full(PU_FOOD) ? "Hot dog: you are not hungry" : "E: hot dog, $3. Breakfast, lunch, first aid.", .2f);
+        gDash.hint(full(PU_FOOD) ? "Hot dog: you are not hungry" : "Tap to buy a hot dog, $3. Breakfast, lunch, first aid.", .2f);
         if (gKeys.act && !full(PU_FOOD) && spend(3)) {
           gKeys.act = false;
           take(PU_FOOD);
@@ -65879,7 +66366,7 @@ struct Places {
       earned += d;
       snd.play(SX_CASH, .7f);
       snd.play(SX_CHEER, .8f);
-      gDash.say(fmt("%s  %d/%d", j.name, jumps, JUMP_N), fmt("%.0f ft, %.1f s in the air. $%s. Z: watch it again", flyD * 3.28f, airT, commas(d).c_str()),
+      gDash.say(fmt("%s  %d/%d", j.name, jumps, JUMP_N), fmt("%.0f ft, %.1f s in the air. $%s. Tap REPLAY to watch it again", flyD * 3.28f, airT, commas(d).c_str()),
                 0xffd84a, 4.5f);
       if (jumps == JUMP_N) pay(15000, "Every jump in two states");
     } else
@@ -67167,8 +67654,8 @@ void Missions::script(float dt) {
           cnt = (int)sk8.recent.size();
           num[0] = (float)sk8.score;
         }
-        task("Show Mina a kickflip: SPACE to jump, then J");
-        if (hero.mode != PM_BOARD) task("Press G to get on the board");
+        task("Show Mina a kickflip: JUMP, then tap STICK for a kickflip");
+        if (hero.mode != PM_BOARD) task("Tap RIDE to get on the board");
         static const char *flips[] = {"flip", "Flip", "hove", "mpossible"};
         bool f = false;
         for (auto &n : sk8.cb.names)
@@ -67179,7 +67666,7 @@ void Missions::script(float dt) {
           phone(C_MINA, "He wrote something down! Now something with metal. The blue rail, right in front of you.");
           snd.play(SX_CHEER, .4f);
         }
-        goal({-23.5f, 1, 1.2f}, "Grind the blue rail: roll alongside, hold and release SPACE", 1.2f);
+        goal({-23.5f, 1, 1.2f}, "Grind the blue rail: roll alongside, hold MANUAL and let go", 1.2f);
         if (sk8.st == SK_GRIND || (hero.mode == PM_BIKE && sk8.st == SK_GRIND)) next();
       } else {
         if (fresh) {
@@ -67216,11 +67703,11 @@ void Missions::script(float dt) {
         if (!goons.empty() && near2(guard, hero.p, 9, 3) && num[6] == 0) {
           num[6] = 1;
           police.rouse(goons[0], "Hey! No ticket, no taxi!");
-          hint_("[J] punch, or hold [SHIFT] and run for the cab", 6);
+          hint_("Tap ACT to punch, or SPRINT for the cab", 6);
         }
         if (Vehicle *c = veh(0)) {
           gDash.goal = c->p;
-          if (near2(c->p, hero.p, 7)) gDash.hint("F: get in", .2f);
+          if (near2(c->p, hero.p, 7)) gDash.hint("Tap RIDE to get in", .2f);
         }
         if (aboard(0)) next();
       } else if (st == 2) {
@@ -67370,7 +67857,7 @@ void Missions::script(float dt) {
         need(0, VK_BMX, DEF[3].at + vec3{2.2f, 0, -2.4f}, PI / 2, rgb(0x1a9a4a));
       } else if (st == 1) {
         need(0, VK_BMX, DEF[3].at + vec3{2.2f, 0, -2.4f}, PI / 2, rgb(0x1a9a4a));
-        if (atWheel(0, "Get on the BMX: press F") || (hero.mode == PM_BIKE && driving(VK_BMX))) {
+        if (atWheel(0, "Get on the BMX") || (hero.mode == PM_BIKE && driving(VK_BMX))) {
           num[0] = DROP_T[0];
           next();
         }
@@ -67441,7 +67928,7 @@ void Missions::script(float dt) {
         if (hero.veh < 0 && race.count <= 0) {
           if ((num[1] += dt) > 14) regate();
           atWheel(0, "Back on the bike!");
-          if (hero.mode != PM_RAGDOLL) gDash.hint("F: pick the bike up", .2f);
+          if (hero.mode != PM_RAGDOLL) gDash.hint("Tap RIDE to pick the bike up", .2f);
         } else
           num[1] = 0;
         bool on = hero.veh >= 0;
@@ -67485,7 +67972,7 @@ void Missions::script(float dt) {
         if (atWheel(0, "Get on the red motorcycle")) {
           goal({-300, 2, 961}, "Full throttle up the ramp and over the gap. Do not steer", 2);
           if (hero.p.x < -300 && hero.p.y > 1.6f) next();
-          if (t > 9 && t < 9.02f) hint_("Line up with the boards and hold W all the way to the top");
+          if (t > 9 && t < 9.02f) hint_("Line up with the boards and push GAS all the way to the top");
         }
       } else if (st == 2) {
         if (fresh) {
@@ -67526,8 +68013,8 @@ void Missions::script(float dt) {
           say(C_VIC, "CUT! PRINT IT! Did we get it? DID WE GET IT? Dex, roll the tape!");
           num[4] = (float)(replay.started);
         }
-        noGoal("Press Z: watch the dailies");
-        gDash.hint("Z: play back the stunt", .2f);
+        noGoal("REPLAY: watch the dailies");
+        gDash.hint("REPLAY: play the stunt back", .2f);
         if ((float)replay.started != num[4] && !replay.on)
           next(5);
         else if (t > 25)
@@ -68771,7 +69258,7 @@ void Missions::offers(float dt) {
     if (!free_ || restT > 0) continue;
     if (near2(spot, hero.p, hero.riding() ? 5.f : 1.7f) && len(hero.v) < (hero.riding() ? 1.5f : 6.f)) {
       if (d.phone && m) {
-        gDash.hint("E: answer the phone", .2f);
+        gDash.hint("Tap the phone to answer it", .2f);
         if (!gKeys.act || hero.veh >= 0) continue;
         gKeys.act = false;
       }
@@ -68803,7 +69290,7 @@ void Missions::idle(float dt) {
       gDash.hint(std::string(name) + ": " + need_, .2f);
       return false;
     }
-    gDash.hint("E: " + what, .2f);
+    gDash.hint("Tap it: " + what, .2f);
     if (!gKeys.act) return false;
     gKeys.act = false;
     return true;
@@ -68850,7 +69337,7 @@ void Missions::idle(float dt) {
     }
   if (c && (c->kind == VK_CAB || c->kind == VK_POLICE) && !c->wrecked && restT <= 0) {
     giftT = giftT < 0 ? 0 : giftT + dt;
-    if (giftT < 7) gDash.hint(c->kind == VK_CAB ? "E: start a taxi shift" : "E: answer police calls", .2f);
+    if (giftT < 7) gDash.hint(c->kind == VK_CAB ? "Tap RIDE to start a taxi shift" : "Tap RIDE to answer the call", .2f);
     if (gKeys.act) {
       gKeys.act = false;
       sideBegin(c->kind == VK_CAB ? TAXI : VIGIL);
@@ -68899,7 +69386,7 @@ void Missions::step(float dt) {
     }
     if (owns.size() > 1 && cur < 0 && hero.mode == PM_FOOT && D < 7 && gift.i >= 0) {
       const size_t next = (pick + 1) % owns.size();
-      gDash.hint(fmt("E: swap it for your %s", VEH[owns[next].first].name), .2f);
+      gDash.hint(fmt("Tap RIDE to swap for your %s", VEH[owns[next].first].name), .2f);
       if (gKeys.act) {
         gKeys.act = false;
         snd.play(SX_DOOR);
@@ -68922,7 +69409,7 @@ void Missions::step(float dt) {
   }
   if (failT > 0 && cur < 0 && !hero.dead && !hero.busted) {
     failT -= dt;
-    gDash.hint(save.m == failed ? "T: try again from the last stop" : "T: try again", .2f);
+    gDash.hint(save.m == failed ? "Tap RETRY to try again from the last stop" : "Tap RETRY to try again", .2f);
     if (gKeys.retry) {
       failT = 0;
       begin(failed, true, true);
@@ -69148,8 +69635,41 @@ struct Ink {
     };
     std::vector<Job> job;
     const float SS = 2;  // drawn at twice the size, then measured
-    static const char *names[FN_N] = {"HelveticaNeue-CondensedBold", F_COND, F_IMPACT, F_MARK, "DINCondensed-Bold", F_VCR};
     static const float E[FN_N] = {60, 64, 104, 76, 80, 52}, RM[FN_N] = {11, 10, 15, 12, 13, 9};
+#ifdef __ANDROID__
+    for (int f = 0; f < FN_N; f++) {
+      em[f] = E[f];
+      rim[f] = RM[f];
+      cap[f] = .72f;
+      for (int c = 32; c < 127; c++) {
+        int k = f == FN_STEN && c >= 'a' && c <= 'z' ? c - 32 : c;
+        float minx, miny, maxx, maxy;
+        strokeFontBounds(k, minx, miny, maxx, maxy);
+        Glyph &o = gl[f][c - 32];
+        float e = E[f] * SS, r = RM[f] * SS, sc = e / 6.f;
+        o.adv = strokeFontAdv(k) / 6.f;
+        if (c == 32 || k != c) continue;
+        Job j;
+        j.w = (int)ceil(((maxx - minx) * sc + 2 * r) / SS) + 1;
+        j.h = (int)ceil(((maxy - miny) * sc + 2 * r) / SS) + 1;
+        j.rim = RM[f];
+        j.out = &o;
+        o.w = j.w / E[f];
+        o.h = j.h / E[f];
+        o.ox = (minx * sc - r) / e;
+        o.oy = (miny * sc - r) / e;
+        const float px = r - minx * sc, py = r - miny * sc;
+        const CGRect bb = CGRectMake(minx * sc, miny * sc, (maxx - minx) * sc, (maxy - miny) * sc);
+        j.draw = [=](CGContextRef g) {
+          CGContextSetRGBStrokeColor(g, 1, 1, 1, 1);
+          drawStrokeGlyph(g, k, px, py, sc, 1.05f * sc);
+          if (f == FN_STEN) bridges(g, (char)c, bb, e);
+        };
+        job.push_back(j);
+      }
+    }
+#else
+    static const char *names[FN_N] = {"HelveticaNeue-CondensedBold", F_COND, F_IMPACT, F_MARK, "DINCondensed-Bold", F_VCR};
     std::vector<CTFontRef> fonts;
     for (int f = 0; f < FN_N; f++) {
       CFStringRef s = CFStringCreateWithCString(nullptr, names[f], kCFStringEncodingUTF8);
@@ -69190,6 +69710,7 @@ struct Ink {
         job.push_back(j);
       }
     }
+#endif
     for (int i = 0; i < IC_N; i++) {
       Job j;
       j.w = j.h = 96 + 2 * IRIM;
@@ -69255,7 +69776,9 @@ struct Ink {
       j.out->v1 = (float)(j.y + j.h) / NH;
     });
     for (int c = 'a'; c <= 'z'; c++) gl[FN_STEN][c - 32] = gl[FN_STEN][c - 64];
+#ifndef __ANDROID__
     for (auto f : fonts) CFRelease(f);
+#endif
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
     tex = makeTex(N, NH, GL_R8, GL_RED, GL_UNSIGNED_BYTE, out.data());
     glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
@@ -69529,7 +70052,13 @@ struct Ink {
   }
   void init() {
     bake();
+#ifdef __ANDROID__
+    gridlockProgress("bake done");
+#endif
     prog = makeProg("ink", VS_INK, FS_INK, "", false, false);
+#ifdef __ANDROID__
+    gridlockProgress("ink prog done");
+#endif
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
     glBindVertexArray(vao);
@@ -69829,6 +70358,16 @@ struct Ink {
     }
     return x - x0 - s * .22f;
   }
+
+  // A touch control: a rounded dark pill with the control's name on it, drawn like one of the on-screen buttons.
+  float pillW(const std::string &s, float p) const { return width(FN_CAPS, p, s) + p * 1.42f; }
+  float pill(float x, float y, const std::string &s, float p = 13, bool hot = false) {
+    float w = pillW(s, p), h = p * 1.58f;
+    shade(x - 1.5f, y - h * .5f + p * .16f, w + 3, h, h * .30f, 4, C(0, .38f));
+    box(x, y - h * .5f, w, h, h * .30f, C(hot ? 0xfbb51c : 0x181620), {0, 0, 0, -1}, 1.5f, C(0xffffff, .72f));
+    text(FN_CAPS, p, x + w * .5f, y, C(hot ? 0x241a02 : 0xefe9dc), s, 0);
+    return w;
+  }
   void plate(float x, float y, float w, float h, float a = .78f, float r = 7) {
     shade(x - 2, y, w + 4, h + 4, r + 2, 7, C(0, .30f * a));
     box(x, y, w, h, r, C(NIGHT, a), C(0x1a1720, a));
@@ -69849,7 +70388,7 @@ static Ink ink;
 // ---- what every key does, by what the player is doing ----
 enum Guide { GU_FOOT, GU_BOARD, GU_BMX, GU_MOTO, GU_CAR, GU_SWIM, GU_TAPE, GU_N };
 struct KeyRow {
-  const char *k, *d;
+  const char *k, *d;  // k: the on-screen control (a pill label), d: what it does
 };
 struct KeyGroup {
   const char *name;
@@ -69863,119 +70402,73 @@ struct KeySheet {
 };  // brief: the strip at the foot of the screen, most important first
 static const KeySheet &keySheet(int g) {
   static const KeyGroup GAME = {"GAME",
-                                {{"M", "City map"},
-                                 {"TAB", "This list"},
-                                 {"P", "Pause, options"},
-                                 {"Z", "Replay"},
-                                 {"C", "Camera"},
-                                 {"B", "Music on / off"},
-                                 {"CMD F", "Full screen"}}},
+                                {{"II", "Pause, options"},
+                                 {"CAM", "Camera"},
+                                 {"MAP", "City map"},
+                                 {"REPLAY", "Replay the last stunt"}}},
                         DIAL = {"GAME",
-                                {{"M", "City map"},
-                                 {"TAB", "This list"},
-                                 {"P", "Pause, options"},
-                                 {"Z", "Replay"},
-                                 {"C", "Camera"},
-                                 {"B", "Next radio station"},
-                                 {"CMD F", "Full screen"}}};
+                                {{"II", "Pause, options"},
+                                 {"CAM", "Camera"},
+                                 {"MAP", "City map"},
+                                 {"REPLAY", "Replay the last trick"}}};
   static const KeySheet S[GU_N] = {
       {"ON FOOT",
        IC_WALK,
-       {{"W A S D", "Move"}, {"SHIFT", "Sprint"}, {"SPACE", "Jump"}, {"F", "Take a ride"}, {"G", "Skateboard"}, {"J", "Punch"}, {"M", "Map"}},
+       {{"STICK", "Move"}, {"JUMP", "Jump"}, {"RIDE", "Take a ride"}, {"BOARD", "Skateboard"}, {"ACT", "Go in, talk"}, {"FIRE", "Punch, fire"}},
        {{"MOVE",
-         {{"W A S D", "Walk"}, {"SHIFT", "Sprint"}, {"SPACE", "Jump, climb, vault"}, {"X", "Crouch, sneak"}, {"MOUSE", "Look around"}, {"V", "Look back"}}},
-        {"RIDES, SHOPS", {{"F", "Get in, steal it"}, {"G", "Drop the skateboard"}, {"E", "Buy, answer, go in"}}},
+         {{"STICK", "Walk"}, {"SPRINT", "Sprint"}, {"JUMP", "Jump, climb, vault"}, {"LOOK", "Look around"}, {"BACK", "Look back"}}},
+        {"RIDES, SHOPS", {{"RIDE", "Get in, steal it"}, {"BOARD", "Drop the skateboard"}, {"ACT", "Buy, answer, go in"}}},
         {"FIGHT",
-         {{"J", "Punch, swing, fire"},
-          {"K", "Kick"},
-          {"Q", "Aim, tap: next target"},
-          {"1 2 3 4", "Fists, bat, pistol, SMG"},
-          {"CLICK", "Left fires, right aims"}}},
+         {{"FIRE", "Punch, swing, fire"},
+          {"AIM", "Aim"}}},
         GAME}},
       {"SKATEBOARD",
        IC_BOARD,
-       {{"W", "Push"}, {"A D", "Steer"}, {"SPACE", "Ollie"}, {"J K L", "Flips"}, {"N M", "Grabs"}, {"SHIFT", "Manual"}, {"G", "Step off"}},
+       {{"STICK", "Push"}, {"JUMP", "Ollie"}, {"MANUAL", "Manual"}, {"ACT", "Grab bumper"}, {"BOARD", "Step off"}},
        {{"RIDE",
-         {{"W", "Push"},
-          {"S", "Brake"},
-          {"A D", "Steer, spin in the air"},
-          {"SPACE", "Hold, let go to ollie"},
-          {"SHIFT", "Hold: manual, W S balance"},
-          {"A D", "Balance on a rail"},
-          {"E", "Grab a car's bumper"}}},
-        {"FLIPS IN THE AIR",
-         {{"J", "Kickflip"},
-          {"K", "Heelflip"},
-          {"L", "Shove-it"},
-          {"U", "360 flip"},
-          {"I", "Hardflip"},
-          {"O", "Impossible"},
-          {"N", "Hold: indy grab"},
-          {"M", "Hold: method grab"}}},
-        {"BOARD", {{"G", "Step off"}, {"F", "Take a ride"}, {"R", "Back to the block"}}},
+         {{"STICK", "Push, steer"},
+          {"JUMP", "Hold, let go: ollie"},
+          {"MANUAL", "Hold: manual"},
+          {"STICK", "Balance on a rail, spin in the air"},
+          {"ACT", "Grab a car's bumper"}}},
+        {"BOARD", {{"BOARD", "Step off"}, {"RIDE", "Take a ride"}, {"BACK", "Back to the block"}}},
         GAME}},
       {"BMX",
        IC_BMX,
-       {{"W", "Pedal"}, {"A D", "Steer"}, {"SPACE", "Hop"}, {"J K L", "Tricks"}, {"SHIFT", "Manual"}, {"F", "Get off"}, {"M", "Map"}},
+       {{"STICK", "Pedal"}, {"JUMP", "Hop"}, {"MANUAL", "Manual"}, {"EXIT", "Get off"}, {"CAM", "Camera"}},
        {{"RIDE",
-         {{"W", "Pedal"},
-          {"S", "Brake"},
-          {"A D", "Steer, spin in the air"},
-          {"SPACE", "Hold, let go: bunny hop"},
-          {"SHIFT", "Manual, W S balance"},
-          {"SPACE", "Hold at a wall: wall ride"},
-          {"A D", "Balance on a rail"}}},
-        {"IN THE AIR",
-         {{"S", "Backflip"},
-          {"W", "Frontflip"},
-          {"J", "Barspin"},
-          {"K", "Tailwhip"},
-          {"L", "Hold: tabletop"},
-          {"U", "Hold: superman"},
-          {"I", "Hold: can-can"},
-          {"O", "Hold: no-hander"},
-          {"N", "Hold: x-up"},
-          {"M", "Hold: no-footer"}}},
-        {"BIKE", {{"F", "Get off"}, {"H", "Bell"}, {"V", "Look back"}}},
-        GAME}},
+         {{"STICK", "Pedal, steer"},
+          {"JUMP", "Hold, let go: bunny hop"},
+          {"MANUAL", "Hold: manual"},
+          {"JUMP", "Hold at a wall: wall ride"},
+          {"STICK", "Balance on a rail, spin in the air"}}},
+        {"BIKE", {{"EXIT", "Get off"}, {"HORN", "Bell"}, {"BACK", "Look back"}}},
+        DIAL}},
       {"MOTORCYCLE",
        IC_MOTO,
-       {{"W", "Gas"}, {"S", "Brake"}, {"A D", "Lean"}, {"SPACE", "Slide"}, {"SHIFT", "Wheelie"}, {"F", "Get off"}, {"B", "Radio"}, {"M", "Map"}},
+       {{"GAS", "Gas"}, {"BRAKE", "Brake"}, {"STEER", "Lean"}, {"HB", "Slide"}, {"EXIT", "Get off"}, {"HORN", "Horn"}, {"CAM", "Camera"}},
        {{"RIDE",
-         {{"W", "Gas"},
-          {"S", "Brake, reverse"},
-          {"A D", "Lean into the bend"},
-          {"SPACE", "Rear brake: slide"},
-          {"W SPACE", "Standing: burnout"},
-          {"SHIFT", "Wheelie, W S balance"},
-          {"S SHIFT", "Stoppie"}}},
-        {"IN THE AIR",
-         {{"S", "Backflip"},
-          {"W", "Frontflip"},
-          {"J", "Hold: heel clicker"},
-          {"K", "Hold: nac-nac"},
-          {"L", "Hold: whip"},
-          {"U", "Hold: superman"},
-          {"I", "Hold: can-can"},
-          {"O", "Hold: no-hander"},
-          {"N", "Hold: cliffhanger"},
-          {"M", "Hold: lazyboy"}}},
-        {"BIKE", {{"F", "Get off"}, {"H", "Horn"}, {"V", "Look back"}}},
+         {{"GAS", "Gas"},
+          {"BRAKE", "Brake, reverse"},
+          {"STEER", "Lean into the bend"},
+          {"HB", "Rear brake: slide"},
+          {"MANUAL", "Wheelie"}}},
+        {"BIKE", {{"EXIT", "Get off"}, {"HORN", "Horn"}, {"BACK", "Look back"}}},
         DIAL}},
       {"CAR",
        IC_CAR,
-       {{"W", "Gas"}, {"S", "Brake"}, {"A D", "Steer"}, {"SPACE", "Handbrake"}, {"F", "Get out"}, {"B", "Radio"}, {"M", "Map"}, {"H", "Horn"}},
-       {{"DRIVE", {{"W", "Gas"}, {"S", "Brake, reverse"}, {"A D", "Steer"}, {"SPACE", "Handbrake"}, {"V", "Look back"}, {"MOUSE", "Look around"}}},
-        {"CAR", {{"F", "Get out, bail at speed"}, {"H", "Horn, siren in a patrol car"}, {"R", "Back on the wheels"}, {"C", "Chase, far, hood view"}}},
+       {{"GAS", "Gas"}, {"BRAKE", "Brake"}, {"STEER", "Steer"}, {"HB", "Handbrake"}, {"EXIT", "Get out"}, {"HORN", "Horn"}, {"CAM", "Camera"}},
+       {{"DRIVE", {{"GAS", "Gas"}, {"BRAKE", "Brake, reverse"}, {"STEER", "Steer"}, {"HB", "Handbrake"}, {"LOOK", "Look around"}}},
+        {"CAR", {{"EXIT", "Get out, bail at speed"}, {"HORN", "Horn, siren in a patrol car"}, {"BACK", "Back on the wheels"}, {"CAM", "Chase, far, hood view"}}},
         DIAL}},
       {"IN THE WATER",
        IC_SWIM,
-       {{"W A S D", "Swim"}, {"SHIFT", "Faster"}, {"SPACE", "Climb out"}, {"M", "Map"}},
-       {{"SWIM", {{"W A S D", "Swim"}, {"SHIFT", "Faster"}, {"SPACE", "Climb out at the bank"}}}, GAME}},
+       {{"STICK", "Swim"}, {"SPRINT", "Faster"}, {"JUMP", "Climb out"}, {"CAM", "Camera"}},
+       {{"SWIM", {{"STICK", "Swim"}, {"SPRINT", "Faster"}, {"JUMP", "Climb out at the bank"}}}, GAME}},
       {"REPLAY",
        IC_TAPE,
-       {{"Z", "New angles"}, {"SPACE", "Back"}},
-       {{"TAPE", {{"Z C", "New camera angles"}, {"SPACE P", "Back to the game"}, {"B", "Music on / off"}, {"TAB", "This list"}}}}}};
+       {{"REPLAY", "New angles"}, {"BACK", "Back"}, {"MUS", "Music on / off"}},
+       {{"TAPE", {{"REPLAY", "New camera angles"}, {"BACK", "Back to the game"}, {"MUS", "Music on / off"}}}}}};
   return S[g];
 }
 
@@ -69988,6 +70481,8 @@ struct Hud {
     float x, y, w, h;
   };
   std::vector<Box> busy, was;  // busy: what the HUD has covered this frame, so that speech keeps clear of it
+  bool sheetOn = false;          // is the help sheet on screen (touch: tap anywhere on it to close)
+  float sheetX = 0, sheetY = 0, sheetW = 0, sheetH = 0;
   static vec4 C(unsigned h, float a = 1) { return Ink::C(h, a); }
   static Fx ol(float w, unsigned c = Ink::NIGHT, float drop = 0) {
     Fx f;
@@ -70079,17 +70574,9 @@ struct Hud {
     float w;
   };
   static bool isKey(const std::string &w, const std::string &before) {
-    static const char *big[] = {"SPACE", "SHIFT", "TAB", "ENTER", "ESC", "WASD", "CTRL"};
-    for (auto k : big)
-      if (w == k) return true;
-    if (w.size() != 1 || !(isupper((unsigned char)w[0]) || isdigit((unsigned char)w[0]))) return false;
-    static const char *cue[] = {"press", "hold", "tap", "hit", "or", "and", "use", "with", "then"};
-    std::string b;
-    for (char c : before)
-      if (isalpha((unsigned char)c)) b += (char)tolower(c);
-    for (auto k : cue)
-      if (b == k) return true;
-    return before.size() == 1 && isKey(before, "press") && !isdigit((unsigned char)w[0]);
+    (void)w;
+    (void)before;
+    return false;  // on-screen buttons are drawn by the caller, never as keyboard keycaps
   }
   static std::vector<std::vector<Tok>> set(float z, const std::string &s, float room) {
     std::vector<std::vector<Tok>> o(1);
@@ -70154,8 +70641,8 @@ struct Hud {
   // ---- the strip of keys, and the whole list ----
   float strip(float cx, float y, float room, const std::vector<KeyRow> &row, float z = 12.5f) {
     const float gap = 15;
-    auto wide = [&](const KeyRow &r) { return ink.keysW(r.k, z) + 6 + ink.width(FN_BODY, z * 1.2f, r.d) + gap; };
-    const KeyRow last{"TAB", "All keys"};
+    auto wide = [&](const KeyRow &r) { return ink.pillW(r.k, z * .74f) + 6 + ink.width(FN_BODY, z * 1.2f, r.d) + gap; };
+    const KeyRow last{"?", "This list"};
     float w = wide(last) - gap;
     std::vector<KeyRow> show;
     for (auto &r : row) {
@@ -70169,7 +70656,7 @@ struct Hud {
     take(cx - w * .5f - 14, y - 15, w + 28, 30);
     float x = cx - w * .5f;
     for (auto &r : show) {
-      x += ink.keys(x, y, r.k, z) + 6;
+      x += ink.pill(x, y, r.k, z * .74f) + 6;
       ink.text(FN_BODY, z * 1.2f, x, y, C(Ink::PAPER), r.d);
       x += ink.width(FN_BODY, z * 1.2f, r.d) + gap;
     }
@@ -70199,11 +70686,11 @@ struct Hud {
       }
       Y += hh;
       float kw = 0;
-      for (auto &r : q.row) kw = std::max(kw, ink.keysW(r.k, z * .74f));
-      kw = std::max(kw, z * 2.6f);
+      for (auto &r : q.row) kw = std::max(kw, ink.pillW(r.k, z * .74f));
+      kw = std::max(kw, z * 2.2f);
       for (auto &r : q.row) {
         if (draw) {
-          ink.keys(X, Y + rh * .42f, r.k, z * .74f);
+          ink.pill(X, Y + rh * .42f, r.k, z * .74f);
           ink.fit(FN_BODY, z, X + kw + 10, Y + rh * .42f, C(Ink::PAPER), r.d, cw - kw - 26);
         }
         Y += rh;
@@ -70213,18 +70700,23 @@ struct Hud {
     }
     return low - y;
   }
-  void sheet(int g, float a) {  // the panel behind TAB
+  void sheet(int g, float a) {  // the panel behind the help overlay
+    sheetOn = false;
     if (a < .01f) return;
     Ink::Dim d(ink, a);
     const float w = std::min(ink.W - 64, 900.f), x = (ink.W - w) * .5f, top = 122 + 10 * (1 - a), h = list(g, 0, 0, w - 56, 400, 16, false) + 74;
+    sheetOn = true;
+    sheetX = x;
+    sheetY = top;
+    sheetW = w;
+    sheetH = h;
     const KeySheet &k = keySheet(g);
     ink.plate(x, top, w, h, .92f, 12);
     ink.checkRow(x + 12, top + 54, w - 24, 3.6f, .85f);
     ink.icon(k.icon, x + 40, top + 29, 32, C(Ink::CAB));
     ink.text(FN_STEN, 30, x + 66, top + 29, C(Ink::PAPER), k.name);
-    float q = x + w - 26 - ink.width(FN_BODY, 15, "Hide");
-    ink.text(FN_BODY, 15, q, top + 29, C(Ink::PAPER, .8f), "Hide");
-    ink.key(q - 8 - ink.keyW("TAB", 12), top + 29, "TAB", 12);
+    float pw = ink.pillW("CLOSE", 13);
+    ink.pill(x + w - 26 - pw, top + 29, "CLOSE", 13);
     list(g, x + 28, top + 72, w - 56, 400, 16);
     take(x, top, w, h);
   }
@@ -70513,7 +71005,7 @@ struct Hud {
   }
 
   // ---- meters around the rider ----
-  void balance(float cx, float cy, float r, float b, bool side, const char *lo, const char *hi) {  // arc over the head for grinds, beside the body for manuals
+  void balance(float cx, float cy, float r, float b, bool side) {  // arc over the head for grinds, beside the body for manuals
     const float mid = side ? 0 : -PI / 2, span = side ? -.80f : .92f;
     auto ang = [&](float q) { return mid + q * span; };
     auto seg = [&](float rad, float th, float p, float q, vec4 c) {
@@ -70530,19 +71022,28 @@ struct Hud {
     seg(r, 27, n - 4.4f / r, n + 4.4f / r, C(Ink::NIGHT));
     seg(r, 23, n - 2.2f / r, n + 2.2f / r, C(0xffffff));
     for (int k = 0; k < 2; k++) {
-      float g = ang(k ? 1.25f : -1.25f), w = ink.keyW(k ? hi : lo, 14);
+      float g = ang(k ? 1.25f : -1.25f);
+      float px = cx + cosf(g) * r, py = cy + sinf(g) * r;
+      float rot = side ? (k ? PI : 0) : (k ? -PI / 2 : PI / 2);  // manual: vertical arc, grind: horizontal arc
       bool hot = k ? b < -.28f : b > .28f;
-      Ink::Dim d(ink, hot ? 1.f : .62f);
-      ink.key(cx + cosf(g) * r - w * .5f, cy + sinf(g) * r, k ? hi : lo, 14, hot && fmodf(t, .24f) < .15f ? Ink::CAB : Ink::PAPER);
-    }  // the key that saves you lights up
+      Ink::Dim d(ink, hot ? 1.f : .66f);
+      if (hot && fmodf(t, .24f) < .15f) {
+        ink.disc(px, py, 20, C(Ink::CAB, .9f));
+        ink.icon(IC_CHEV, px, py, 26, C(Ink::NIGHT), Fx(), rot);
+      } else {
+        ink.disc(px, py, 20, C(Ink::NIGHT, .85f), 2, C(Ink::PAPER, .8f));
+        ink.icon(IC_CHEV, px, py, 26, C(Ink::PAPER), Fx(), rot);
+      }
+    }  // the side that saves you lights up
+    if (!side) ink.text(FN_CAPS, 10, cx, cy - r - 22, C(Ink::PAPER, .75f), "BALANCE", 0);
   }
   void around(const Skater &k, const Snap &s) {
     float px, py, hx, hy;
     if (project(s.pos + vec3{0, .95f, 0}, px, py) && project(s.pos + vec3{0, 2.25f, 0}, hx, hy)) {
       float r = clampf(py - hy, 78, 140);
       px = clampf(px, ink.W * .28f, ink.W * .72f);
-      if (k.st == SK_GRIND || k.tow >= 0) balance(px, std::max(py, r + 40), r, k.bal, false, "A", "D");
-      if (k.manual) balance(px, py, r * .95f, k.mBal, true, "S", "W");
+      if (k.st == SK_GRIND || k.tow >= 0) balance(px, std::max(py, r + 40), r, k.bal, false);
+      if (k.manual) balance(px, py, r * .95f, k.mBal, true);
     }
     if (s.mode == PM_BOARD && k.charging && k.st != SK_AIR && project(s.boardP, px, py)) {
       float q = k.crouch, w = 84;
@@ -70962,7 +71463,7 @@ struct Hud {
   int hint = 0;
   unsigned did = 0;
   std::string coach(const Skater &k, const Snap &s, float dt, bool &done) {
-    static const char *H1[] = {"Press W to push", "Hold SPACE to crouch, let go to ollie", "Press J in the air for a kickflip",
+    static const char *H1[] = {"Push with the stick to roll", "Hold JUMP to crouch, let go to ollie", "Tap the stick in the air for a flip",
                                "Land an ollie on a rail or ledge to grind it"};
     const int N = 4;
     if (len(s.vel) > 3) did |= 1;
@@ -70999,16 +71500,16 @@ struct Hud {
     int told;
     float at;
   };
-  Lesson book[L_N] = {{"Swim to a bank or a wall, press SPACE to climb out", false, 0, -999},
-                      {"Hurt? Eat a hot dog from a cart", false, 0, -999},
+  Lesson book[L_N] = {{"Swim to a bank or a wall, tap JUMP to climb out", false, 0, -999},
+                      {"Hurt? Grab a hot dog from a cart", false, 0, -999},
                       {"A spray shop takes the stars off. Look for the blue can on the map", false, 0, -999},
-                      {"Hold Q to aim, press J to fire. [1] to [4] change weapons", false, 0, -999},
-                      {"Press SPACE at a wall or a fence to climb it", false, 0, -999},
-                      {"Press F next to any car to take it", false, 0, -999},
-                      {"Press B for the next radio station", false, 0, -999},
-                      {"In the air: [S] [W] flip the bike, [J] [K] [L] are tricks", false, 0, -999},
-                      {"Hold SHIFT when you land: a manual keeps the combo going", false, 0, -999},
-                      {"Press M for the city map: jobs, shops, your own pin", false, 0, -999}};
+                      {"Tap AIM, then FIRE. The gun button changes the weapon", false, 0, -999},
+                      {"Tap JUMP at a wall or a fence to climb it", false, 0, -999},
+                      {"Tap RIDE next to any car to take it", false, 0, -999},
+                      {"Tap MUS when you are in the cab: the next station", false, 0, -999},
+                      {"In the air: the stick flips the bike, the buttons fire tricks", false, 0, -999},
+                      {"Hold MANUAL when you land: a manual keeps the combo going", false, 0, -999},
+                      {"Tap MAP for the city: jobs, shops, your own pin", false, 0, -999}};
   int lesson = -1;
   float lessonT = 0, quiet = 0, wallT = 0;
   std::string heard;
@@ -71144,7 +71645,7 @@ struct Hud {
         float x = ink.W - 40 - ink.width(FN_BODY, 17, m);
         Ink::Dim d(ink, sat(sceneA * 2 - 1));
         ink.text(FN_BODY, 17, x, H - b * .5f, C(Ink::PAPER), m);
-        ink.key(x - 7 - ink.keyW("SPACE", 13), H - b * .5f, "SPACE", 13);
+        ink.pill(x - 7 - ink.pillW("TAP", 13), H - b * .5f, "TAP", 13);
         return;
       }
     }
@@ -71184,17 +71685,18 @@ struct Hud {
         promptOf = k.last.t1;
         prompts++;
       }
-      if (gDash.tipT > 0 && !gDash.tip.compare(0, 3, "Z: ")) hushed = k.last.t1;
+      if (gDash.tipT > 0 && !gDash.tip.compare(0, 8, "REPLAY: ")) hushed = k.last.t1;
       bool show = k.last.valid && hushed != k.last.t1 && age > .15f && age < (prompts > 6 && k.last.pts < 500 ? 0.f : 9.f) &&
                   (k.st == SK_GROUND || k.st == SK_BAIL) && !over && !wait;
       promptT = damp(promptT, show ? 1.f : 0.f, 10, dt);
       if (promptT > .02f) {
         const char *m = k.last.bail ? "Watch the slam" : "Watch it again";
-        float x = 28 - 40 * (1 - promptT), w = 58 + ink.width(FN_BODY, 18, m);
+        float x = 28 - 40 * (1 - promptT), w = 22 + ink.pillW("REPLAY", 11) + 8 + ink.width(FN_BODY, 18, m) + 22;
         Ink::Dim d(ink, promptT);
         ink.plate(x, y, w, 34, .80f, 8);
-        ink.key(x + 12, y + 17, "Z", 15, fmodf(t, 1.f) < .5f ? Ink::PAPER : Ink::CAB);
-        ink.text(FN_BODY, 18, x + 46, y + 17.5f, C(0xffffff), m);
+        float pl = x + 12;
+        ink.pill(pl, y + 17, "REPLAY", 11, fmodf(t, 1.f) < .5f);
+        ink.text(FN_BODY, 18, pl + ink.pillW("REPLAY", 11) + 10, y + 17.5f, C(0xffffff), m);
         take(x, y, w, 34);
         y += 43;
       }
@@ -71211,9 +71713,9 @@ struct Hud {
       std::vector<KeyRow> row = keySheet(g).brief;
       if (g == GU_FOOT && hero.weapon)
         for (size_t i = 0; i < row.size(); i++)
-          if (!strcmp(row[i].d, "Punch")) {
+          if (!strcmp(row[i].k, "FIRE")) {
             row[i].d = gun() ? "Fire" : "Swing";
-            if (gun()) row.insert(row.begin() + (long)i + 1, {"Q", "Aim"});
+            if (gun()) row.insert(row.begin() + (long)i + 1, {"AIM", "Aim"});
             break;
           }
       if (g == GU_CAR && s.veh >= 0 && cars.v[s.veh].kind == VK_POLICE)
@@ -71235,10 +71737,11 @@ struct Hud {
       if (rideA > .02f) {
         Ink::Dim d(ink, rideA);
         std::string m = std::string(stealing ? "Steal the " : "Take the ") + rideName;
-        float w = ink.width(FN_BODY, 19, m) + 58;
+        float w = 22 + ink.pillW("RIDE", 12) + 8 + ink.width(FN_BODY, 19, m) + 22;
         ink.plate(X - w * .5f, yb - 36, w, 34, .82f, 8);
-        ink.key(X - w * .5f + 12, yb - 19, "F", 15.5f, Ink::CAB);
-        ink.text(FN_BODY, 19, X - w * .5f + 46, yb - 18.5f, C(0xffffff), m);
+        float pl = X - w * .5f + 12;
+        ink.pill(pl, yb - 19, "RIDE", 12, true);
+        ink.text(FN_BODY, 19, pl + ink.pillW("RIDE", 12) + 10, yb - 18.5f, C(0xffffff), m);
         take(X - w * .5f, yb - 36, w, 34);
         yb -= 42 * rideA;
       }
@@ -71316,11 +71819,11 @@ struct Hud {
     std::string pts = !r.tag.empty() ? r.tag : r.rec.bail ? "SLAM" : r.rec.pts > 0 ? commas(r.rec.pts) + " PTS" : "REPLAY";
     ink.text(FN_STEN, 24, x, my, C(r.rec.bail ? 0xff6a4c : Ink::CAB), pts);
     float q = W_ - x;
-    for (auto &e : {KeyRow{"Z", "New angles"}, KeyRow{"SPACE", go_}}) {
+    for (auto &e : {KeyRow{"REPLAY", "New angles"}, KeyRow{"BACK", go_}}) {
       q -= ink.width(FN_BODY, 17, e.d);
       ink.text(FN_BODY, 17, q, my, C(Ink::PAPER), e.d);
-      q -= 7 + ink.keyW(e.k, 13);
-      ink.key(q, my, e.k, 13);
+      q -= 7 + ink.pillW(e.k, 13);
+      ink.pill(q, my, e.k, 13);
       q -= 20;
     }
     float x0 = x + ink.width(FN_STEN, 24, pts) + 24, x1 = q - 4, z = 29, fw = ink.width(FN_MARK, z, r.rec.title), side = std::max(x0, W_ - x1);
@@ -71769,7 +72272,11 @@ struct Chart {
         }
       }
     glBindVertexArray(vao);
+#ifdef __ANDROID__
+    for (size_t i = 0; i < from.size(); i++) glDrawArrays(GL_TRIANGLES, from[i], many[i]);
+#else
     glMultiDrawArrays(GL_TRIANGLES, from.data(), many.data(), (GLsizei)from.size());
+#endif
     if (rn) {
       glBindVertexArray(rao);
       glDrawArrays(GL_TRIANGLES, 0, rn);
@@ -72234,9 +72741,9 @@ struct Chart {
       const char *k, *d;
     };
     for (auto &e :
-         {K{"W A S D", "Move"}, K{"Q E", "Zoom"}, K{"ENTER", gDash.pinOn && len(eye.to({gDash.pin.x, gDash.pin.z}) - cur) < 16 ? "Remove pin" : "Set a pin"},
-          K{"R", "Find me"}, K{"M", "Back"}}) {
-      x += ink.keys(x, y, e.k, 13) + 8;
+         {K{"DRAG", "Pan"}, K{"TAP", gDash.pinOn && len(eye.to({gDash.pin.x, gDash.pin.z}) - cur) < 16 ? "Remove pin" : "Set a pin"},
+          K{"PINCH", "Zoom"}}) {
+      x += ink.pill(x, y, e.k, 12) + 8;
       ink.text(FN_BODY, 16, x, y, Ink::C(Ink::PAPER), e.d);
       x += ink.width(FN_BODY, 16, e.d) + 24;
     }
@@ -72282,6 +72789,9 @@ struct SaveData {
   bool gone = false, asked = false, pinned = false;  // gone: the Vesper at the barricade has been taken; asked: Murray has rung about his cars
   bool music = true, shake = true, invert = false, mute = false;
   int gain = 2, sky = 0, view[2] = {};  // the options, which outlive a game. mute: car radios stay off; view: the cameras
+#ifdef __ANDROID__
+  int touch = 0;  // on-screen control scheme
+#endif
   bool begun() const { return jobs || secs >= 1; }
   // Every line of the file: written, read and compared through this one list, what matters most first.
   template <class V>
@@ -72322,6 +72832,9 @@ struct SaveData {
     v.row("coach", coach, 3, 0, 99);
     v.num("pinned", pinned, 0, 1);
     v.row("pin", pin, 2, -9999, 9999);
+#ifdef __ANDROID__
+    v.num("touch", touch, 0, 5);
+#endif
     v.num("music", music, 0, 1);
     v.num("shake", shake, 0, 1);
     v.num("invert", invert, 0, 1);
@@ -72441,12 +72954,18 @@ struct Saves {
   }  // result: 1 written, 2 not
 
   static std::string folder() {
+#ifdef __ANDROID__
+    extern std::string gridlock_android_files_dir();  // defined by android_main
+    const std::string d = gridlock_android_files_dir();
+    return d.empty() ? std::string() : d + "/GRIDLOCK02";
+#else
     const char *h = getenv("HOME");
     if (!h || *h != '/') {
       const passwd *w = getpwuid(getuid());
       h = w ? w->pw_dir : nullptr;
     }
     return h && *h == '/' ? std::string(h) + "/Library/Application Support/GRIDLOCK 02" : "";
+#endif
   }
   static std::string text(SaveData d) {
     SaveOut o;
@@ -72693,6 +73212,281 @@ struct Tally {  // since the game was started
   }
 };
 
+#ifdef __ANDROID__
+// ---- Touch controls ----------------------------------------------------------
+// Six schemes, chosen in Pause -> Options -> Touch controls. Every scheme
+// writes the same Input the keyboard used to, so the game itself is
+// untouched: sticks become the four direction keys, pedals become W/S, a
+// steering slider becomes A/D, and drags feed the camera (mx/my) exactly
+// like mouse travel did. Buttons set down/hit on press, like Held did.
+// Canvas coordinates: ink.W x ink.H (720 high), y down.
+struct TouchUI {
+  enum Scheme { AUTO, DUAL, STICK_PAD, PEDALS, BUTTONS, DRAG, SCHEME_N };
+  int scheme = 0;
+  float screenScale = 1;  // device px per canvas px (ph / 720)
+  struct Btn {
+    const char *label;
+    Key key;
+    float x, y, r;
+    bool down = false;
+    int ptr = -1;
+  };
+  std::vector<Btn> btns;
+  int leftPtr = -1, lookPtr = -1, steerPtr = -1, gasPtr = -1, brakePtr = -1;
+  bool tapeMode = false;  // showing the replay: only II and CAM, nothing else
+  vec2 leftBase{130, 540}, leftKnob{130, 540}, rightBase{0, 0}, rightKnob{0, 0};
+  vec2 leftAxis{0, 0}, lookAxis{0, 0};
+  float lookDx = 0, lookDy = 0;  // accumulated drag deltas, canvas px
+  vec2 lastPos[8]{}, prevPos[8]{};
+  float steer = 0;
+  bool gas = false, brake = false, lookIsStick = false;
+  std::vector<Key> presses;  // button presses waiting for pump()
+
+  int eff() const {
+    if (scheme != AUTO) return scheme;
+    if (hero.riding()) return PEDALS;
+    if (hero.mode == PM_BOARD) return DUAL;
+    return DUAL;
+  }
+  void rebuildButtons() {
+    std::vector<Btn> keep = btns;
+    btns.clear();
+    auto add = [&](const char *label, Key k, float x, float y, float r = 34) { btns.push_back({label, k, x, y, r, false, -1}); };
+    const float W = ink.W;
+    // A compact cluster of small circles along the right edge, below the
+    // weapon/HUD corner; the help sheet and music live in the pause menu
+    // now, so the screen carries fewer buttons.
+    add("II", K_PAUSE, W - 40, 282, 20);
+    add("CAM", K_CAM, W - 40, 322, 20);
+    if (tapeMode) {
+      for (auto &b : btns)
+        for (auto &k : keep)
+          if (k.key == b.key) { b.down = k.down; b.ptr = k.ptr; }
+      return;
+    }
+    add("MAP", K_METHOD, W - 40, 352, 20);
+    add("REPLAY", K_REPLAY, W - 40, 392, 20);
+    // The mic lives in the bottom-left corner: a plain tap, as in the
+    // reference layout.
+    add("MUTE", K_MUSIC, 44, ink.H - 46, 26);
+    if (hero.mode == PM_FOOT) {
+      add("AIM", K_AIM, W - 495, 430, 32);
+      add("FIRE", K_FIRE, W - 495, 563, 36);
+      add("RIDE", K_ENTER, W - 375, 430, 36);
+      add("BOARD", K_BOARD, W - 375, 563, 36);
+      add("SPRINT", K_MANUAL, W - 262, 430, 36);
+      add("ACT", K_ACT, W - 262, 563, 36);
+      add("JUMP", K_OLLIE, W - 132, 500, 50);
+    } else if (hero.mode == PM_BOARD) {
+      add("MANUAL", K_MANUAL, W - 262, 428, 37);
+      add("ACT", K_ACT, W - 262, 560, 37);
+      add("BOARD", K_BOARD, W - 132, 428, 35);
+      add("JUMP", K_OLLIE, W - 132, 560, 50);
+    } else if (hero.mode == PM_SWIM) {
+      add("SPRINT", K_MANUAL, W - 265, 430, 36);
+      add("JUMP", K_OLLIE, W - 150, 515, 50);
+    } else if (hero.riding()) {
+      add("HORN", K_HORN, W - 390, 420, 36);
+      add("R", K_RESET, W - 262, 420, 34);
+      add("EXIT", K_ENTER, W - 390, 545, 36);
+      add("HB", K_OLLIE, W - 262, 545, 38);
+    }
+    if (eff() == BUTTONS) {
+      // D-pad replaces the left stick.
+      add("^", K_UP, 130, 470, 36);
+      add("v", K_DOWN, 130, 610, 36);
+      add("<", K_LEFT, 70, 540, 36);
+      add(">", K_RIGHT, 190, 540, 36);
+    }
+    for (auto &b : btns)
+      for (auto &k : keep)
+        if (k.key == b.key) { b.down = k.down; b.ptr = k.ptr; }
+  }
+  // One touch event. action: 0 down, 1 up, 2 move, 3 cancel. (x, y) in canvas px.
+  void event(int action, int id, float x, float y) {
+    if (id >= 0 && id < 8) { prevPos[id] = lastPos[id]; lastPos[id] = {x, y}; }
+    // Tap the help sheet to shut it: swallow the touch so it never reaches a stick or a button.
+    if (action == 0 && hud.help && hud.sheetOn && x >= hud.sheetX && x <= hud.sheetX + hud.sheetW && y >= hud.sheetY && y <= hud.sheetY + hud.sheetH) {
+      hud.help = false;
+      return;
+    }
+    if (tapeMode) {
+      if (action == 0) {
+        for (auto &b : btns)
+          if (len(vec2{x - b.x, y - b.y}) <= b.r + 8) {
+            b.down = true;
+            b.ptr = id;
+            presses.push_back(b.key);
+            return;
+          }
+      } else if (action == 1) {
+        for (auto &b : btns)
+          if (b.ptr == id) b.down = false, b.ptr = -1;
+      }
+      return;
+    }
+    if (action == 0) {
+      for (auto &b : btns)
+        if (len(vec2{x - b.x, y - b.y}) <= b.r + 8) {
+          b.down = true;
+          b.ptr = id;
+          presses.push_back(b.key);
+          return;
+        }
+      const int e = eff();
+      if (e == PEDALS) {
+        if (y > 600 && x > ink.W - 320) {
+          if (x > ink.W - 180) gasPtr = id, gas = true;
+          else brakePtr = id, brake = true;
+          return;
+        }
+        if (y > 610 && x < 440) { steerPtr = id; steer = clampf((x - 60) / 380.f * 2 - 1, -1, 1); return; }
+      }
+      if (e == DUAL && x > ink.W * .55f) {
+        lookPtr = id; lookIsStick = true;
+        rightBase = {ink.W - 200, 480}; rightKnob = {x, y};
+        return;
+      }
+      if (e == DRAG && x < ink.W * .5f) {
+        leftPtr = id;
+        leftBase = {x, y}; leftKnob = {x, y};
+        return;
+      }
+      if (x < ink.W * .5f && e != BUTTONS) {
+        leftPtr = id;
+        leftBase = {130, 540}; leftKnob = {x, y};
+        return;
+      }
+      lookPtr = id; lookIsStick = false;
+    } else if (action == 2) {
+      if (id == leftPtr) {
+        leftKnob = {x, y};
+        vec2 d = leftKnob - leftBase;
+        float l = len(d);
+        if (l > 110) leftKnob = leftBase + d * (110 / l);
+        leftAxis = (leftKnob - leftBase) * (1.f / 110.f);
+      } else if (id == lookPtr && lookIsStick) {
+        rightKnob = {x, y};
+        vec2 d = rightKnob - rightBase;
+        float l = len(d);
+        if (l > 100) rightKnob = rightBase + d * (100 / l);
+        lookAxis = (rightKnob - rightBase) * (1.f / 100.f);
+      } else if (id == lookPtr) {
+        lookDx += x - prevPos[id].x;
+        lookDy += y - prevPos[id].y;
+      } else if (id == steerPtr) {
+        steer = clampf((x - 60) / 380.f * 2 - 1, -1, 1);
+      }
+    } else {  // up / cancel
+      for (auto &b : btns)
+        if (b.ptr == id) b.down = false, b.ptr = -1;
+      if (id == leftPtr) { leftPtr = -1; leftAxis = {0, 0}; leftKnob = leftBase; }
+      if (id == lookPtr) { lookPtr = -1; lookAxis = {0, 0}; }
+      if (id == steerPtr) { steerPtr = -1; steer = 0; }
+      if (id == gasPtr) { gasPtr = -1; gas = false; }
+      if (id == brakePtr) { brakePtr = -1; brake = false; }
+    }
+  }
+  void releaseAll() {
+    for (auto &b : btns) b.down = false, b.ptr = -1;
+    leftPtr = lookPtr = steerPtr = gasPtr = brakePtr = -1;
+    leftAxis = lookAxis = {0, 0};
+    leftKnob = leftBase;
+    steer = 0; gas = brake = false;
+    presses.clear();
+  }
+  void pump(Input &in) {
+    rebuildButtons();
+    for (Key k : presses) {
+      in.hit[k] = true;
+      in.down[k] = true;
+      in.any = true;
+    }
+    presses.clear();
+    // Buttons hold down until released (event() clears b.down on any release;
+    // pump re-asserts the current set each frame).
+    for (auto &b : btns) in.down[b.key] = b.down;
+    if (tapeMode) return;
+    const int e = eff();
+    if (e == PEDALS) {
+      in.down[K_UP] = gas;
+      in.down[K_DOWN] = brake;
+      in.down[K_LEFT] = steer < -.25f;
+      in.down[K_RIGHT] = steer > .25f;
+    } else if (e != BUTTONS) {
+      in.down[K_UP] = leftAxis.y < -.35f;
+      in.down[K_DOWN] = leftAxis.y > .35f;
+      in.down[K_LEFT] = leftAxis.x < -.35f;
+      in.down[K_RIGHT] = leftAxis.x > .35f;
+    }
+    if (lookIsStick) {
+      in.mx += lookAxis.x * 12;
+      in.my -= lookAxis.y * 12;
+    } else {
+      in.mx += lookDx * screenScale * .85f;
+      in.my -= lookDy * screenScale * .85f;
+    }
+    lookDx = lookDy = 0;
+  }
+  void draw() {
+    const int e = eff();
+    const float W = ink.W;
+    if (tapeMode) {
+      for (auto &b : btns) {
+        ink.disc(b.x, b.y, b.r, Ink::C(0x15141b, .72f), 2, Ink::C(Ink::PAPER, .72f));
+        ink.text(FN_CAPS, std::min(17.f, b.r * .46f), b.x, b.y, Ink::C(Ink::PAPER, .95f), b.label, 0);
+      }
+      return;
+    }
+    // ---- the top-left status pill: clock and weather, as in the reference
+    // layout. The mic lives on the bottom-left corner as a tap.
+    ink.shade(12, 9, 196, 44, 18, 7, Ink::C(0x141319, .55f));
+    int m = (int)(fmodf(gEnv.hour + 24, 24.f) * 60), hh = m / 60 % 12;
+    std::string clk = fmt("%d:%02d", hh ? hh : 12, m % 60);
+    ink.text(FN_DIN, 18, 28, 26, Ink::C(Ink::PAPER, .95f), clk, -1);
+    if (gEnv.rain > .1f)
+      ink.icon(IC_RAIN, 158, 30, 17, Ink::C(0x9fc3ff, .95f));
+    else if (gEnv.night() > .5f)
+      ink.icon(IC_MOON, 158, 30, 17, Ink::C(0xf0e6c8, .88f));
+    else
+      ink.icon(IC_SUN, 158, 30, 17, Ink::C(0xfbb51c, .95f));
+    auto stick = [&](vec2 base, vec2 knob, float r, bool active) {
+      ink.disc(base.x, base.y, r, Ink::C(0x15141b, active ? .58f : .42f), 2, Ink::C(Ink::PAPER, .82f));
+      ink.ring(base.x, base.y, r * .9f, 1.6f, Ink::C(Ink::PAPER, .35f));
+      ink.disc(knob.x, knob.y, r * .46f, Ink::C(0x241f1a, .88f));
+      ink.disc(knob.x - r * .12f, knob.y - r * .13f, r * .30f, Ink::C(Ink::CAB, .55f));
+    };
+    if (e == DUAL || e == STICK_PAD || e == AUTO) {
+      stick(leftBase, leftPtr >= 0 ? leftKnob : leftBase, 110, leftPtr >= 0);
+      if (e == DUAL) {
+        const vec2 rbase{W - 200, 480};
+        stick(rbase, lookPtr >= 0 && lookIsStick ? rightKnob : rbase, 100, lookPtr >= 0);
+      }
+    } else if (e == DRAG && leftPtr >= 0) {
+      stick(leftBase, leftKnob, 110, true);
+    }
+    if (e == PEDALS) {
+      ink.box(60, 628, 380, 24, 12, Ink::C(0x15141b, .60f), {0, 0, 0, -1}, 2, Ink::C(Ink::PAPER, .8f));
+      ink.disc(60 + 190 + steer * 170, 640, 36, Ink::C(0x241f1a, .92f), 2, Ink::C(Ink::PAPER, .9f));
+      ink.disc(60 + 190 + steer * 170, 640, 13, Ink::C(Ink::CAB, .95f));
+      ink.text(FN_CAPS, 20, 250, 606, Ink::C(Ink::PAPER, .9f), "STEER", 0);
+      ink.box(W - 320, 585, 128, 112, 14, Ink::C(gas ? 0x2f9e4e : 0x181620, .75f), {0, 0, 0, -1}, 2.2f, Ink::C(gas ? 0x8df09d : Ink::PAPER, .9f));
+      ink.text(FN_CAPS, 22, W - 256, 641, Ink::C(Ink::PAPER, .95f), "GAS", 0);
+      ink.box(W - 178, 585, 128, 112, 14, Ink::C(brake ? 0xe5361f : 0x181620, .75f), {0, 0, 0, -1}, 2.2f, Ink::C(brake ? 0xff9d88 : Ink::PAPER, .9f));
+      ink.text(FN_CAPS, 22, W - 114, 641, Ink::C(Ink::PAPER, .95f), "BRAKE", 0);
+    }
+    for (auto &b : btns) {
+      const float rr = b.down ? b.r * .90f : b.r;
+      ink.disc(b.x - 2, b.y + 4, b.r, Ink::C(0, .34f));
+      ink.disc(b.x, b.y, b.r, Ink::C(b.down ? 0xfbb51c : 0x15141b, b.down ? .94f : .72f), 2, Ink::C(b.down ? 0xfbb51c : Ink::PAPER, b.down ? .9f : .72f));
+      ink.disc(b.x, b.y, rr * .68f, Ink::C(b.down ? 0xffd86a : 0x232027, b.down ? .9f : .6f));
+      ink.text(FN_CAPS, std::min(19.f, b.r * .46f), b.x, b.y, Ink::C(b.down ? Ink::NIGHT : Ink::PAPER, .95f), b.label, 0);
+    }
+  }
+};
+static TouchUI touchUI;
+#endif
+
 struct Front {
   enum Page { HOME, KEYS, OPTIONS, STATS, CHART } page = HOME;
   int sel = 0, opt = 0, tab = GU_FOOT;
@@ -72701,6 +73495,9 @@ struct Front {
   Tally tally;  // asked: QUIT in the middle of a game wants a second press. direct: the map was opened from the game and closes back into it
   bool shake = true, invert = false;
   int gain = 2, sky = 0;
+#ifdef __ANDROID__
+  int touch = 0;  // control scheme, see TouchUI
+#endif
   float startHour = 17.1f;  // options
   vec2 mouse{-1, -1};
   bool moved = false, press = false, click = false;
@@ -72806,18 +73603,36 @@ struct Front {
       case 5:
         sky = (sky + d + 4) % 4;
         break;
+#ifdef __ANDROID__
+      case 6:
+        touch = (touch + d + 6) % 6;
+        break;
+#endif
     }
   }
+#ifdef __ANDROID__
+  static const int OPT_N = 7;
+#else
   static const int OPT_N = 6;
+#endif
   std::string optValue(int i) const {
     static const char *D[] = {"DAWN", "MORNING", "NOON", "AFTERNOON", "GOLDEN HOUR", "NIGHT", "MIDNIGHT"}, *S[] = {"AS IT COMES", "CLEAR", "RAIN", "FOG"},
                       *G[] = {"SLOW", "EASY", "NORMAL", "QUICK", "FAST"};
+#ifdef __ANDROID__
+    static const char *TCH[] = {"AUTO", "DUAL STICKS", "STICK + PAD", "PEDALS", "BUTTONS", "DRAG"};
+#endif
     return i == 0   ? snd.music ? "ON" : "OFF"
            : i == 1 ? shake ? "ON" : "OFF"
            : i == 2 ? invert ? "ON" : "OFF"
            : i == 3 ? G[gain]
+#ifdef __ANDROID__
+           : i == 4 ? D[dayPart(title ? startHour : gEnv.hour)]
+           : i == 5 ? S[sky]
+                    : TCH[touch];
+#else
            : i == 4 ? D[dayPart(title ? startHour : gEnv.hour)]
                     : S[sky];
+#endif
   }
 
   // ---- handling. Returns what the game should do ----
@@ -72997,12 +73812,21 @@ struct Front {
   static void foot(const std::vector<KeyRow> &r) {
     float x = 60, y = ink.H - 36;
     for (auto &e : r) {
-      x += ink.keys(x, y, e.k, 13) + 8;
+      x += ink.pill(x, y, e.k, 13) + 8;
       ink.text(FN_BODY, 16, x, y, C(Ink::PAPER), e.d, -1, Hud::ol(1.6f));
       x += ink.width(FN_BODY, 16, e.d) + 22;
     }
   }
-  void logo(float x, float y, float z, float in) {  // the name of the game
+  void logo(float x, float y, float z, float in) {  // the name of the game; sized so the whole mark fits the picture
+    const float room = ink.W - x - 34.f;  // right edge, minus a breath of air
+    const float k = lerp(1.5f, 1, smooth(.4f, .7f, in));  // the '02 mark's Turn scale, when it isn't 1
+    auto need = [&](float zz) {
+      float w = ink.width(FN_STEN, zz, "GRIDLOCK");
+      // The real drawn table: the text, the furthest spray edge (x + w + 2.12zz), and the mark at its scaled
+      // size plus a glyph of overhang past its last advance.
+      return w + zz * 2.12f + k * (ink.width(FN_MARK, zz * .90f, "'02") + zz * .9f);
+    };
+    while (z > 8.f && need(z) > room) z -= 2.f;
     Ink::Turn r(ink, x, y, -.045f);
     const float w = ink.width(FN_STEN, z, "GRIDLOCK"), a = sat(in * 2);
     ink.spray(x + w + z * .72f, y - z * .02f, z * 1.30f, C(Ink::STOP, a), .35f);
@@ -73089,7 +73913,7 @@ struct Front {
       column(74, 200, 1);
     }
     if (page == HOME) {
-      foot({{"W S", "Choose"}, {"ENTER", "Select"}, title ? KeyRow{"MOUSE", "Works too"} : KeyRow{"ESC", "Back to the street"}});
+      foot({{"TAP", title ? "Pick a line, then play" : "Resume"}});
       if (W_ < 660) return;
       if (!title)
         summary(W_ - 340, 200, 296);
@@ -73105,15 +73929,12 @@ struct Front {
     if (page == OPTIONS) options(bx, by, bw);
     if (page == STATS) stats(bx, by, bw);
     const float ex = bx + bw - 96;
-    ink.text(FN_BODY, 15, ex + 40, by + 24, C(Ink::PAPER, .8f), "Back");
-    ink.key(ex, by + 24, "ESC", 11.5f);
-    spots.push_back({ex - 8, by + 6, 84, 36, 99});
+    ink.pill(ex - 8, by + 18, "BACK", 12);
+    spots.push_back({ex - 16, by + 6, 84, 36, 99});
     if (page == KEYS)
-      foot({{"A D", "Other vehicles"}, {"ESC", "Back"}});
+      foot({{"TAP", "Pick a heading"}});
     else if (page == OPTIONS)
-      foot({{"W S", "Choose"}, {"A D", "Change"}, {"ESC", "Back"}});
-    else
-      foot({{"ESC", "Back"}});
+      foot({{"TAP", "Flip a switch"}});
   }
   void keys(float x, float y, float w, float h) {
     const KeySheet &k = keySheet(tab);
@@ -73132,8 +73953,13 @@ struct Front {
     Hud::list(tab, x + 26, y + 84, w - 50, h - 92, z);
   }
   void options(float x, float y, float w) {
-    static const char *N[OPT_N] = {"Music", "Camera shake", "Invert look", "Mouse speed", "Time of day", "Weather"};
+#ifdef __ANDROID__
+    static const char *N[OPT_N] = {"Music", "Camera shake", "Invert look", "Look sensitivity", "Time of day", "Weather", "Touch controls"};
+    static const int I[OPT_N] = {IC_RADIO, IC_TAPE, IC_CHEV, IC_ARROW, IC_SUN, IC_RAIN, IC_KEY};
+#else
+    static const char *N[OPT_N] = {"Music", "Camera shake", "Invert look", "Look sensitivity", "Time of day", "Weather"};
     static const int I[OPT_N] = {IC_RADIO, IC_TAPE, IC_CHEV, IC_ARROW, IC_SUN, IC_RAIN};
+#endif
     ink.text(FN_STEN, 25, x + 28, y + 32, C(Ink::CAB), "HOW YOU LIKE IT");
     ink.checkRow(x + 22, y + 56, w - 44, 3.6f, .85f);
     const float vw = 236, vx = x + w - vw - 30;
@@ -73293,25 +74119,29 @@ struct Front {
   void loading(float k, GLuint fb, int pw, int ph) {
     Renderer::tex(TU_NOISE, GL_TEXTURE_2D, R.noise);
     ink.begin(fb, pw, ph);
-    const float z = std::min(142.f, ink.W * .105f);
-    ink.box(0, 0, ink.W, ink.H, 0, C(0x14131a), C(0x2a2430));
-    ink.box(0, ink.H - 86, ink.W, 86, 0, C(0x0d0c11));
+    const float W_ = ink.W, H_ = ink.H;
+    const float z = std::min(142.f, W_ * .105f);
+    ink.box(0, 0, W_, H_, 0, C(0x14131a), C(0x2a2430));
+    // a soft glow behind the name, then the name itself; same mark as the title so the hand-over is seamless
+    ink.spray(W_ * .36f, 158, z * 2.2f, C(Ink::CAB, .10f), .18f);
     logo(66, 152, z, 1);
+    // the status line, centered under the name
+    const std::string status = k < .55f   ? "MIXING PAINT"
+                             : k < .76f ? "POURING ASPHALT"
+                             : k < .92f ? "WAXING CARS"
+                                        : "WAKING EVERYBODY UP";
     Hud::Fx f;
     f.track = .06f;
-    ink.text(FN_CAPS, 19, 70, ink.H - 112, C(Ink::PAPER),
-             k < .55f   ? "MIXING PAINT"
-             : k < .76f ? "POURING ASPHALT"
-             : k < .92f ? "WAXING CARS"
-                        : "WAKING EVERYBODY UP",
-             -1, f);
+    ink.text(FN_CAPS, 19, W_ * .5f, 152 + z * .72f + 26, C(Ink::PAPER), status, 0, f);
+    // the road it writes onto, centered at the foot of the picture
     const int n = 24;
-    const float w = (ink.W - 140) / n;
+    const float w = (W_ - 140) / n;
+    ink.box(70, H_ - 46, W_ - 140, 40, 8, C(0x0d0c11), {0, 0, 0, -1}, 1.6f, C(0x26222c));
     for (int i = 0; i < n; i++) {
       const float a = sat(k * n - i);
-      ink.box(70 + i * w, ink.H - 50, w * .56f, 14, 2, C(Ink::CAB, .16f + .84f * a));
+      ink.box(70 + i * w, H_ - 47, w * .56f, 40, 6, C(Ink::CAB, .10f + .90f * a));
     }
-    ink.flush();  // the dashes of a road
+    ink.flush();
   }
 
   // ---- everything flat, once per frame ----
@@ -73335,6 +74165,13 @@ struct Front {
     if (tape) hud.tape(replay, dt);
     if (!play && !tape) draw(s, dt);
     ink.flush();
+#ifdef __ANDROID__
+    if (play || tape) {
+      ink.begin(fb, pw, ph);
+      touchUI.draw();
+      ink.flush();
+    }
+#endif
   }
 };
 static Front front;
@@ -73342,6 +74179,9 @@ static Front front;
 // take() reads everything SaveData knows out of the modules, apply() puts it back: he stands outside home, healthy and unknown to the police, and the phone is
 // about to ring. What a job was in the middle of is not kept.
 void Saves::keep(SaveData &d) const {
+#ifdef __ANDROID__
+  d.touch = front.touch;
+#endif
   d.music = snd.music;
   d.shake = front.shake;
   d.invert = front.invert;
@@ -73353,6 +74193,9 @@ void Saves::keep(SaveData &d) const {
 }
 void Saves::options() const {
   const SaveData &d = held;
+#ifdef __ANDROID__
+  front.touch = d.touch;
+#endif
   snd.music = d.music;
   front.shake = d.shake;
   front.invert = d.invert;
@@ -73558,6 +74401,9 @@ struct Game {
   void init(const std::function<void(float)> &show = [](float) {}) {
     ink.init();
     R.makeNoise();
+#ifdef __ANDROID__
+    gridlockProgress("noise ok");  // next line is the first loading draw
+#endif
     show(.1f);
     R.init(show);
     ui.init();
@@ -73574,12 +74420,13 @@ struct Game {
     W.stream({-33, 0, -1}, {0, 0, 0}, true);
     show(.75f);
     cars.init();
-    show(.85f);
+    show(.83f);
     bikeArt.init();
     helmetArt.init();
-    show(.9f);
+    show(.88f);
     life.init();
     traffic.init();
+    show(.90f);
     police.init();
     missions.init();
     show(.95f);
@@ -73593,7 +74440,7 @@ struct Game {
   }
   // One small thing of every kind in daylight, at night and in the rain, drawn behind the loading picture: the graphics driver finishes a shader when something
   // is first drawn with it, and nobody should meet that pause in the street.
-  void warm(GLuint fb, int pw, int ph, float scale, const std::function<void(float)> &show = [](float) {}) {
+  void warm(GLuint fb, int pw, int ph, float scale, const std::function<void(float)> &show = [](float) {}, int iters = -1) {
     const Env sky = gEnv;
     const Puddle at = R.pud.empty() ? Puddle{-33, 0, 1, 1} : R.pud[0];
     View v;
@@ -73601,14 +74448,21 @@ struct Game {
     v.at = {at.x, 1.4f, at.z};
     static const Mat mat[FM_N] = {M_METAL, M_ASPHALT, M_BRICK, M_SHOPWIN, M_SIGN, M_PANE};
     GpuMesh one[FM_N];
-    for (int k = 0; k < 2 * FM_N; k++) {
+    if (iters < 0) iters = 2 * FM_N;
+    for (int k = 0; k < iters; k++) {
       const int f = k % FM_N;
       Mesh m;
       MB b(&m);
       b.st = S(0x808080, mat[f]);
       b.quad({at.x, .3f, at.z - 1}, {at.x, .3f, at.z + 1}, {at.x, 2, at.z + 1}, {at.x, 2, at.z - 1});
       if (!one[f].vb) one[f].upload(m);
-      show((k + 1.f) / (2 * FM_N));
+#ifdef __ANDROID__
+      auto wt0 = std::chrono::steady_clock::now();
+#endif
+      show((k + 1.f) / iters);
+#ifdef __ANDROID__
+      auto wt1 = std::chrono::steady_clock::now();
+#endif
       R.resize(std::max(64, (int)(pw * scale)), std::max(64, (int)(ph * scale)));
       gEnv.hour = k < FM_N ? 16 : 21.5f;
       gEnv.rain = gEnv.wet = k < FM_N ? 0 : 1;
@@ -73625,6 +74479,14 @@ struct Game {
       R.parts.assign(3, PartV());
       R.dyn.upload(m, true);
       R.render(v, v.at, fb, pw, ph);
+#ifdef __ANDROID__
+      glFinish();
+      auto wt2 = std::chrono::steady_clock::now();
+      __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "warm k=%d show=%lldms rest=%lldms total=%lldms", k,
+                          (long long)std::chrono::duration_cast<std::chrono::milliseconds>(wt1 - wt0).count(),
+                          (long long)std::chrono::duration_cast<std::chrono::milliseconds>(wt2 - wt1).count(),
+                          (long long)std::chrono::duration_cast<std::chrono::milliseconds>(wt2 - wt0).count());
+#endif
     }
     ui.begin(pw, ph);
     ui.rect(0, 0, 1, 1, {0, 0, 0, 1});
@@ -73722,9 +74584,9 @@ struct Game {
       hero.v = sk8.vel;
       hero.yaw = sk8.yaw;
       if (sk8.towCan >= 0)
-        gDash.hint("[E] Grab the bumper", .25f);
+        gDash.hint("Tap RIDE to grab the bumper", .25f);
       else if (sk8.tow >= 0 && sk8.towT < 4)
-        gDash.hint("[A] [D] Swing, [SPACE] jump, [E] let go", .25f);
+        gDash.hint("Stick to swing, JUMP to jump, tap RIDE to let go", .25f);
     }
     vec3 home = hero.p;
     if (mode == TITLE) hero.p = front.focus;  // on the title the city lives where the camera flies
@@ -74086,7 +74948,7 @@ struct Pacer {
   }
 };
 
-#ifndef GAME_TEST
+#if defined(__APPLE__) && !defined(GAME_TEST)
 // ---- Cocoa, spoken through the Objective-C runtime --------------------------
 template <class Ret, class... A>
 static Ret msg(id o, const char *s, A... a) {
@@ -74534,4 +75396,596 @@ int main() {
   msg<void>(pool, "drain");
   return 0;
 }
+
+#elif defined(__ANDROID__)
+// ---- Android: ANativeActivity + EGL + OpenGL ES 3.0 -------------------------
+static double androidNow() {
+  return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+static std::string g_android_files_dir;
+std::string gridlock_android_files_dir() { return g_android_files_dir; }
+
+#include <csignal>
+#include <cstring>
+static void gridlockCrashHandler(int sig, siginfo_t *info, void *) {
+  std::string pathS = gridlockLogDir + "/crash.log";
+  const char *path = pathS.c_str();
+  int fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0644);
+  if (fd >= 0) {
+    char buf[256];
+    int n = std::snprintf(buf, sizeof buf, "signal %d fault=%p\n", sig, info ? (void *)info->si_addr : (void *)0);
+    if (n > 0) (void)!write(fd, buf, (size_t)n);
+    (void)!write(fd, "\n---\n", 5);
+    close(fd);
+  }
+  __android_log_print(ANDROID_LOG_FATAL, "GRIDLOCK02", "crash signal %d fault=%p", sig, info ? (void *)info->si_addr : (void *)0);
+  std::signal(sig, SIG_DFL);
+  std::raise(sig);
+}
+static void gridlockInstallCrashHandler() {
+  struct sigaction sa {};
+  sa.sa_sigaction = gridlockCrashHandler;
+  sa.sa_flags = SA_SIGINFO;
+  for (int sig : {SIGSEGV, SIGABRT, SIGBUS, SIGFPE, SIGILL}) sigaction(sig, &sa, nullptr);
+}
+static void gridlockProgress(const char *msg) {
+  __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "%s", msg);
+  std::string pathS = gridlockLogDir + "/progress.log";
+  const char *path = pathS.c_str();
+  int fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0644);
+  if (fd >= 0) { (void)!write(fd, msg, std::strlen(msg)); (void)!write(fd, "\n", 1); close(fd); }
+}
+
+// The report screen fits ~9 content lines and renders top-down, so a long
+// trail hid its LAST line - the freeze point - below the cut.  Keep the
+// tail: that is the line that names where the run died.
+static std::string lastLines(const std::string &s, size_t keep) {
+  size_t lines = 0, start = 0;
+  for (size_t i = s.size(); i-- > 0;) {
+    if (s[i] == '\n' && ++lines == keep) { start = i + 1; break; }
+  }
+  return lines < keep ? s : s.substr(start);
+}
+struct AndroidWindow {
+  android_app *app = nullptr;
+  EGLDisplay dpy = EGL_NO_DISPLAY;
+  EGLSurface surf = EGL_NO_SURFACE;
+  EGLContext ctx = EGL_NO_CONTEXT;
+  EGLConfig cfg = {};
+  Pacer pace;
+  bool ready = false, paused = false, initDone = false;
+  int pw = 1, ph = 1;
+  float scale = 1;
+  std::string filesDir;
+  // On-screen crash report: shown instead of the game when the previous run
+  // left a crash/progress trail, so the user can screenshot it instead of
+  // hunting for a hidden folder. Built only from the CPU rasterizer + one
+  // trivial shader, so it works even if the game code itself is broken.
+  bool debugMode = false;
+  bool es3Ok = false;  // false only when falling back to ES 2.0 for diagnostics
+  GLuint debugTex = 0, debugProg = 0, debugVao = 0;
+  // Snapshot of the PREVIOUS run's logs, taken in capturePreviousRun()
+  // before this run appends anything. buildDebugScreen() reads only these.
+  std::string prevCrash, prevProg;
+  bool prevValid = false;
+
+  void log(const char *m) { __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "%s", m); }
+
+  bool tryEGL(int version, int depth) {
+    const EGLint cfgAttrs[] = {EGL_SURFACE_TYPE, EGL_WINDOW_BIT, EGL_RENDERABLE_TYPE,
+                               version == 3 ? EGL_OPENGL_ES3_BIT : EGL_OPENGL_ES2_BIT,
+                               EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8, EGL_ALPHA_SIZE, 8,
+                               EGL_DEPTH_SIZE, depth, EGL_STENCIL_SIZE, 0, EGL_NONE};
+    EGLint n = 0;
+    if (eglChooseConfig(dpy, cfgAttrs, &cfg, 1, &n) != EGL_TRUE || n < 1) return false;
+    const EGLint ctxAttrs[] = {EGL_CONTEXT_CLIENT_VERSION, version, EGL_NONE};
+    ctx = eglCreateContext(dpy, cfg, EGL_NO_CONTEXT, ctxAttrs);
+    if (ctx == EGL_NO_CONTEXT) return false;
+    es3Ok = version == 3;
+    return true;
+  }
+  bool initEGL() {
+    dpy = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+    if (dpy == EGL_NO_DISPLAY || eglInitialize(dpy, nullptr, nullptr) != EGL_TRUE) return false;
+    if (tryEGL(3, 24)) return true;
+    if (tryEGL(3, 0)) return true;
+    return tryEGL(2, 24);  // diagnostics only; the game needs ES 3.0
+  }
+  bool makeSurface() {
+    if (!app->window) return false;
+    pw = ANativeWindow_getWidth(app->window);
+    ph = ANativeWindow_getHeight(app->window);
+    if (pw < 1 || ph < 1) return false;
+    if (surf != EGL_NO_SURFACE) eglDestroySurface(dpy, surf);
+    surf = eglCreateWindowSurface(dpy, cfg, app->window, nullptr);
+    if (surf == EGL_NO_SURFACE) return false;
+    if (eglMakeCurrent(dpy, surf, surf, ctx) != EGL_TRUE) return false;
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "GL_VERSION  %s",
+                        (const char *)glGetString(GL_VERSION));
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "GL_RENDERER %s",
+                        (const char *)glGetString(GL_RENDERER));
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02",
+                        "ext EXT_color_buffer_float=%d EXT_color_buffer_half_float=%d "
+                        "(16F/32F colour attachments need these)",
+                        (int)glHasExt("GL_EXT_color_buffer_float"),
+                        (int)glHasExt("GL_EXT_color_buffer_half_float"));
+    scale = std::min(1.f, 1400.f / (float)pw);
+    R.budget = 13.5f;
+    windowLost = false;  // fresh surface on the current window: swaps are safe
+    static bool rendererLogged = false;
+    if (!rendererLogged) {
+      rendererLogged = true;
+      const char *gr = (const char *)glGetString(GL_RENDERER);
+      if (gr) gridlockProgress((std::string("GL_RENDERER ") + gr).c_str());
+    }
+    return true;
+  }
+  void destroySurface() {
+    if (surf != EGL_NO_SURFACE) {
+      eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+      eglDestroySurface(dpy, surf);
+      surf = EGL_NO_SURFACE;
+    }
+  }
+  void loading(float k) {
+    if (surf == EGL_NO_SURFACE) return;
+    pumpBootEvents();  // may rebuild the surface (resume) or set windowLost
+    gridlockProgress("pumped");
+    if (windowLost || paused) return;
+    // The ink-based loading screen - prettier, and cheaper per callback
+    // (a small vertex buffer and one cached atlas, no 1 MB texture upload).
+    // The boot text screen only shows before ink exists (the pre-init frame).
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    front.loading(k, 0, pw, ph);
+    eglSwapBuffers(dpy, surf);
+    gridlockProgress("swapped");
+  }
+  static std::string readTail(const char *path, size_t maxBytes) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return "";
+    fseek(f, 0, SEEK_END);
+    long sz = ftell(f);
+    if (sz <= 0) { fclose(f); return ""; }
+    size_t want = (size_t)std::min<long>(sz, (long)maxBytes);
+    fseek(f, sz - (long)want, SEEK_SET);
+    std::string out(want, '\0');
+    if (fread(&out[0], 1, want, f) != want) out.resize(0);
+    fclose(f);
+    return out;
+  }
+  // MUST run before the first gridlockProgress() of a new android_main:
+  // reads the previous run's logs, decides whether it ended badly, then
+  // truncates both files so this run starts with a clean progress trail.
+  void capturePreviousRun() {
+    std::string crashPathS = gridlockLogDir + "/crash.log";
+    std::string progPathS = gridlockLogDir + "/progress.log";
+    const char *crashPath = crashPathS.c_str();
+    const char *progPath = progPathS.c_str();
+    prevCrash = readTail(crashPath, 1200);
+    prevProg = readTail(progPath, 2400);
+    // readTail keeps the file's trailing newline; strip it before taking
+    // the last line, or lastLine is always "" and a clean exit reads as
+    // an unfinished run (run 51563190732's rotation relaunch hit exactly
+    // that and got stuck on the report screen).
+    while (!prevProg.empty() && (prevProg.back() == '\n' || prevProg.back() == '\r')) prevProg.pop_back();
+    std::string lastLine;
+    size_t lastNl = prevProg.rfind('\n');
+    lastLine = prevProg.substr(lastNl == std::string::npos ? 0 : lastNl + 1);
+    while (!lastLine.empty() && (lastLine.back() == '\n' || lastLine.back() == '\r')) lastLine.pop_back();
+    // Only an actual crash earns the report screen: a clean exit, a
+    // force-quit or a run that died without a crash trail must not re-show
+    // one on the next launch.
+    prevValid = !prevCrash.empty();
+    remove(crashPath);
+    int fd = open(progPath, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd >= 0) close(fd);
+    __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02",
+                        "prev run: valid=%d crash=%zu prog=%zu last='%s'",
+                        (int)prevValid, prevCrash.size(), prevProg.size(), lastLine.c_str());
+  }
+  bool buildDebugScreen() {
+    if (!prevValid) return false;
+    // Compose the report as plain ASCII lines.
+    std::string text = "GRIDLOCK 02 - CRASH REPORT\n\n";
+    if (!prevCrash.empty()) text += "crash.log:\n" + lastLines(prevCrash, 3) + "\n";
+    text += "progress.log:\n" + lastLines(prevProg, prevCrash.empty() ? 8 : 4);
+    return buildTextScreen(text);
+  }
+  // Renders ASCII text with the CPU rasterizer into a texture and draws it
+  // with one trivial, always-compiling program. Reused for the boot screen
+  // and the crash report, so it works even when the game renderer is broken.
+  bool buildTextScreen(const std::string &text) {
+    const int TW = 1024, TH = 512;
+    std::vector<uint8_t> px((size_t)TW * TH * 4, 0);
+    CgCtx *g = CGBitmapContextCreate(px.data(), TW, TH, 32, TW * 4, nullptr, kCGImageAlphaPremultipliedLast);
+    Paint p{g, (float)TW, (float)TH};
+    p.all(0x0a0a12);
+    float y = TH - 40;
+    for (size_t pos = 0; pos < text.size();) {
+      size_t nl = text.find('\n', pos);
+      if (nl == std::string::npos) nl = text.size();
+      std::string line = text.substr(pos, nl - pos);
+      if (!line.empty()) p.text(line.c_str(), F_HELV, 30, 30, y, 0xffffff, 960, -1);
+      y -= 38;
+      if (y < 30) break;
+      pos = nl + 1;
+    }
+    CGContextRelease(g);
+    if (!debugProg) {
+      // ESSL 3.00 needs an explicit #version - without it the LOADING screen
+      // is black.  compileStage injects "#version 300 es" + precision and
+      // logs failures; vUv flips y because the CPU rasteriser writes y-up
+      // rows (android_text.h) and GL_UNPACK_FLIP_Y_WEBGL is a WebGL-only
+      // no-op on native GLES.
+      const char *vsrc = es3Ok
+          ? "layout(location=0) in vec2 aP; out vec2 vUv; void main(){ vUv=vec2(aP.x*.5+.5,.5-aP.y*.5); gl_Position=vec4(aP,0.,1.); }"
+          : "attribute vec2 aP; varying vec2 vUv; void main(){ vUv=vec2(aP.x*.5+.5,.5-aP.y*.5); gl_Position=vec4(aP,0.,1.); }";
+      const char *fsrc = es3Ok
+          ? "in vec2 vUv; out vec4 oC; uniform sampler2D uTex; void main(){ oC=texture(uTex,vUv); }"
+          : "varying vec2 vUv; uniform sampler2D uTex; void main(){ gl_FragColor=texture2D(uTex,vUv); }";
+      GLuint vs = 0, fs = 0;
+      if (es3Ok) {
+        vs = compileStage(GL_VERTEX_SHADER, "text-screen", vsrc, false, "");
+        fs = compileStage(GL_FRAGMENT_SHADER, "text-screen", fsrc, false, "");
+      } else {  // ES 2.0 diagnostics screen: plain ESSL 1.00, no version line
+        vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &vsrc, nullptr); glCompileShader(vs);
+        fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &fsrc, nullptr); glCompileShader(fs);
+      }
+      if (!vs || !fs) {
+        if (vs) glDeleteShader(vs);
+        if (fs) glDeleteShader(fs);
+        return false;
+      }
+      debugProg = glCreateProgram();
+      glAttachShader(debugProg, vs); glAttachShader(debugProg, fs); glLinkProgram(debugProg);
+      glDeleteShader(vs); glDeleteShader(fs);
+      GLint linked = GL_FALSE;
+      glGetProgramiv(debugProg, GL_LINK_STATUS, &linked);
+      if (!linked) {
+        char lg[1024];
+        GLsizei n = 0;
+        glGetProgramInfoLog(debugProg, sizeof lg, &n, lg);
+        __android_log_print(ANDROID_LOG_ERROR, "GRIDLOCK02", "text program link failed: %s", lg);
+        glDeleteProgram(debugProg);
+        debugProg = 0;
+        return false;
+      }
+      __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "text program ready (es3=%d)", (int)es3Ok);
+      glGenVertexArrays(1, &debugVao);
+      glBindVertexArray(debugVao);
+      float tri[6] = {-1, -1, 3, -1, -1, 3};
+      GLuint vb;
+      glGenBuffers(1, &vb);
+      glBindBuffer(GL_ARRAY_BUFFER, vb);
+      glBufferData(GL_ARRAY_BUFFER, sizeof tri, tri, GL_STATIC_DRAW);
+      glEnableVertexAttribArray(0);
+      glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
+      glBindVertexArray(0);
+      if (!debugProg) return false;
+    }
+    if (debugTex) glDeleteTextures(1, &debugTex);
+    glGenTextures(1, &debugTex);
+    glBindTexture(GL_TEXTURE_2D, debugTex);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    // No GL_UNPACK_FLIP_Y_WEBGL: that pname is WebGL-only (INVALID_ENUM here,
+    // no flip happens) - the y flip lives in the text shader's vUv now.
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, TW, TH, 0, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
+    return true;
+  }
+  void drawDebug() {
+    if (!debugProg || !debugTex) return;
+    glViewport(0, 0, pw, ph);
+    glClearColor(0, 0, 0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glUseProgram(debugProg);
+    glBindTexture(GL_TEXTURE_2D, debugTex);
+    glBindVertexArray(debugVao);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glBindVertexArray(0);
+  }
+  void clearDebugLogs() {
+    remove((gridlockLogDir + "/crash.log").c_str());
+    remove((gridlockLogDir + "/progress.log").c_str());
+    if (debugTex) { glDeleteTextures(1, &debugTex); debugTex = 0; }
+    if (debugProg) { glDeleteProgram(debugProg); debugProg = 0; }
+    if (debugVao) { glDeleteVertexArrays(1, &debugVao); debugVao = 0; }
+  }
+  void initGame() {
+    gridlockProgress("getFilesDir...");
+    filesDir = getFilesDir();
+    gridlockProgress(filesDir.c_str());
+    saves.open(Saves::folder());
+    gridlockProgress("game.init...");
+    game.init([this](float k) { loading(k); });
+    gridlockProgress("game.init ok, warm...");
+    // SwiftShader-class GPUs cannot afford full-size frames or the puddle
+    // reflection pass: lite mode kills the mirror (15.9s / 51.9s per warm
+    // iteration in the phase logs) along with beams and wet-ground
+    // reflections, and one warm iteration suffices - the second costs about
+    // three times the first as host-side shader/JIT pressure builds.  The
+    // seeded scale carries into the game loop (warm's cleanup resets
+    // R.scale to 1) where pace() keeps adjusting it.
+    R.lite = true;
+    // One iteration per material family: scene[f] is a separate program
+    // per family (makeProg), warm's six materials map onto all six
+    // families (famOf), and compiling the other five inside the first
+    // game frame crashed qemu in run 51573126558.  Spreading them
+    // across iterations also pins any future crash to warm k=N.
+    game.warm(0, pw, ph, scale * .45f, [this](float k) {
+      __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "warm %.0f%%", k * 100.f);
+      loading(.95f + .05f * k);
+    }, FM_N);
+    R.scale = .45f;
+    gridlockProgress("warm ok, snd.start...");
+    game.in = Input();
+    ready = true;
+    snd.start();
+    gridlockProgress("snd.start done");
+  }
+  std::string getFilesDir() {
+    if (!filesDir.empty()) return filesDir;
+    // android_main runs on the glue thread, which is NOT attached to the JVM,
+    // and activity->env is the UI thread's JNIEnv. Attach this thread and use
+    // our own env (AttachCurrentThread is a no-op if already attached).
+    JNIEnv *env = nullptr;
+    JavaVM *vm = app->activity->vm;
+    if (!vm || vm->AttachCurrentThread(&env, nullptr) != JNI_OK || !env) {
+      __android_log_print(ANDROID_LOG_ERROR, "GRIDLOCK02", "AttachCurrentThread failed");
+      return filesDir;
+    }
+    jclass cls = env->GetObjectClass(app->activity->clazz);
+    jmethodID mid = env->GetMethodID(cls, "getFilesDir", "()Ljava/io/File;");
+    if (!mid) { if (env->ExceptionCheck()) env->ExceptionClear(); return filesDir; }
+    jobject file = env->CallObjectMethod(app->activity->clazz, mid);
+    if (!file) { if (env->ExceptionCheck()) env->ExceptionClear(); return filesDir; }
+    jmethodID gid = env->GetMethodID(env->GetObjectClass(file), "getAbsolutePath", "()Ljava/lang/String;");
+    if (!gid) { if (env->ExceptionCheck()) env->ExceptionClear(); return filesDir; }
+    jstring js = (jstring)env->CallObjectMethod(file, gid);
+    if (!js) { if (env->ExceptionCheck()) env->ExceptionClear(); return filesDir; }
+    const char *utf = env->GetStringUTFChars(js, nullptr);
+    filesDir = utf ? utf : "";
+    if (utf) env->ReleaseStringUTFChars(js, utf);
+    env->DeleteLocalRef(js);
+    env->DeleteLocalRef(file);
+    return filesDir;
+  }
+  // One motion event, dispatched by the input queue. Menu taps go through
+  // front.point/click (the same path mouse clicks took); gameplay touches go
+  // to the TouchUI schemes.
+  void onMotion(AInputEvent *ev) {
+    if (debugMode) {
+      if (AMotionEvent_getAction(ev) == AMOTION_EVENT_ACTION_DOWN) {
+        debugMode = false;
+        clearDebugLogs();
+        gridlockProgress("debug dismissed, booting...");
+        initDone = true;
+        initGame();
+        gridlockProgress("initGame done");
+      }
+      return;
+    }
+    const int32_t action = AMotionEvent_getAction(ev);
+    const int32_t type = action & AMOTION_EVENT_ACTION_MASK;
+    const int32_t actionIdx = (action & AMOTION_EVENT_ACTION_POINTER_INDEX_MASK) >> AMOTION_EVENT_ACTION_POINTER_INDEX_SHIFT;
+    const size_t n = (size_t)AMotionEvent_getPointerCount(ev);
+    if (n == 0) return;
+    // For POINTER_DOWN/POINTER_UP the index carried in the action bits is
+    // the data slot of that pointer; every other action names the primary
+    // pointer.  A bad index must never reach the coordinate accessors.
+    int pidx = (type == AMOTION_EVENT_ACTION_POINTER_DOWN || type == AMOTION_EVENT_ACTION_POINTER_UP) ? actionIdx : 0;
+    if (pidx < 0 || pidx >= (int)n) pidx = 0;
+    const int id = AMotionEvent_getPointerId(ev, pidx);
+    float x = AMotionEvent_getX(ev, pidx), y = AMotionEvent_getY(ev, pidx);
+    if (game.mode == Game::TITLE || game.mode == Game::PAUSE) {
+      front.point(x / pw, y / ph);
+      // A tap registers as a click on release, even if the matching press
+      // never arrived (an event dropped while the renderer was busy) - a
+      // missed DOWN must not turn a menu tap into a no-op.
+      if (type == AMOTION_EVENT_ACTION_DOWN || type == AMOTION_EVENT_ACTION_POINTER_DOWN) front.press = true;
+      if (type == AMOTION_EVENT_ACTION_UP || type == AMOTION_EVENT_ACTION_POINTER_UP) {
+        front.click = true;
+        front.press = false;
+      }
+      if (type == AMOTION_EVENT_ACTION_CANCEL) front.press = false;
+      if (type != AMOTION_EVENT_ACTION_MOVE) {
+        __android_log_print(ANDROID_LOG_INFO, "GRIDLOCK02", "menu tap %s x=%.0f y=%.0f",
+                            type == AMOTION_EVENT_ACTION_UP || type == AMOTION_EVENT_ACTION_POINTER_UP
+                                ? "up"
+                                : type == AMOTION_EVENT_ACTION_CANCEL ? "cancel" : "down",
+                            x, y);
+      }
+      return;
+    }
+    int act = type == AMOTION_EVENT_ACTION_DOWN || type == AMOTION_EVENT_ACTION_POINTER_DOWN ? 0
+              : type == AMOTION_EVENT_ACTION_UP || type == AMOTION_EVENT_ACTION_POINTER_UP ? 1
+              : type == AMOTION_EVENT_ACTION_MOVE ? 2
+              : 3;
+    touchUI.event(act, id, x / pw * ink.W, y / ph * ink.H);
+  }
+  void onInput(AInputEvent *ev) {
+    // AInputEvent_getType returns the event kind (AINPUT_EVENT_TYPE_MOTION
+    // for touch); the screen is detected through AInputEvent_getSource.
+    // Comparing the type against AINPUT_SOURCE_TOUCHSCREEN never matched,
+    // so every touch was dropped silently.
+    if (AInputEvent_getType(ev) == AINPUT_EVENT_TYPE_MOTION &&
+        AInputEvent_getSource(ev) == AINPUT_SOURCE_TOUCHSCREEN)
+      onMotion(ev);
+  }
+  // Drain lifecycle commands that queued up while initGame() blocked the
+  // glue thread.  Without this a TERM_WINDOW (user switched away, display
+  // slept) stays unprocessed and the loading screen keeps swapping into a
+  // buffer queue nothing drains: eglSwapBuffers never returns - exactly the
+  // hang frozen in every crash report.  Only main-loop commands are
+  // handled; input stays queued (a touch must not reach a half-built game).
+  void pumpBootEvents() {
+    int pumped = 0;
+    for (;;) {
+      int fd = -1, events = 0;
+      android_poll_source *source = nullptr;
+      int id = ALooper_pollOnce(0, &fd, &events, (void **)&source);
+      if (id < 0) return;  // nothing pending
+      // The glue always hands back a non-null source (cmdPollSource /
+      // inputPollSource); anything else would re-poll a ready fd forever,
+      // and a flood of commands must not spin here either.
+      if (!source || !source->process || ++pumped > 64) return;
+      if (source->id != 1) return;  // LOOPER_ID_MAIN = 1; leave input queued
+      source->process(app, source);
+    }
+  }
+  void onCmd(int32_t cmd) {
+    switch (cmd) {
+      case APP_CMD_INIT_WINDOW:
+        gridlockProgress("INIT_WINDOW");
+        if (dpy == EGL_NO_DISPLAY) { gridlockProgress("initEGL..."); initEGL(); gridlockProgress(dpy != EGL_NO_DISPLAY ? "initEGL ok" : "initEGL FAILED"); }
+        if (makeSurface() && !initDone) {
+          if (buildDebugScreen()) { debugMode = true; gridlockProgress("debug screen shown"); }
+          else if (!es3Ok) {
+            debugMode = true;
+            buildTextScreen("GRIDLOCK 02\n\nES 3.0 NOT AVAILABLE\nThis phone's GPU cannot\nrun the game (ES 2.0 only).");
+            drawDebug();
+            eglSwapBuffers(dpy, surf);
+            gridlockProgress("ES 3.0 unavailable; ES 2.0 diagnostics only");
+          }
+          else {
+            initDone = true;
+            gridlockProgress("makeSurface ok, initGame...");
+            initGame();
+            gridlockProgress("initGame done");
+          }
+        }
+        else gridlockProgress("makeSurface FAILED or already init");
+        paused = false;
+        break;
+      case APP_CMD_TERM_WINDOW:
+        // initGame() runs inside the INIT_WINDOW handler; if the window
+        // dies mid-load, destroying the surface now would kill every later
+        // compile, and swapping afterwards blocks forever.  Defer it: stop
+        // swapping (loading/frame check windowLost) and let the next
+        // INIT_WINDOW rebuild the surface; the context stays valid so the
+        // remaining shaders still compile.
+        if (!ready) windowLost = true;
+        else destroySurface();
+        break;
+      case APP_CMD_LOST_FOCUS:
+      case APP_CMD_PAUSE:
+        paused = true;
+        if (ready && game.mode == Game::PLAY) { game.mode = Game::PAUSE; front.openPause(); }
+        touchUI.releaseAll();
+        break;
+      case APP_CMD_GAINED_FOCUS:
+      case APP_CMD_RESUME: paused = false; break;
+      case APP_CMD_DESTROY: quit = true; break;
+      default: break;
+    }
+  }
+  bool quit = false;
+  // TERM_WINDOW arrived while initGame() still ran: the window is gone but
+  // the context is alive; swaps must stop until INIT_WINDOW rebuilds the
+  // surface (makeSurface clears this on success).
+  bool windowLost = false;
+  void frame() {
+    if (windowLost) return;  // window gone mid-init: never swap into it
+    if (debugMode) { drawDebug(); eglSwapBuffers(dpy, surf); return; }
+    if (surf == EGL_NO_SURFACE || !ready || paused) return;
+    static bool first = true;
+    if (first) { first = false; gridlockProgress("first frame"); }
+    int w = ANativeWindow_getWidth(app->window), h = ANativeWindow_getHeight(app->window);
+    if (w != pw || h != ph) {
+      if (!makeSurface()) return;
+    }
+    const double t = androidNow();
+    const float dt = pace.step(t);
+    touchUI.scheme = front.touch;
+    touchUI.screenScale = (float)ph / 720.f;
+    touchUI.tapeMode = (game.mode == Game::REPLAY);
+    touchUI.pump(game.in);
+    game.frame(dt, 0, pw, ph, scale * R.scale);
+    eglSwapBuffers(dpy, surf);
+  }
+  // AndroidWindow is static but the activity can be destroyed and recreated
+  // (rotation / config change). Without this the new android_main sees the
+  // old quit==true and a terminated EGL display and exits instantly.
+  void resetState() {
+    quit = false;
+    dpy = EGL_NO_DISPLAY;
+    surf = EGL_NO_SURFACE;
+    ctx = EGL_NO_CONTEXT;
+    ready = paused = initDone = false;
+    debugMode = false;
+    es3Ok = false;
+    debugTex = debugProg = debugVao = 0;
+    pw = ph = 1;
+  }
+  void run(android_app *a) {
+    app = a;
+    resetState();
+    app->onAppCmd = [](android_app *a2, int32_t cmd) { ((AndroidWindow *)a2->userData)->onCmd(cmd); };
+    app->onInputEvent = [](android_app *a2, AInputEvent *ev) { ((AndroidWindow *)a2->userData)->onInput(ev); return 1; };
+    app->userData = this;
+    int retryAt = 0;
+    while (!quit && app->destroyRequested == 0) {
+      int id;
+      int fd = -1;
+      int events;
+      android_poll_source *source = nullptr;
+      // Poll with a short timeout so rendering stays continuous; the queue
+      // still wakes immediately on input or lifecycle changes.
+      id = ALooper_pollOnce(16, &fd, &events, (void **)&source);
+      if (id >= 0 && source && source->process) source->process(app, source);
+      if (!initDone && !debugMode && app->window && (++retryAt % 30 == 0)) {
+        if (dpy == EGL_NO_DISPLAY) initEGL();
+        if (makeSurface() && !initDone) {
+          if (buildDebugScreen()) { debugMode = true; gridlockProgress("debug screen shown (retry)"); }
+          else if (!es3Ok) {
+            debugMode = true;
+            buildTextScreen("GRIDLOCK 02\n\nES 3.0 NOT AVAILABLE\nThis phone's GPU cannot\nrun the game (ES 2.0 only).");
+            drawDebug();
+            eglSwapBuffers(dpy, surf);
+            gridlockProgress("ES 3.0 unavailable (retry)");
+          }
+          else {
+            initDone = true;
+            gridlockProgress("makeSurface ok (retry), initGame...");
+            initGame();
+            gridlockProgress("initGame done");
+          }
+        }
+      }
+      if (initDone || debugMode) frame();
+    }
+    if (surf != EGL_NO_SURFACE) destroySurface();
+    if (ctx != EGL_NO_CONTEXT) eglDestroyContext(dpy, ctx);
+    if (dpy != EGL_NO_DISPLAY) eglTerminate(dpy);
+    saves.quit();
+    snd.stop();
+  }
+};
+static AndroidWindow androidWindow;
+
+extern "C" void android_main(android_app *app) {
+  // Private app storage first: /sdcard/Android/data is served by FUSE and a
+  // FUSE stall froze progress.log mid-write (the report cut at
+  // "game.init...", right before the next milestone would land).
+  // internalDataPath is the same directory getFilesDir() returns - plain
+  // app storage, no FUSE.
+  if (app->activity->internalDataPath && *app->activity->internalDataPath)
+    gridlockLogDir = app->activity->internalDataPath;
+  gridlockInstallCrashHandler();
+  androidWindow.capturePreviousRun();  // before any progress.log write
+  // Hold the screen on: a loader that outlives the screen timeout kept
+  // swapping into a queue nothing drained - the hang behind every
+  // "LOADING NN%" report.  A game keeps the display on anyway.
+  // mask must equal flags: Window.setFlags(flags, 0) changes nothing.
+  ANativeActivity_setWindowFlags(app->activity, 0x00000080 /* AWINDOW_FLAG_KEEP_SCREEN_ON */,
+                                 0x00000080 /* mask = flags: add the flag */);
+  gridlockProgress("android_main entered");
+  androidWindow.run(app);
+  gridlockProgress("android_main exited");
+}
+
 #endif
