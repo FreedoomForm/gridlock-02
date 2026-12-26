@@ -38,12 +38,15 @@ theorem stage_mid (k : Nat) (h0 : 550 ≤ k) (h1 : k < 760) : stagePerMille k = 
   simp [stagePerMille, h0, h1]
 
 theorem stage_mid2 (k : Nat) (h0 : 760 ≤ k) (h1 : k < 920) : stagePerMille k = 2 := by
-  simp only [stagePerMille]
-  omega
+  have h5 : ¬ k < 550 := by omega
+  have h7 : ¬ k < 760 := by omega
+  simp [stagePerMille, h5, h7, h1]
 
 theorem stage_high (k : Nat) (h : 920 ≤ k) : stagePerMille k = 3 := by
-  simp only [stagePerMille]
-  omega
+  have h5 : ¬ k < 550 := by omega
+  have h7 : ¬ k < 760 := by omega
+  have h9 : ¬ k < 920 := by omega
+  simp [stagePerMille, h5, h7, h9]
 
 /-- the loading stage is always defined (total) and in bounds -/
 theorem stage_le (k : Nat) : stagePerMille k ≤ 3 := by
@@ -65,11 +68,9 @@ theorem newLineCount_le (s : List Char) : newLineCount s ≤ s.length := by
   induction s with
   | nil => decide
   | cons c cs ih =>
-    simp [newLineCount]
-    cases h : c = '\n'
-    · simp [h]
-      omega
-    · omega
+    simp only [newLineCount]
+    have h : (if c = '\n' then 1 else 0) ≤ 1 := by simp
+    omega
 
 /-- structural recursion on the Nat fuel; decrements z by 3 while the loop
     condition still holds, matching the C++ logo auto-fit loop
