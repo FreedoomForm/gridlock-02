@@ -1,0 +1,20 @@
+LEAN=/opt/lean/lean-4.37.1-linux/bin/lean
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+--- running lean ---
+GridlockLogic.lean:72:51: error: `simp` made no progress
+GridlockLogic.lean:73:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  0 ≤ d ≤ 1
+  b ≥ 0
+  b + e - f ≥ 1
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑cs.length
+ b := ↑(newLineCount cs)
+ d := ↑(if c = '\n' then 1 else 0)
+ e := ↑(if (c == '\n') = true then 1 else 0)
+ f := ↑(c :: cs).length
+lean exit: 1
