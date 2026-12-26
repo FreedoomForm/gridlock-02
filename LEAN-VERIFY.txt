@@ -1,0 +1,26 @@
+LEAN=/opt/lean/lean-4.37.1-linux/bin/lean
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+--- running lean ---
+GridlockLogic.lean:42:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 1
+  760 ≤ a ≤ 919
+where
+ a := ↑k
+ b := ↑(if k < 550 then 0 else if k < 760 then 1 else if k < 920 then 2 else 3)
+GridlockLogic.lean:46:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 2
+  a ≥ 920
+where
+ a := ↑k
+ b := ↑(if k < 550 then 0 else if k < 760 then 1 else if k < 920 then 2 else 3)
+GridlockLogic.lean:69:4: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Prop), (if x then 1 else 0) + newLineCount cs ≤ cs.length + 1
+
+case cons
+c : Char
+cs : List Char
+ih : newLineCount cs ≤ cs.length
+⊢ (if c = '\n' then 1 else 0) + newLineCount cs ≤ cs.length + 1
+lean exit: 1
