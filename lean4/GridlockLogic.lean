@@ -62,19 +62,17 @@ theorem stage_le (k : Nat) : stagePerMille k ≤ 3 := by
 
 def newLineCount : List Char → Nat
   | [] => 0
-  | c :: cs => (if c == '\n' then 1 else 0) + newLineCount cs
+  | c :: cs => (if c = '\n' then 1 else 0) + newLineCount cs
 
 theorem newLineCount_le (s : List Char) : newLineCount s ≤ s.length := by
   induction s with
   | nil => decide
   | cons c cs ih =>
-    have hlen : (c :: cs).length = cs.length + 1 := rfl
-    rw [hlen]
-    simp only [newLineCount]
-    by_cases h : c == '\n' = true
-    · simp only [h]
+    simp only [newLineCount, List.length_cons]
+    by_cases h : c = '\n'
+    · simp [h]
       omega
-    · simp only [h]
+    · simp [h]
       omega
 
 /-- structural recursion on the Nat fuel; decrements z by 3 while the loop
