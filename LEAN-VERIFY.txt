@@ -1,0 +1,21 @@
+LEAN=/opt/lean/lean-4.37.1-linux/bin/lean
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+--- running lean ---
+GridlockLogic.lean:70:17: error: unsolved goals
+case pos
+c : Char
+cs : List Char
+ih : newLineCount cs ≤ cs.length
+hlen : (c :: cs).length = cs.length + 1
+h : (c == '\n') = true
+⊢ (if (c == '\n') = true then 1 else 0) + newLineCount cs ≤ cs.length + 1
+
+case neg
+c : Char
+cs : List Char
+ih : newLineCount cs ≤ cs.length
+hlen : (c :: cs).length = cs.length + 1
+h : ¬(c == '\n') = true
+⊢ (if (c == '\n') = true then 1 else 0) + newLineCount cs ≤ cs.length + 1
+GridlockLogic.lean:74:27: error: unexpected token '='; expected command
+lean exit: 1
