@@ -1,0 +1,168 @@
+run 51957556835
+?? DIAG-STATUS.txt
+?? android/.gradle/
+?? android/app/.cxx/
+?? android/app/build/
+?? emulator.log
+?? logcat-crash.txt
+?? logcat.txt
+?? screenshot-10s.png
+?? screenshot-180s.png
+?? screenshot-90s.png
+?? screenshot-final.png
+?? script-result.txt
+-rw-r--r-- 1 runner runner   13942 Dec 26 14:07 emulator.log
+-rw-r--r-- 1 runner runner      23 Dec 26 14:27 logcat-crash.txt
+-rw-r--r-- 1 runner runner 4318323 Dec 26 14:10 logcat.txt
+-rw-r--r-- 1 runner runner  133702 Dec 26 14:07 screenshot-10s.png
+-rw-r--r-- 1 runner runner       0 Dec 26 14:13 screenshot-180s.png
+-rw-r--r-- 1 runner runner       0 Dec 26 14:09 screenshot-90s.png
+-rw-r--r-- 1 runner runner       0 Dec 26 14:25 screenshot-final.png
+-rw-r--r-- 1 runner runner   16317 Dec 26 14:29 script-result.txt
+--- avd.log ---
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+avdmanager exit: 0
+/home/runner/.config/.android/avd/gridlock.ini
+writing manual AVD config (720x1280)
+--- emulator.log tail ---
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAMuXPO4dqkJsr7PGylWDJx26xcejT2TtAZzzzoYpM9xpUzxyX1YvPJxsIC4Lqzbz/QbOKBS/CoWrqhojO0qF7jEwuoBeIcEpgwLwE7TueUnbnDRb+C+r4J67aVj72mfHanxZ1lEeeqJ3Gk0zTVtn/ymp8wcUUk05r+BcrGUG7kuU+XqVQ1dbj8FsP43RfRiftKhSZPJ+xx5m82VuZShOsg7fifodETAoCvdMIaKaMiCHRWtyFEsDloqyT8je0zFD3MN/b6JLpCuVwaMgkrKobyYmPxxUn61XMQopchr+o0tJGXh5ldk3gj0JeuTUaviRuNxfuz2NT2cyUIlUsJe1mv4SqYnCJgXGZaFhWqo0fInRHIYMOK4mjm3SGtVTmvU2wtKVs+unex37wDSJ6dti7LSdxUtoNG6h+71c5skCn6ui5nUO5YPonaaS8yNYhCIRGGk2430G/Y8pAVY45bkVpFWaWdvGY3G4LoMhFpYyu6I+zMFnHnPcD55G/e93VMMrjvywru4gEil9NNn41y8ES3MM9iWDSf+8d2nu1zZk5kZKvO2B+kakHXExCyJe2uEdSntZ5gKdZXi+8C9eEOvb2IguEhyHOKLKWStqrij+4N2rBxCCvD+cnWXy/9kXyMgJ1PObuvlb/5YV0Sk/Pj6msjdEKlhM18W3JfiAMku+1gQyYa/GtwEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAMuXPO4dqkJsr7PGylWDJx26xcejT2TtAZzzzoYpM9xpUzxyX1YvPJxsIC4Lqzbz/QbOKBS/CoWrqhojO0qF7jEwuoBeIcEpgwLwE7TueUnbnDRb+C+r4J67aVj72mfHanxZ1lEeeqJ3Gk0zTVtn/ymp8wcUUk05r+BcrGUG7kuU+XqVQ1dbj8FsP43RfRiftKhSZPJ+xx5m82VuZShOsg7fifodETAoCvdMIaKaMiCHRWtyFEsDloqyT8je0zFD3MN/b6JLpCuVwaMgkrKobyYmPxxUn61XMQopchr+o0tJGXh5ldk3gj0JeuTUaviRuNxfuz2NT2cyUIlUsJe1mv4SqYnCJgXGZaFhWqo0fInRHIYMOK4mjm3SGtVTmvU2wtKVs+unex37wDSJ6dti7LSdxUtoNG6h+71c5skCn6ui5nUO5YPonaaS8yNYhCIRGGk2430G/Y8pAVY45bkVpFWaWdvGY3G4LoMhFpYyu6I+zMFnHnPcD55G/e93VMMrjvywru4gEil9NNn41y8ES3MM9iWDSf+8d2nu1zZk5kZKvO2B+kakHXExCyJe2uEdSntZ5gKdZXi+8C9eEOvb2IguEhyHOKLKWStqrij+4N2rBxCCvD+cnWXy/9kXyMgJ1PObuvlb/5YV0Sk/Pj6msjdEKlhM18W3JfiAMku+1gQyYa/GtwEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=gridlock
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f1cce801000 as it is in the protected range from 0x7f1c0e800000 to 0x7f1ccea00000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3209/jwks/556273c1-c2ab-4a5a-aac0-1d436df07a3c/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3209/jwks/556273c1-c2ab-4a5a-aac0-1d436df07a3c for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3209.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 31229 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+--- logcat tail ---
+12-26 14:10:36.392 W/BugleRcsEngine( 4808): [123] bpxc.w: Unable to send diagnostic log
+12-26 14:10:36.392 I/BugleRcsEngine( 4808): [123] brfq.d: (PEv2-SM-Bugle-5647293): Exit InProgressState [b142f9a0-94c8-481c-92ef-a43ae5c05634]
+12-26 14:10:36.392 W/BugleRcsEngine( 4808): [123] bpxc.w: Unable to send diagnostic log
+12-26 14:10:36.392 I/BugleRcsEngine( 4808): [123] brfq.d: (PEv2-SM-Bugle-5647293): Enter ReplayRequestState [b142f9a0-94c8-481c-92ef-a43ae5c05634]
+12-26 14:10:36.399 I/BgTaskExecutorImpl( 1908): Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-26 14:10:36.400 W/SearchServiceCore( 1908): Abort, client detached.
+12-26 14:10:36.400 W/SearchServiceCore( 1908): Abort, client detached.
+12-26 14:10:36.400 W/SearchServiceCore( 1908): Abort, client detached.
+12-26 14:10:36.400 W/SearchServiceCore( 1908): Abort, client detached.
+12-26 14:10:36.400 W/SearchServiceCore( 1908): Abort, client detached.
+12-26 14:10:36.400 W/SearchServiceCore( 1908): Abort, client detached.
+12-26 14:10:36.400 W/SearchServiceCore( 1908): Abort, client detached.
+12-26 14:10:36.400 W/SearchServiceCore( 1908): Abort, client detached.
+12-26 14:10:36.400 W/SearchServiceCore( 1908): Abort, client detached.
+12-26 14:10:36.418 I/NamespaceManager( 5761): Package com.android.refreshratecontrol name not found! Using module version.
+12-26 14:10:36.422 W/BugleRcsEngine( 4808): [123] bpxc.w: Unable to send diagnostic log
+12-26 14:10:36.425 I/BugleRcsEngine( 4808): [123] brfq.d: (PEv2-SM-Bugle-5647293): ReplayRequestState: event Retry after [b142f9a0-94c8-481c-92ef-a43ae5c05634]
+12-26 14:10:36.427 I/BugleRcsWorker( 4808): [seqId=0][workId=0610a543-34b5-4d76-933a-26c139365dea] Provisioning Engine entered ReplayRequestState, request will be re-attempted in 3378
+12-26 14:10:36.430 I/BugleRcsWorker( 4808): [seqId=0][workId=0610a543-34b5-4d76-933a-26c139365dea] finish provisioning task with result Success {mOutputData=Data {}}
+12-26 14:10:36.430 W/BugleRcsEngine( 4808): [118] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+12-26 14:10:36.431 I/BugleRcsWorker( 4808): [seqId=0][workId=0610a543-34b5-4d76-933a-26c139365dea] RCS provisioning task has finished with result Success {mOutputData=Data {}}
+12-26 14:10:36.432 I/BugleRcsEngine( 4808): [118] brnl.e: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-26 14:10:36.433 I/NamespaceManager( 5761): Package com.google.oslo name not found! Using module version.
+12-26 14:10:36.433 I/NamespaceManager( 5761): Package com.android.media name not found! Using module version.
+12-26 14:10:36.433 I/NamespaceManager( 5761): Package com.android.media.swcodec name not found! Using module version.
+12-26 14:10:36.433 I/NamespaceManager( 5761): Package com.android.appsearch name not found! Using module version.
+12-26 14:10:36.433 I/NamespaceManager( 5761): Package com.android.neuralnetworks name not found! Using module version.
+12-26 14:10:36.433 I/NamespaceManager( 5761): Package com.android.media name not found! Using module version.
+12-26 14:10:36.433 I/NamespaceManager( 5761): Package 1 name not found! Using module version.
+12-26 14:10:36.434 I/NamespaceManager( 5761): Package com.android.refreshratecontrol name not found! Using module version.
+12-26 14:10:36.434 I/NamespaceManager( 5761): Package com.google.oslo name not found! Using module version.
+12-26 14:10:36.434 I/NamespaceManager( 5761): Package com.android.media name not found! Using module version.
+12-26 14:10:36.434 I/NamespaceManager( 5761): Package com.android.media.swcodec name not found! Using module version.
+12-26 14:10:36.434 I/NamespaceManager( 5761): Package com.android.appsearch name not found! Using module version.
+12-26 14:10:36.434 I/NamespaceManager( 5761): Package com.android.neuralnetworks name not found! Using module version.
+12-26 14:10:36.434 I/NamespaceManager( 5761): Package com.android.media name not found! Using module version.
+12-26 14:10:36.434 I/NamespaceManager( 5761): Package 1 name not found! Using module version.
+12-26 14:10:36.445 I/WM-WorkerWrapper( 4808): Worker result SUCCESS for Work [ id=227c26df-6310-472f-9093-e8e700a92660, tags={ com.google.android.apps.messaging.rcsprovisioning.RcsProvisioningListenableWorker, provisioning } ]
+12-26 14:10:36.446 I/BugleRcsEngine( 4808): [120] brfq.d: (PEv2-SM-Bugle-5647293): quit [b142f9a0-94c8-481c-92ef-a43ae5c05634]
+12-26 14:10:36.447 I/BugleRcsEngine( 4808): [123] brfq.d: (PEv2-SM-Bugle-5647293): transitionTo: destState=bqjk [b142f9a0-94c8-481c-92ef-a43ae5c05634]
+12-26 14:10:36.447 I/BugleRcsEngine( 4808): [123] brfq.d: (PEv2-SM-Bugle-5647293): Exit ReplayRequestState [b142f9a0-94c8-481c-92ef-a43ae5c05634]
+12-26 14:10:36.447 W/BugleRcsEngine( 4808): [123] bpxc.w: Unable to send diagnostic log
+12-26 14:10:36.447 W/BugleRcsEngine( 4808): [123] brfq.e: (PEv2-SM-Bugle-5647293): onQuitting [b142f9a0-94c8-481c-92ef-a43ae5c05634]
+12-26 14:10:36.447 I/BugleRcsEngine( 4808): [123] brjv.b: RcsAvailabilityManager: Calculating Rcs Availability
+12-26 14:10:36.452 I/BugleRcsEngine( 4808): [123] brnl.C: Bugle is default SMS app: true
+12-26 14:10:36.452 I/BugleRcsEngine( 4808): [123] brjv.b: Bugle has minimum required RCS permissions: true
+12-26 14:10:36.452 I/BugleRcsEngine( 4808): [123] brnl.B: Rcs is enabled from user settings: true
+12-26 14:10:36.452 I/BugleRcsEngine( 4808): [123] brox.b: Using config server URL from bqas
+12-26 14:10:36.452 I/BugleRcsEngine( 4808): [123] brnl.e: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-26 14:10:36.453 I/BugleRcsEngine( 4808): [123] brnl.e: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-26 14:10:36.453 I/BugleRcsEngine( 4808): [123] brjv.b: Config state is not ACCEPTED, provisioning still in progress
+12-26 14:10:36.458 I/BugleRcsEngine( 4808): [123] brjv.b: RcsAvailabilityManager: Rcs Availability still CARRIER_SETUP_PENDING (Carrier RCS is not set up)
+12-26 14:10:36.552 I/BugleRcsEngine( 4808): [118] zzo.l: Scheduled provisioning task with 3378 seconds delay, APPEND policy, trigger is STATE_MACHINE_REPLAY, workerId is fc14ec92-88fb-4676-96bb-a60912caded0
+12-26 14:10:36.669 W/BugleRcsEngine( 4808): [42] bpxc.w: Unable to send diagnostic log
+12-26 14:10:36.680 W/BugleRcsEngine( 4808): [42] bpxc.w: Unable to send diagnostic log
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): Retrieving snapshot for com.google.android.gms.people failed
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at cfsz.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at bwch.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at bwch.j(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at bwch.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at bwch.j(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at bwch.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at buqd.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 14:10:37.143 E/PhenotypeFlagCommitter( 6298): 	at java.lang.Thread.run(Thread.java:1012)
+12-26 14:10:37.174 D/ActivityManager(  540): freezing 2610 com.google.android.tts
+12-26 14:10:37.419 W/BugleRcsEngine( 5267): [86] bpxc.w: Unable to send diagnostic log
+12-26 14:10:37.419 I/BugleRcsEngine( 5267): [86] brga.s: ProvisioningEngineManager: onCsLibPhenotypeUpdated, provisioningTaskInBugleEnabled = true, currentProvisioningStrategy = brka
+12-26 14:10:37.419 I/BugleRcsEngine( 5267): [86] brga.s: ProvisioningEngineManager: onCsLibPhenotypeUpdated, provisioningTaskInBugleEnabled = true, currentProvisioningStrategy = brka
+12-26 14:10:37.419 I/BugleRcsEngine( 5267): [86] brga.s: ProvisioningEngineManager: onCsLibPhenotypeUpdated, provisioningTaskInBugleEnabled = true, currentProvisioningStrategy = brka
+12-26 14:10:38.358 W/TimedProcessReaper( 1908): Scheduling killing of process to refresh configuration
+12-26 14:10:38.526 D/ActivityManager(  540): freezing 3158 com.google.android.apps.youtube.music
+12-26 14:10:38.527 W/TimedProcessReaper( 2620): Scheduling killing of process to refresh configuration
